@@ -1,0 +1,98 @@
+[
+  {
+    "src": "https://picsum.photos/seed/a/600/800",
+    "cat": "digital",
+    "title": "Composição #01",
+    "year": "2026",
+    "desc": "Estudo de cor em CMYK.",
+    "process": "Pintura digital em camadas com paleta restrita."
+  },
+  {
+    "src": "https://picsum.photos/seed/b/600/420",
+    "cat": "sketch",
+    "title": "Gesto rápido",
+    "year": "2026",
+    "desc": "Sketchbook de café.",
+    "process": "5 min, bic azul, papel pardo."
+  },
+  {
+    "src": "https://picsum.photos/seed/c/600/600",
+    "cat": "personagem",
+    "title": "Garoto-rádio",
+    "year": "2026",
+    "desc": "Personagem para zine.",
+    "process": "Lápis 2B + finalização vetorial."
+  },
+  {
+    "src": "https://picsum.photos/seed/d/600/900",
+    "cat": "digital",
+    "title": "Néon construtivo",
+    "year": "2026",
+    "desc": "Cartaz fictício.",
+    "process": "Grid 8 col, tipografia variável."
+  },
+  {
+    "src": "https://picsum.photos/seed/e/600/520",
+    "cat": "sketch",
+    "title": "Estudo de mão",
+    "year": "2026",
+    "desc": "Anatomia.",
+    "process": "Referência fotográfica + memória."
+  },
+  {
+    "src": "https://picsum.photos/seed/f/600/720",
+    "cat": "personagem",
+    "title": "Fada-modem",
+    "year": "2026",
+    "desc": "Concept art.",
+    "process": "Iteração rápida em silhuetas."
+  },
+  {
+    "src": "https://picsum.photos/seed/g/600/400",
+    "cat": "motion",
+    "title": "Loop CMYK",
+    "year": "2026",
+    "desc": "Animação curta em loop.",
+    "process": "12 frames, after effects + posterize."
+  },
+  {
+    "src": "https://picsum.photos/seed/h/600/600",
+    "cat": "digital",
+    "title": "Retícula",
+    "year": "2026",
+    "desc": "Experimento com half-tone.",
+    "process": "Filtro custom + máscara de cor."
+  },
+  {
+    "src": "https://picsum.photos/seed/i/600/820",
+    "cat": "personagem",
+    "title": "Operadora",
+    "year": "2026",
+    "desc": "Personagem para HQ.",
+    "process": "Pose dinâmica + paleta limitada."
+  },
+  {
+    "src": "https://picsum.photos/seed/j/600/500",
+    "cat": "sketch",
+    "title": "Paisagem urbana",
+    "year": "2026",
+    "desc": "Plein air digital.",
+    "process": "30 min observando da janela."
+  },
+  {
+    "src": "https://picsum.photos/seed/k/600/680",
+    "cat": "digital",
+    "title": "Geometria mole",
+    "year": "2026",
+    "desc": "Forma orgânica em SVG.",
+    "process": "Bezier exportado e tratado."
+  },
+  {
+    "src": "https://picsum.photos/seed/l/600/600",
+    "cat": "motion",
+    "title": "Glitch suave",
+    "year": "2026",
+    "desc": "Loop hipnótico.",
+    "process": "Datamoshing controlado."
+  }
+]

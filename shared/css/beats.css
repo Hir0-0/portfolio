@@ -1,0 +1,234 @@
+/* =========================================================
+   beats.css — Deck completo de Beats (capa, seek, volume)
+   ========================================================= */
+
+.beats-deck {
+  max-width: 1100px;
+  margin: 0 auto 1.25rem;
+  padding: 0 1.5rem;
+}
+
+.beats-deck__box {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.beats-deck__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.beats-deck__info {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.beats-deck__art {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  background: radial-gradient(circle at center, #111 0 22%, #1e1e1e 22% 26%, #111 26% 100%);
+  position: relative;
+}
+
+.beats-deck__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.beats-deck__art::after {
+  content: "";
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.beats-deck.is-playing .beats-deck__art {
+  animation: spin 4s linear infinite;
+}
+
+.beats-deck__meta {
+  min-width: 0;
+}
+
+.beats-deck__title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.beats-deck__artist {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--fg-soft);
+  margin-top: 0.15rem;
+}
+
+.beats-deck__transport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.beats-deck__transport button,
+.beats-deck__ext {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  padding: 0.42rem 0.75rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.beats-deck__transport button:hover,
+.beats-deck__ext:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.beats-deck__transport button.is-primary {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.beats-deck__ext[hidden] {
+  display: none;
+}
+
+.beats-deck__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.beats-seek-wrap {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.beats-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--fg-soft);
+  min-width: 38px;
+  text-align: center;
+}
+
+.beats-range {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 6px;
+}
+
+.beats-vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 140px;
+}
+
+.beats-vol-btn {
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--fg-soft);
+}
+
+.beats-vol-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.beats-viz canvas {
+  cursor: pointer;
+}
+
+/* Capa dentro do vinil nos cards */
+.beat-card .vinyl {
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.beat-card .vinyl img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  display: block;
+}
+
+.beat-card .vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at center, transparent 0 4px, rgba(0,0,0,0.22) 4px 5px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.beat-card .vinyl::after {
+  z-index: 2;
+  border: 2px solid var(--bg);
+}
+
+.beat-card__ext {
+  border: 1px solid var(--border);
+  color: var(--fg-soft);
+  padding: 0.3rem 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.beat-card__ext:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .beats-deck {
+    padding: 0 1rem;
+  }
+  .beats-deck__box {
+    padding: 0.9rem;
+  }
+  .beats-vol-wrap {
+    width: 100%;
+  }
+}

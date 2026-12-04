@@ -107,7 +107,12 @@
         title: "Beats",
         subtitle: "Toca-discos virtual. Produções autorais e o que está rolando no Radinho do estúdio.",
         tabOriginal: "Produções Autorais",
-        tabRadio: "Mais Tocadas no Radinho"
+        tabRadio: "Mais Tocadas no Radinho",
+        nothingPlaying: "Selecione uma faixa abaixo para tocar",
+        prev: "Anterior",
+        next: "Próxima",
+        volume: "Volume",
+        openExternal: "Abrir fonte ↗"
       },
       prototypes: {
         title: "Protótipos",
@@ -257,7 +262,12 @@
         title: "Beats",
         subtitle: "Virtual turntable. Original productions and what's spinning on the studio radio.",
         tabOriginal: "Original Productions",
-        tabRadio: "Studio Radio Picks"
+        tabRadio: "Studio Radio Picks",
+        nothingPlaying: "Select a track below to start spinning",
+        prev: "Previous",
+        next: "Next",
+        volume: "Volume",
+        openExternal: "Open source ↗"
       },
       prototypes: {
         title: "Prototypes",
@@ -407,7 +417,12 @@
         title: "Beats",
         subtitle: "Platine virtuelle. Productions originales et sélection de la radio du studio.",
         tabOriginal: "Productions Originales",
-        tabRadio: "Radio du Studio"
+        tabRadio: "Radio du Studio",
+        nothingPlaying: "Sélectionnez une piste ci-dessous pour écouter",
+        prev: "Précédente",
+        next: "Suivante",
+        volume: "Volume",
+        openExternal: "Ouvrir la source ↗"
       },
       prototypes: {
         title: "Prototypes",
@@ -557,7 +572,12 @@
         title: "ビーツ",
         subtitle: "バーチャル・ターンテーブル。オリジナル楽曲とスタジオラジオのお気に入り。",
         tabOriginal: "オリジナル楽曲",
-        tabRadio: "スタジオラジオ"
+        tabRadio: "スタジオラジオ",
+        nothingPlaying: "下のトラックを選んで再生",
+        prev: "前へ",
+        next: "次へ",
+        volume: "音量",
+        openExternal: "外部で開く ↗"
       },
       prototypes: {
         title: "プロトタイプ",
