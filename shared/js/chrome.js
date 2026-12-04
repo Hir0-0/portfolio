@@ -69,10 +69,24 @@
     footer.innerHTML = `<p>© ${year} · <span data-i18n="${key}">ヒロ // Hiro · ATELIÊ DIGITAL // PORTFOLIO</span></p>`;
   }
 
+  // Analytics leve e sem cookies (GoatCounter) — preencha seu código (ex: "hiro") para ativar
+  const GOATCOUNTER_SITE = "";
+
+  function initAnalytics() {
+    if (!GOATCOUNTER_SITE || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+    if (document.querySelector('script[data-goatcounter]')) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "//gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", `https://${GOATCOUNTER_SITE}.goatcounter.com/count`);
+    document.head.appendChild(s);
+  }
+
   function mountChrome() {
     buildHeader();
     buildFooter();
     if (window.LVi18n) LVi18n.apply(document);
+    initAnalytics();
   }
 
   if (document.readyState === "loading") {

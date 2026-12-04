@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 · ヒロ // Hiro · ATELIÊ DIGITAL</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/portfolio/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/portfolio/shared/assets/favicon-32.png" sizes="32x32" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0a0d0a;
+      color: #54D930;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(0,0,0,0.22) 3px, rgba(0,0,0,0.22) 4px);
+    }
+    .box {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+      width: 100%;
+      border: 1px solid rgba(84, 217, 48, 0.4);
+      background: rgba(17, 21, 15, 0.9);
+      padding: 2rem;
+      box-shadow: 8px 8px 0 #F25430;
+    }
+    .code {
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      margin: 0 0 0.75rem;
+      color: #F2E8D5;
+      text-shadow: 3px 0 #F25430, -3px 0 #05AFF2;
+    }
+    .prompt {
+      color: #05AFF2;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    p {
+      color: #8fce7f;
+      line-height: 1.6;
+      margin: 0 0 1.4rem;
+      font-size: 0.9rem;
+    }
+    .path {
+      color: #F2A03D;
+      word-break: break-all;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 1.15rem;
+      border: 2px solid #05AFF2;
+      color: #05AFF2;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+    }
+    a.primary {
+      background: #05AFF2;
+      color: #0a0d0a;
+    }
+    a:hover {
+      background: #54D930;
+      border-color: #54D930;
+      color: #0a0d0a;
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #F2E8D5;
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="prompt">&gt; ヒロ // hiro · err_not_found</div>
+    <h1 class="code">404</h1>
+    <p>Rota não localizada: <span class="path" id="missing-path"></span><br />O arquivo pode ter sido movido ou ainda não foi compilado neste ateliê.</p>
+    <div class="actions">
+      <a class="primary" href="/portfolio/">← Voltar à Home</a>
+      <a href="/portfolio/projetos.html">Projetos &amp; Apps</a>
+      <a href="/portfolio/diario/">Diário</a>
+    </div>
+  </main>
+  <script>
+    document.getElementById("missing-path").textContent = location.pathname;
+  </script>
+</body>
+</html>

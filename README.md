@@ -1,17 +1,18 @@
-# Portfolio / Diário Criativo
+# ヒロ // Hiro — ATELIÊ DIGITAL // PORTFOLIO
 
-Site estático para GitHub Pages — HTML/CSS/JS puros + Three.js (CDN).
+Plataforma estática multilíngue (**PT-BR · EN · FR · JA**) hospedada no GitHub Pages — **HTML/CSS/JS puros (zero build)** + Three.js & KaTeX sob demanda.
 
 - **Site publicado:** https://hir0-0.github.io/portfolio/
 
 ## Estrutura
 
 ```
-/                       → páginas estáticas (index, galeria, beats, prototipos, consultoria)
-shared/                 → CSS, JS e assets compartilhados (logo.png, diskette.mp3)
-galeria/                → mídias da galeria
-prototipos/             → cada protótipo interativo em sua própria pasta
-diario/                 → blog/diário estático orientado a JSON + Markdown (posts.json, posts/, midias/)
+/                       → páginas principais (index, projetos, galeria, beats, prototipos, consultoria, 404)
+data/                   → catálogo central de projetos (projects.json + guia)
+shared/                 → CSS, JS compartilhados (i18n, chrome, temas, fundos 2D/3D) e assets (logo, favicons, og-cover, diskette.mp3)
+galeria/                → items.json + pastas galeria/categorias/{digital,sketch,personagem,motion}/
+prototipos/             → experimentos interativos (campo-vetorial, sphere-glitch, typo-construct, audio-bars, auroria)
+diario/                 → plataforma editorial/feed (posts.json, posts/*.md, midias/, compositor.html)
 ```
 
 ## Rodar localmente
@@ -22,17 +23,16 @@ npm run serve
 python3 -m http.server 8080
 ```
 
-## Publicar no Diário (Artigos, Trabalhos e Imagens)
+## Guias de Conteúdo (sem mexer em código)
+- **Adicionar Projetos / Apps ou plugar o jogo do AI Studio:** [`data/README.md`](data/README.md)
+- **Publicar Artigos, Trabalhos de Faculdade, Pesquisas e Fotos:** [`diario/README.md`](diario/README.md) ou use o editor visual em `diario/compositor.html`
+- **Subir artes reais na Galeria:** [`galeria/README.md`](galeria/README.md)
 
-Consulte o guia rápido em [`diario/README.md`](diario/README.md) para adicionar novos artigos, trabalhos de faculdade ou posts com imagens editando apenas `diario/posts.json`.
+## Ativações opcionais
+- **Formulário de contato (Formspree):** em `consultoria.html`, substitua `action="TODO_FORMSPREE_URL"` pela URL do seu formulário Formspree.
+- **Analytics sem cookies (GoatCounter):** em `shared/js/chrome.js`, preencha `GOATCOUNTER_SITE = "seu-codigo"`.
 
 ## Deploy no GitHub Pages
 
-1. Faça commit das alterações na branch `main`.
+1. Commit e push na branch `main`.
 2. Em **Settings → Pages**: source = branch `main`, pasta `/ (root)`.
-
-## Próximos ajustes de conteúdo
-
-- Adicionar mídias reais em `galeria/categorias/` e atualizar `galeria.html`.
-- Configurar endpoint real do Formspree em `consultoria.html` (`<form action="...">`) e atualizar o e-mail de contato.
-- Substituir os placeholders de `audio-bars` e `sphere-glitch` em `prototipos/`.
