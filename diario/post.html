@@ -35,9 +35,12 @@
   <header class="site-header" data-chrome="header"></header>
 
   <main>
-    <article class="diario-post" id="diario-post">
-      <p class="mono" data-i18n="diary.loading">&gt; Carregando publicação...</p>
-    </article>
+    <div class="diario-reader" id="diario-reader">
+      <article class="diario-post" id="diario-post">
+        <p class="mono" data-i18n="diary.loading">&gt; Carregando publicação...</p>
+      </article>
+      <aside class="diario-toc" id="diario-toc" aria-label="Sumário" hidden></aside>
+    </div>
   </main>
 
   <div class="lightbox" id="diario-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
