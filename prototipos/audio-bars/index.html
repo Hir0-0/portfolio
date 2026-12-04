@@ -1,3 +1,315 @@
-<!doctype html><meta charset="utf-8"><title>Demo placeholder</title>
-<style>html,body{margin:0;background:#0a0d0a;color:#54D930;font-family:monospace;height:100%;display:grid;place-items:center}</style>
-<div>&gt; PROTÓTIPO_PLACEHOLDER</div>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Audio Bars — Web Audio FFT</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0d0a;
+      color: #F2E8D5;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .bar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(10, 13, 10, 0.84);
+      border: 1px solid rgba(84, 217, 48, 0.35);
+      padding: 8px 12px;
+      backdrop-filter: blur(6px);
+      font-size: 11px;
+    }
+    .title {
+      color: #54D930;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    button, select {
+      border: 1px solid #04B2D9;
+      background: #0a0d0a;
+      color: #05AFF2;
+      padding: 5px 9px;
+      font: inherit;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    button:hover, button.is-on {
+      background: #04B2D9;
+      color: #0a0d0a;
+    }
+    button.primary {
+      border-color: #54D930;
+      color: #54D930;
+    }
+    button.primary:hover, button.primary.is-on {
+      background: #54D930;
+      color: #0a0d0a;
+    }
+    .status {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: rgba(242, 232, 213, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span class="title">&gt; AUDIO_BARS // WEB AUDIO FFT</span>
+    <div class="controls">
+      <button id="btn-synth" type="button" class="primary">▶ Synth Demo</button>
+      <button id="btn-mic" type="button">🎙 Microfone</button>
+      <button id="btn-stop" type="button">■ Parar</button>
+      <select id="sel-mode" aria-label="Modo visual">
+        <option value="bars">Barras FFT</option>
+        <option value="mirror">Espelho</option>
+        <option value="radial">Radial 360°</option>
+      </select>
+    </div>
+  </div>
+  <canvas id="c"></canvas>
+  <div class="status" id="status">MODO IDLE — CLIQUE EM "SYNTH DEMO" OU "MICROFONE" PARA FFT EM TEMPO REAL</div>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const btnSynth = document.getElementById("btn-synth");
+const btnMic = document.getElementById("btn-mic");
+const btnStop = document.getElementById("btn-stop");
+const selMode = document.getElementById("sel-mode");
+const statusEl = document.getElementById("status");
+
+const PALETTE = ["#54D930", "#04B2D9", "#05AFF2", "#F2A03D", "#F25430"];
+
+let audioCtx = null;
+let analyser = null;
+let freqData = null;
+let micStream = null;
+let synthTimer = null;
+let activeSource = "idle";
+let peaks = new Float32Array(64);
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resize);
+resize();
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.8;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function stopAll() {
+  if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+  if (micStream) {
+    micStream.getTracks().forEach(t => t.stop());
+    micStream = null;
+  }
+  activeSource = "idle";
+  btnSynth.classList.remove("is-on");
+  btnMic.classList.remove("is-on");
+  statusEl.textContent = "PARADO — CLIQUE EM SYNTH DEMO OU MICROFONE";
+}
+
+// Groove eletrônico sintetizado em tempo real roteado pelo AnalyserNode (FFT real)
+function startSynth() {
+  stopAll();
+  ensureAudio();
+  activeSource = "synth";
+  btnSynth.classList.add("is-on");
+  statusEl.textContent = "SYNTH DEMO ATIVO · 122 BPM · FFT REAL (256 BINS)";
+
+  const master = audioCtx.createGain();
+  master.gain.value = 0.25;
+  master.connect(analyser);
+  analyser.connect(audioCtx.destination);
+
+  const notes = [110, 130.81, 146.83, 164.81, 196, 220, 261.63, 329.63];
+  let step = 0;
+
+  const triggerStep = () => {
+    if (activeSource !== "synth" || !audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    // Kick a cada 4 tempos
+    if (step % 4 === 0) {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(140, now);
+      o.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+      g.gain.setValueAtTime(0.9, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      o.connect(g).connect(master);
+      o.start(now);
+      o.stop(now + 0.23);
+    }
+
+    // Hi-hat / ruído no contratempo
+    if (step % 2 === 1) {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "square";
+      o.frequency.setValueAtTime(800 + Math.random() * 1400, now);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      o.connect(g).connect(master);
+      o.start(now);
+      o.stop(now + 0.05);
+    }
+
+    // Arpejo construtivista
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = step % 3 === 0 ? "sawtooth" : "triangle";
+    osc.frequency.setValueAtTime(notes[(step * 3) % notes.length] * (step % 8 === 0 ? 2 : 1), now);
+    gain.gain.setValueAtTime(0.28, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain).connect(master);
+    osc.start(now);
+    osc.stop(now + 0.19);
+
+    step++;
+  };
+
+  triggerStep();
+  synthTimer = setInterval(triggerStep, 123);
+}
+
+async function startMic() {
+  stopAll();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    statusEl.textContent = "MICROFONE NÃO SUPORTADO NESTE NAVEGADOR — USE O SYNTH DEMO";
+    return;
+  }
+  try {
+    ensureAudio();
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const src = audioCtx.createMediaStreamSource(micStream);
+    // Conecta apenas ao analyser (sem destination para evitar microfonia)
+    try { analyser.disconnect(); } catch {}
+    src.connect(analyser);
+    activeSource = "mic";
+    btnMic.classList.add("is-on");
+    statusEl.textContent = "MICROFONE ATIVO · CAPTURANDO ESPECTRO FFT EM TEMPO REAL";
+  } catch {
+    statusEl.textContent = "PERMISSÃO DE MICROFONE NEGADA — USE O SYNTH DEMO";
+  }
+}
+
+btnSynth.onclick = startSynth;
+btnMic.onclick = startMic;
+btnStop.onclick = stopAll;
+
+function draw(t) {
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  ctx.fillStyle = "rgba(10, 13, 10, 0.28)";
+  ctx.fillRect(0, 0, W, H);
+
+  const count = 64;
+  const values = new Float32Array(count);
+
+  if (activeSource !== "idle" && analyser && freqData) {
+    analyser.getByteFrequencyData(freqData);
+    for (let i = 0; i < count; i++) {
+      values[i] = freqData[i] / 255;
+    }
+  } else {
+    // Onda suave em modo idle
+    for (let i = 0; i < count; i++) {
+      values[i] = 0.08 + 0.12 * (Math.sin(t * 0.002 + i * 0.25) * 0.5 + 0.5);
+    }
+  }
+
+  const mode = selMode.value;
+
+  if (mode === "radial") {
+    const cx = W / 2, cy = H / 2 + 16;
+    const baseR = Math.min(W, H) * 0.18;
+    const maxLen = Math.min(W, H) * 0.26;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 - Math.PI / 2;
+      const v = values[i];
+      const len = 8 + v * maxLen;
+      ctx.strokeStyle = PALETTE[i % PALETTE.length];
+      ctx.lineWidth = Math.max(2, (Math.PI * 2 * baseR) / count - 2);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * baseR, cy + Math.sin(ang) * baseR);
+      ctx.lineTo(cx + Math.cos(ang) * (baseR + len), cy + Math.sin(ang) * (baseR + len));
+      ctx.stroke();
+    }
+  } else {
+    const padX = 24;
+    const usableW = W - padX * 2;
+    const stepW = usableW / count;
+    const barW = Math.max(2, stepW - 3);
+
+    for (let i = 0; i < count; i++) {
+      const v = values[i];
+      peaks[i] = Math.max(v, peaks[i] - 0.008);
+      const x = padX + i * stepW;
+      const color = PALETTE[i % PALETTE.length];
+
+      if (mode === "mirror") {
+        const halfH = v * (H * 0.36);
+        ctx.fillStyle = color;
+        ctx.fillRect(x, H / 2 - halfH, barW, halfH * 2);
+      } else {
+        const h = Math.max(3, v * (H * 0.68));
+        const y = H - 36 - h;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, barW, h);
+        // Indicador de pico
+        const py = H - 36 - Math.max(3, peaks[i] * (H * 0.68));
+        ctx.fillStyle = "#F2E8D5";
+        ctx.fillRect(x, py - 3, barW, 2);
+      }
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

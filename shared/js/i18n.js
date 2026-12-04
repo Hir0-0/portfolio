@@ -116,7 +116,8 @@
       },
       prototypes: {
         title: "Protótipos",
-        subtitle: "Experimentos interativos. Cada protótipo roda direto no navegador."
+        subtitle: "Experimentos interativos. Cada protótipo roda direto no navegador.",
+        openFull: "Abrir em tela cheia ↗"
       },
       services: {
         title: "Serviços",
@@ -271,7 +272,8 @@
       },
       prototypes: {
         title: "Prototypes",
-        subtitle: "Interactive experiments. Every prototype runs right in the browser."
+        subtitle: "Interactive experiments. Every prototype runs right in the browser.",
+        openFull: "Open fullscreen ↗"
       },
       services: {
         title: "Services",
@@ -426,7 +428,8 @@
       },
       prototypes: {
         title: "Prototypes",
-        subtitle: "Expériences interactives. Chaque prototype tourne directement dans le navigateur."
+        subtitle: "Expériences interactives. Chaque prototype tourne directement dans le navigateur.",
+        openFull: "Ouvrir en plein écran ↗"
       },
       services: {
         title: "Services",
@@ -581,7 +584,8 @@
       },
       prototypes: {
         title: "プロトタイプ",
-        subtitle: "インタラクティブな実験作品。すべてブラウザ上で動作します。"
+        subtitle: "インタラクティブな実験作品。すべてブラウザ上で動作します。",
+        openFull: "全画面で開く ↗"
       },
       services: {
         title: "サービス",

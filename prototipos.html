@@ -45,13 +45,13 @@
       <aside class="proto-list" id="proto-list"></aside>
       <div>
         <div class="proto-stage">
-          <iframe id="proto-iframe" title="Demo" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads"></iframe>
+          <iframe id="proto-iframe" title="Demo" allow="microphone; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads"></iframe>
         </div>
         <div class="proto-meta">
           <h2 id="proto-title"></h2>
           <p class="mono" id="proto-tags"></p>
           <p id="proto-desc"></p>
-          <a id="proto-open" class="btn" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+          <a id="proto-open" class="btn" target="_blank" rel="noopener" data-i18n="prototypes.openFull">Abrir em tela cheia ↗</a>
         </div>
       </div>
     </div>
@@ -60,13 +60,12 @@
   <footer class="site-footer" data-chrome="footer"></footer>
 
 <script>
-// Cada protótipo vive em prototipos/<slug>/index.html
 const PROTOS = [
-  { slug:"campo-vetorial",  title:"Campo vetorial p5.js", tags:"p5.js · canvas",       desc:"Partículas seguindo um campo de fluxo Perlin." },
-  { slug:"sphere-glitch",   title:"Esfera glitch",        tags:"three.js · shader",    desc:"IcosaSfera com deformação no fragment shader." },
-  { slug:"typo-construct",  title:"Tipografia construct", tags:"html · css · js",      desc:"Sistema de poster generativo construtivista." },
-  { slug:"audio-bars",      title:"Audio bars",           tags:"web audio · canvas",   desc:"Visualização FFT reativa a microfone." },
-  { slug:"auroria",         title:"Auroria: as ruínas",   tags:"IndieGame · Roguelike · ColonySim · Survival", desc:"Embarque em uma aventura roguelike de exploração de dungeons, construção de cidades e gerenciamento de recursos." }
+  { slug:"campo-vetorial",  title:"Campo vetorial",       tags:"canvas · flow field",          desc:"Partículas seguindo um campo vetorial contínuo em tempo real." },
+  { slug:"sphere-glitch",   title:"Esfera glitch",        tags:"three.js · glsl shader",       desc:"Icosaedro 3D com deformação vertex/fragment shader, burst glitch e rotação interativa." },
+  { slug:"typo-construct",  title:"Tipografia construct", tags:"html · css · canvas",          desc:"Sistema de pôster generativo construtivista com exportação em PNG." },
+  { slug:"audio-bars",      title:"Audio bars",           tags:"web audio · fft · canvas",     desc:"Visualização FFT em tempo real com sintetizador demo integrado e entrada de microfone." },
+  { slug:"astoria",         title:"Astoria: The Abyss",   tags:"IndieGame · Roguelike · Web",  desc:"Versão publicada no GitHub Pages — roguelike de exploração de dungeons, combate tático e sobrevivência.", url:"https://hir0-0.github.io/Astoria-The-Abyss/" }
 ];
 
 const list = document.getElementById("proto-list");
@@ -75,7 +74,7 @@ const frame = document.getElementById("proto-iframe");
 function select(i) {
   document.querySelectorAll("#proto-list button").forEach((b, j) => b.classList.toggle("is-active", i === j));
   const p = PROTOS[i];
-  const demoUrl = `prototipos/${p.slug}/index.html`;
+  const demoUrl = p.url || `prototipos/${p.slug}/index.html`;
   frame.src = demoUrl;
   frame.title = `Demo — ${p.title}`;
   document.getElementById("proto-title").textContent = p.title;
