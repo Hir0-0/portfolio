@@ -19,6 +19,9 @@
   <link rel="stylesheet" href="shared/css/loading.css" />
   <link rel="stylesheet" href="shared/css/terminal.css" />
   <link rel="stylesheet" href="shared/css/layout.css" />
+  <link rel="stylesheet" href="shared/css/projetos.css" />
+  <link rel="stylesheet" href="shared/css/diario.css" />
+  <link rel="stylesheet" href="shared/css/home.css" />
 
   <script src="shared/js/utils.js"></script>
   <script src="shared/js/i18n.js"></script>
@@ -29,6 +32,7 @@
   <script src="shared/js/background-2d.js" defer></script>
   <script src="shared/js/background-3d.js" defer></script>
   <script src="shared/js/background-switch.js" defer></script>
+  <script src="shared/js/home.js" defer></script>
 </head>
 <body>
   <header class="site-header" data-chrome="header"></header>
@@ -51,6 +55,96 @@
           <a class="btn" href="consultoria.html" data-i18n="home.ctaServices">Serviços</a>
         </div>
       </div>
+    </section>
+
+    <!-- Projetos em Destaque -->
+    <section class="home-section" id="destaques">
+      <div class="home-section__head">
+        <div>
+          <div class="home-section__eyebrow prompt" data-i18n="home.featuredEyebrow">seleção // projetos em destaque</div>
+          <h2 data-i18n="home.featuredTitle">Projetos em Destaque</h2>
+        </div>
+        <a class="btn" href="projetos.html" data-i18n="home.featuredAll">Ver todos os projetos →</a>
+      </div>
+      <div class="home-featured-grid" id="home-featured-grid"></div>
+    </section>
+
+    <!-- Sobre / Disciplinas & Stack -->
+    <section class="home-section" id="sobre">
+      <div class="home-section__head">
+        <div>
+          <div class="home-section__eyebrow prompt" data-i18n="home.aboutEyebrow">manifesto // disciplinas &amp; stack</div>
+          <h2 data-i18n="home.aboutTitle">Entre código, estética e estratégia</h2>
+        </div>
+      </div>
+      <div class="home-about">
+        <div class="home-about__copy">
+          <p data-i18n="home.aboutP1">Meu trabalho cruza engenharia de software, direção visual, produção sonora e consultoria criativa de moda e marketing. Cada projeto nasce para ser funcional, memorável e interativo.</p>
+          <p data-i18n="home.aboutP2">De ferramentas SaaS e criptografia client-side a experiências jogáveis, ilustrações e trilhas — construo produtos digitais de ponta a ponta com identidade própria.</p>
+          <div class="home-about__cta">
+            <a class="btn btn--primary" href="consultoria.html#contato" data-i18n="home.aboutCta">Falar sobre um projeto →</a>
+          </div>
+        </div>
+
+        <div class="home-stack-grid">
+          <div class="stack-card">
+            <h3 data-i18n="home.stackEng">Engenharia &amp; Web</h3>
+            <div class="stack-card__chips">
+              <span class="proj-chip">TypeScript</span>
+              <span class="proj-chip">JavaScript</span>
+              <span class="proj-chip">React</span>
+              <span class="proj-chip">HTML5 / CSS3</span>
+              <span class="proj-chip">Web Crypto</span>
+              <span class="proj-chip">IndexedDB / PWA</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="home.stackDesign">Design &amp; Ilustração</h3>
+            <div class="stack-card__chips">
+              <span class="proj-chip">UI / UX</span>
+              <span class="proj-chip">Identidade Visual</span>
+              <span class="proj-chip">Ilustração Digital</span>
+              <span class="proj-chip">Low-Poly / Pixel Art</span>
+              <span class="proj-chip">Motion</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="home.stackAudio">Áudio &amp; Games</h3>
+            <div class="stack-card__chips">
+              <span class="proj-chip">Beatmaking</span>
+              <span class="proj-chip">Sound Design</span>
+              <span class="proj-chip">Canvas / Three.js</span>
+              <span class="proj-chip">Game Systems</span>
+              <span class="proj-chip">Web Audio API</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="home.stackMkt">Moda &amp; Marketing</h3>
+            <div class="stack-card__chips">
+              <span class="proj-chip">Branding</span>
+              <span class="proj-chip">Direção Criativa</span>
+              <span class="proj-chip">Posicionamento</span>
+              <span class="proj-chip">Planejamento Editorial</span>
+              <span class="proj-chip">Prospecção B2B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Últimas do Diário -->
+    <section class="home-section" id="ultimas-diario">
+      <div class="home-section__head">
+        <div>
+          <div class="home-section__eyebrow prompt" data-i18n="home.diaryEyebrow">moleskine // publicações recentes</div>
+          <h2 data-i18n="home.diaryTitle">Últimas do Diário</h2>
+        </div>
+        <a class="btn" href="diario/" data-i18n="home.diaryAll">Abrir Diário completo →</a>
+      </div>
+      <div class="home-diary-grid" id="home-diary-grid"></div>
     </section>
   </main>
 
