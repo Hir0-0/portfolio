@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio &middot; Diário Criativo</title>
-  <meta name="description" content="Ilustrador, produtor, desenvolvedor e consultor. Portfólio experimental construtivista." />
-  <meta property="og:title" content="Portfolio &middot; Diário Criativo" />
-  <meta property="og:description" content="Ilustrador, produtor, desenvolvedor e consultor." />
+  <title>ヒロ // Hiro · ATELIÊ DIGITAL // PORTFOLIO</title>
+  <meta name="description" content="ヒロ // Hiro — Ilustrador, produtor, desenvolvedor, designer e consultor de moda e marketing. Ateliê Digital &amp; Portfólio construtivista." />
+  <meta property="og:title" content="ヒロ // Hiro · ATELIÊ DIGITAL // PORTFOLIO" />
+  <meta property="og:description" content="Ilustrador, produtor, desenvolvedor, designer e consultor de moda e marketing." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
 
@@ -21,7 +21,9 @@
   <link rel="stylesheet" href="shared/css/layout.css" />
 
   <script src="shared/js/utils.js"></script>
+  <script src="shared/js/i18n.js"></script>
   <script src="shared/js/loading.js"></script>
+  <script src="shared/js/chrome.js" defer></script>
   <script src="shared/js/theme-toggle.js" defer></script>
   <script src="shared/js/menu.js" defer></script>
   <script src="shared/js/background-2d.js" defer></script>
@@ -29,42 +31,29 @@
   <script src="shared/js/background-switch.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="index.html"><img src="shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="index.html">Home</a>
-      <a href="galeria.html">Galeria</a>
-      <a href="beats.html">Beats</a>
-      <a href="prototipos.html">Protótipos</a>
-      <a href="consultoria.html">Serviços</a>
-      <a href="diario/">Diário</a>
-    </nav>
-  </header>
+  <header class="site-header" data-chrome="header"></header>
 
   <main>
     <section class="hero">
       <div class="hero__inner">
-        <div class="hero__eyebrow prompt mono">sessão iniciada // bem-vindo</div>
+        <div class="hero__eyebrow prompt mono" data-i18n="home.eyebrow">ヒロ // hiro · sessão iniciada</div>
         <h1 class="hero__title">
-          <span class="glitch" data-text="ATELIÊ_">ATELIÊ_</span><br />
-          <span class="glitch" data-text="DIGITAL">DIGITAL</span>
+          <span class="glitch" data-text="ATELIÊ_" data-i18n-glitch="home.title1">ATELIÊ_</span><br />
+          <span class="glitch" data-text="DIGITAL" data-i18n-glitch="home.title2">DIGITAL</span>
         </h1>
-        <p class="hero__sub">
-          <b>Ilustrador</b> &middot; <b>Produtor</b> &middot; <b>Desenvolvedor</b> &middot; <b>Consultor</b>.
-          Um caderno experimental onde código, traço e ritmo se sobrepõem.
+        <p class="hero__sub" data-i18n-html="home.subHtml">
+          <b>Ilustrador</b> &middot; <b>Produtor</b> &middot; <b>Desenvolvedor</b> &middot; <b>Designer</b> &middot; <b>Consultor de Moda e Marketing</b>.
+          Um laboratório interativo onde código, estética, traço e ritmo se encontram.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="galeria.html">Ver Galeria →</a>
-          <a class="btn" href="consultoria.html">Serviços</a>
+          <a class="btn btn--primary" href="prototipos.html" data-i18n="home.ctaPrimary">Explorar Demos →</a>
+          <a class="btn" href="galeria.html" data-i18n="home.ctaSecondary">Ver Galeria</a>
+          <a class="btn" href="consultoria.html" data-i18n="home.ctaServices">Serviços</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> · feito à mão · construtivismo digital</p>
-    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
-  </footer>
+  <footer class="site-footer" data-chrome="footer"></footer>
 </body>
 </html>

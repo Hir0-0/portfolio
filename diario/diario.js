@@ -7,8 +7,22 @@
     diario: "Diário",
     artigo: "Artigo",
     trabalho: "Trabalho",
+    pesquisa: "Pesquisa",
     nota: "Nota"
   };
+
+  function getLocale() {
+    const map = { pt: "pt-BR", en: "en-US", fr: "fr-FR", ja: "ja-JP" };
+    return map[window.LVi18n ? LVi18n.getLang() : "pt"] || "pt-BR";
+  }
+
+  function t(key, fallback) {
+    return window.LVi18n ? LVi18n.t(key, fallback) : fallback;
+  }
+
+  function getTypeLabel(typeKey) {
+    return t(`diary.${typeKey}`, TYPE_LABELS[typeKey] || typeKey);
+  }
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -33,7 +47,7 @@
     const parts = String(iso).split("-").map(Number);
     if (parts.length !== 3 || parts.some(Number.isNaN)) return escapeHtml(iso);
     const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-    return new Intl.DateTimeFormat("pt-BR", {
+    return new Intl.DateTimeFormat(getLocale(), {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -198,17 +212,18 @@
         : posts.filter(p => (p.type || "diario") === currentType);
 
       if (countEl) {
-        countEl.textContent = `${list.length} ${list.length === 1 ? "publicação" : "publicações"}`;
+        const unit = list.length === 1 ? t("diary.singular", "publicação") : t("diary.plural", "publicações");
+        countEl.textContent = `${list.length} ${unit}`;
       }
 
       if (!list.length) {
-        grid.innerHTML = `<div class="diario-empty">&gt; Nenhuma publicação nesta categoria ainda.</div>`;
+        grid.innerHTML = `<div class="diario-empty">${escapeHtml(t("diary.empty", "> Nenhuma publicação nesta categoria ainda."))}</div>`;
         return;
       }
 
       grid.innerHTML = list.map(p => {
         const typeKey = p.type || "diario";
-        const typeLabel = TYPE_LABELS[typeKey] || typeKey;
+        const typeLabel = getTypeLabel(typeKey);
         const cover = sanitizeUrl(p.cover);
         const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean) : [];
         const imgCount = Array.isArray(p.images) ? p.images.length : 0;
@@ -240,6 +255,7 @@
       });
     }
 
+    document.addEventListener("lv:langchange", renderFeed);
     renderFeed();
   }
 
@@ -290,18 +306,18 @@
     }
 
     const typeKey = post.type || "diario";
-    const typeLabel = TYPE_LABELS[typeKey] || typeKey;
+    const typeLabel = getTypeLabel(typeKey);
     const cover = sanitizeUrl(post.cover);
     const tags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
     const images = Array.isArray(post.images) ? post.images.filter(img => img && sanitizeUrl(img.src)) : [];
     const attachments = Array.isArray(post.attachments) ? post.attachments.filter(a => a && sanitizeUrl(a.url)) : [];
 
     container.innerHTML = `
-      <a class="diario-back" href="./">← Voltar ao Diário</a>
+      <a class="diario-back" href="./" data-i18n="diary.back">${escapeHtml(t("diary.back", "← Voltar ao Diário"))}</a>
       <header class="diario-post__header">
         <div class="diario-post__meta">
           <span class="date">${formatDate(post.date)}</span>
-          <span class="diario-badge">${escapeHtml(typeLabel)}</span>
+          <span class="diario-badge" data-i18n="diary.${escapeHtml(typeKey)}">${escapeHtml(typeLabel)}</span>
         </div>
         <h1>${escapeHtml(post.title)}</h1>
         ${tags.length ? `<div class="diario-post__tags">${escapeHtml(tags.join(" · "))}</div>` : ""}
@@ -310,7 +326,7 @@
       <div class="diario-post__body">${bodyHtml}</div>
       ${images.length ? `
         <section class="diario-gallery">
-          <h2>Imagens</h2>
+          <h2 data-i18n="diary.imagesHeading">${escapeHtml(t("diary.imagesHeading", "Imagens"))}</h2>
           <div class="diario-gallery__grid">
             ${images.map(img => `
               <figure class="diario-gallery__item" data-zoom="1" data-src="${escapeHtml(sanitizeUrl(img.src))}" data-caption="${escapeHtml(img.caption || post.title)}">
@@ -323,7 +339,7 @@
       ` : ""}
       ${attachments.length ? `
         <section class="diario-attachments">
-          <h2>Anexos &amp; Referências</h2>
+          <h2 data-i18n="diary.attachmentsHeading">${escapeHtml(t("diary.attachmentsHeading", "Anexos & Referências"))}</h2>
           <div class="diario-attachments__list">
             ${attachments.map(a => `
               <a class="btn" href="${escapeHtml(sanitizeUrl(a.url))}" target="_blank" rel="noopener">${escapeHtml(a.label || "Abrir anexo")} →</a>

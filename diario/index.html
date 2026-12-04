@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Diário · Portfolio</title>
-  <meta name="description" content="Moleskine digital — artigos, trabalhos, anotações, processos e fragmentos." />
-  <meta property="og:title" content="Diário · Portfolio" />
-  <meta property="og:description" content="Moleskine digital — artigos, trabalhos, anotações, processos e fragmentos." />
+  <title>Diário · ヒロ // Hiro</title>
+  <meta name="description" content="Moleskine digital — artigos, trabalhos, pesquisas, anotações e fragmentos." />
+  <meta property="og:title" content="Diário · ヒロ // Hiro" />
+  <meta property="og:description" content="Moleskine digital — artigos, trabalhos, pesquisas, anotações e fragmentos." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
 
@@ -22,7 +22,9 @@
   <link rel="stylesheet" href="../shared/css/diario.css" />
 
   <script src="../shared/js/utils.js"></script>
+  <script src="../shared/js/i18n.js"></script>
   <script src="../shared/js/loading.js"></script>
+  <script src="../shared/js/chrome.js" defer></script>
   <script src="../shared/js/theme-toggle.js" defer></script>
   <script src="../shared/js/menu.js" defer></script>
   <script src="../shared/js/background-2d.js" defer></script>
@@ -31,34 +33,24 @@
   <script src="diario.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="../index.html"><img src="../shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="../index.html">Home</a>
-      <a href="../galeria.html">Galeria</a>
-      <a href="../beats.html">Beats</a>
-      <a href="../prototipos.html">Protótipos</a>
-      <a href="../consultoria.html">Serviços</a>
-      <a href="./">Diário</a>
-    </nav>
-  </header>
+  <header class="site-header" data-chrome="header"></header>
 
   <main>
     <section class="page-header">
       <div class="container">
-        <h1>Diário</h1>
-        <p>Moleskine digital — artigos, trabalhos acadêmicos, anotações de processo, sketches e registros com imagens.</p>
+        <h1 data-i18n="diary.title">Diário</h1>
+        <p data-i18n="diary.subtitle">Moleskine digital — artigos, trabalhos acadêmicos, pesquisas, processos e registros com imagens.</p>
       </div>
     </section>
 
     <div class="diario-toolbar">
       <div class="diario-filters" id="diario-filters">
-        <button type="button" class="is-active" data-type="all">Todos</button>
-        <button type="button" data-type="artigo">Artigos</button>
-        <button type="button" data-type="trabalho">Trabalhos</button>
-        <button type="button" data-type="diario">Diário</button>
-        <button type="button" data-type="nota">Notas</button>
+        <button type="button" class="is-active" data-type="all" data-i18n="diary.all">Todos</button>
+        <button type="button" data-type="artigo" data-i18n="diary.artigo">Artigos</button>
+        <button type="button" data-type="trabalho" data-i18n="diary.trabalho">Trabalhos</button>
+        <button type="button" data-type="pesquisa" data-i18n="diary.pesquisa">Pesquisa</button>
+        <button type="button" data-type="diario" data-i18n="diary.diario">Diário</button>
+        <button type="button" data-type="nota" data-i18n="diary.nota">Notas</button>
       </div>
       <span class="diario-count mono" id="diario-count"></span>
     </div>
@@ -81,9 +73,6 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> · diário · moleskine digital</p>
-    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
-  </footer>
+  <footer class="site-footer" data-chrome="footer" data-footer="diario"></footer>
 </body>
 </html>

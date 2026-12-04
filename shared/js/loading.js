@@ -27,12 +27,12 @@
                                                              
 
 
-  &gt;&gt;&gt; PORTFOLIO // DIARIO_CRIATIVO &lt;&lt;&lt;
+  &gt;&gt;&gt; ヒロ // HIRO &middot; ATELIÊ DIGITAL // PORTFOLIO &lt;&lt;&lt;
       </pre>
-      <div class="loading-text">CARREGANDO<span class="loading-cursor"></span></div>
+      <div class="loading-text"><span id="loading-label">${window.LVi18n ? LVi18n.t("loading.text") : "CARREGANDO"}</span><span class="loading-cursor"></span></div>
       <div class="loading-bar" id="loading-bar"></div>
       <div class="loading-meta">
-        <span>v.0.1.0</span>
+        <span>v.0.2.0</span>
         <span id="loading-pct">0%</span>
         <span>boot_seq</span>
       </div>

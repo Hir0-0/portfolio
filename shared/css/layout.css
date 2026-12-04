@@ -506,19 +506,25 @@ main {
   .site-logo img {
     height: 32px;
   }
-  .theme-toggle {
-    margin-left: auto;
-    padding: 0.35rem 0.55rem;
+  .header-controls {
+    gap: 0.35rem;
+  }
+  .lang-select {
+    padding: 0.33rem 0.38rem;
     font-size: 0.62rem;
     letter-spacing: 0.05em;
+  }
+  .theme-toggle {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
     white-space: nowrap;
   }
   .nav-toggle {
     display: inline-flex;
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    order: 3;
+    width: 34px;
+    height: 34px;
   }
   .site-nav {
     position: absolute;

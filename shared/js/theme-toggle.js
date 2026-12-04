@@ -7,14 +7,18 @@
   document.documentElement.setAttribute("data-theme", saved);
 
   document.addEventListener("DOMContentLoaded", () => {
-    const header = document.querySelector(".site-header");
-    if (!header) return;
+    const target = document.querySelector(".header-controls") || document.querySelector(".site-header");
+    if (!target) return;
 
     const btn = document.createElement("button");
     btn.className = "theme-toggle";
     btn.type = "button";
-    btn.setAttribute("aria-label", "Alternar tema");
-    header.appendChild(btn);
+    btn.setAttribute("aria-label", window.LVi18n ? LVi18n.t("theme.aria") : "Alternar tema");
+    btn.setAttribute("data-i18n-attr", "aria-label:theme.aria");
+
+    const navToggle = target.querySelector(".nav-toggle");
+    if (navToggle) target.insertBefore(btn, navToggle);
+    else target.appendChild(btn);
 
     const render = () => {
       const t = document.documentElement.getAttribute("data-theme");

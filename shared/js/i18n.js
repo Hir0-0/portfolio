@@ -1,0 +1,438 @@
+/* =========================================================
+   i18n.js — sistema multilíngue (PT-BR, EN, FR, JA)
+   Zero build, persistido em localStorage ("lv-lang")
+   ========================================================= */
+(function (global) {
+  const STORAGE_KEY = "lv-lang";
+  const SUPPORTED = ["pt", "en", "fr", "ja"];
+  const HTML_LANG = { pt: "pt-BR", en: "en", fr: "fr", ja: "ja" };
+
+  const DICT = {
+    pt: {
+      brand: {
+        siteName: "ヒロ // Hiro · Ateliê Digital",
+        logoAlt: "Logo ヒロ // Hiro"
+      },
+      nav: {
+        ariaMain: "Navegação principal",
+        openMenu: "Abrir menu",
+        home: "Home",
+        projects: "Projetos",
+        gallery: "Galeria",
+        beats: "Beats",
+        prototypes: "Protótipos",
+        services: "Serviços",
+        diary: "Diário"
+      },
+      lang: {
+        label: "Selecionar idioma"
+      },
+      theme: {
+        aria: "Alternar tema"
+      },
+      loading: {
+        text: "CARREGANDO"
+      },
+      footer: {
+        main: "ヒロ // Hiro · ATELIÊ DIGITAL // PORTFOLIO · construtivismo digital",
+        diary: "ヒロ // Hiro · diário · moleskine digital"
+      },
+      home: {
+        eyebrow: "ヒロ // hiro · sessão iniciada",
+        title1: "ATELIÊ_",
+        title2: "DIGITAL",
+        subHtml: "<b>Ilustrador</b> &middot; <b>Produtor</b> &middot; <b>Desenvolvedor</b> &middot; <b>Designer</b> &middot; <b>Consultor de Moda e Marketing</b>. Um laboratório interativo onde código, estética, traço e ritmo se encontram.",
+        ctaPrimary: "Explorar Demos →",
+        ctaSecondary: "Ver Galeria",
+        ctaServices: "Serviços"
+      },
+      gallery: {
+        title: "Galeria",
+        subtitle: "Ilustrações, sketches, personagens e experimentos em movimento.",
+        all: "Todos",
+        digital: "Digital",
+        sketch: "Sketch",
+        character: "Personagem",
+        motion: "Motion",
+        processTitle: "Processo criativo"
+      },
+      beats: {
+        title: "Beats",
+        subtitle: "Toca-discos virtual. Produções autorais e o que está rolando no Radinho do estúdio.",
+        tabOriginal: "Produções Autorais",
+        tabRadio: "Mais Tocadas no Radinho"
+      },
+      prototypes: {
+        title: "Protótipos",
+        subtitle: "Experimentos interativos. Cada protótipo roda direto no navegador."
+      },
+      services: {
+        title: "Serviços",
+        subtitle: "Consultoria de moda e marketing, design, desenvolvimento e encomendas de ilustração.",
+        offerHeading: "O que ofereço",
+        casesHeading: "Cases",
+        contactHeading: "Contato",
+        namePh: "Seu nome",
+        emailPh: "E-mail",
+        subjectPh: "Assunto",
+        messagePh: "Conte-me sobre o projeto",
+        sendBtn: "Enviar →",
+        formPending: "> Formulário ainda sem endpoint Formspree configurado. Use o link de E-mail abaixo."
+      },
+      diary: {
+        title: "Diário",
+        subtitle: "Moleskine digital — artigos, trabalhos acadêmicos, pesquisas, processos e registros com imagens.",
+        all: "Todos",
+        artigo: "Artigos",
+        trabalho: "Trabalhos",
+        pesquisa: "Pesquisa",
+        diario: "Diário",
+        nota: "Notas",
+        back: "← Voltar ao Diário",
+        loading: "> Carregando publicação...",
+        notFoundTitle: "Publicação não encontrada",
+        notFoundDesc: "O registro solicitado não existe ou foi movido.",
+        empty: "> Nenhuma publicação nesta categoria ainda.",
+        imagesHeading: "Imagens",
+        attachmentsHeading: "Anexos & Referências",
+        singular: "publicação",
+        plural: "publicações"
+      }
+    },
+
+    en: {
+      brand: {
+        siteName: "ヒロ // Hiro · Digital Atelier",
+        logoAlt: "ヒロ // Hiro Logo"
+      },
+      nav: {
+        ariaMain: "Main navigation",
+        openMenu: "Open menu",
+        home: "Home",
+        projects: "Projects",
+        gallery: "Gallery",
+        beats: "Beats",
+        prototypes: "Prototypes",
+        services: "Services",
+        diary: "Journal"
+      },
+      lang: {
+        label: "Select language"
+      },
+      theme: {
+        aria: "Toggle theme"
+      },
+      loading: {
+        text: "LOADING"
+      },
+      footer: {
+        main: "ヒロ // Hiro · DIGITAL ATELIER // PORTFOLIO · digital constructivism",
+        diary: "ヒロ // Hiro · journal · digital moleskine"
+      },
+      home: {
+        eyebrow: "ヒロ // hiro · session started",
+        title1: "DIGITAL_",
+        title2: "ATELIER",
+        subHtml: "<b>Illustrator</b> &middot; <b>Producer</b> &middot; <b>Developer</b> &middot; <b>Designer</b> &middot; <b>Fashion &amp; Marketing Consultant</b>. An interactive lab where code, aesthetics, linework, and rhythm collide.",
+        ctaPrimary: "Explore Demos →",
+        ctaSecondary: "View Gallery",
+        ctaServices: "Services"
+      },
+      gallery: {
+        title: "Gallery",
+        subtitle: "Illustrations, sketches, characters, and motion experiments.",
+        all: "All",
+        digital: "Digital",
+        sketch: "Sketch",
+        character: "Character",
+        motion: "Motion",
+        processTitle: "Creative process"
+      },
+      beats: {
+        title: "Beats",
+        subtitle: "Virtual turntable. Original productions and what's spinning on the studio radio.",
+        tabOriginal: "Original Productions",
+        tabRadio: "Studio Radio Picks"
+      },
+      prototypes: {
+        title: "Prototypes",
+        subtitle: "Interactive experiments. Every prototype runs right in the browser."
+      },
+      services: {
+        title: "Services",
+        subtitle: "Fashion & marketing consulting, design, development, and illustration commissions.",
+        offerHeading: "What I offer",
+        casesHeading: "Selected Cases",
+        contactHeading: "Contact",
+        namePh: "Your name",
+        emailPh: "Email",
+        subjectPh: "Subject",
+        messagePh: "Tell me about your project",
+        sendBtn: "Send →",
+        formPending: "> Formspree endpoint is not configured yet. Please use the Email link below."
+      },
+      diary: {
+        title: "Journal",
+        subtitle: "Digital moleskine — articles, academic papers, research, process notes, and visual logs.",
+        all: "All",
+        artigo: "Articles",
+        trabalho: "Papers",
+        pesquisa: "Research",
+        diario: "Journal",
+        nota: "Notes",
+        back: "← Back to Journal",
+        loading: "> Loading entry...",
+        notFoundTitle: "Entry not found",
+        notFoundDesc: "The requested entry does not exist or has been moved.",
+        empty: "> No entries in this category yet.",
+        imagesHeading: "Images",
+        attachmentsHeading: "Attachments & References",
+        singular: "entry",
+        plural: "entries"
+      }
+    },
+
+    fr: {
+      brand: {
+        siteName: "ヒロ // Hiro · Atelier Numérique",
+        logoAlt: "Logo ヒロ // Hiro"
+      },
+      nav: {
+        ariaMain: "Navigation principale",
+        openMenu: "Ouvrir le menu",
+        home: "Accueil",
+        projects: "Projets",
+        gallery: "Galerie",
+        beats: "Beats",
+        prototypes: "Prototypes",
+        services: "Services",
+        diary: "Journal"
+      },
+      lang: {
+        label: "Choisir la langue"
+      },
+      theme: {
+        aria: "Changer le thème"
+      },
+      loading: {
+        text: "CHARGEMENT"
+      },
+      footer: {
+        main: "ヒロ // Hiro · ATELIER NUMÉRIQUE // PORTFOLIO · constructivisme digital",
+        diary: "ヒロ // Hiro · journal · carnet numérique"
+      },
+      home: {
+        eyebrow: "ヒロ // hiro · session démarrée",
+        title1: "ATELIER_",
+        title2: "DIGITAL",
+        subHtml: "<b>Illustrateur</b> &middot; <b>Producteur</b> &middot; <b>Développeur</b> &middot; <b>Designer</b> &middot; <b>Consultant Mode &amp; Marketing</b>. Un laboratoire interactif où code, esthétique, trait et rythme se rencontrent.",
+        ctaPrimary: "Explorer les Démos →",
+        ctaSecondary: "Voir la Galerie",
+        ctaServices: "Services"
+      },
+      gallery: {
+        title: "Galerie",
+        subtitle: "Illustrations, croquis, personnages et expériences en mouvement.",
+        all: "Tous",
+        digital: "Digital",
+        sketch: "Croquis",
+        character: "Personnage",
+        motion: "Motion",
+        processTitle: "Processus créatif"
+      },
+      beats: {
+        title: "Beats",
+        subtitle: "Platine virtuelle. Productions originales et sélection de la radio du studio.",
+        tabOriginal: "Productions Originales",
+        tabRadio: "Radio du Studio"
+      },
+      prototypes: {
+        title: "Prototypes",
+        subtitle: "Expériences interactives. Chaque prototype tourne directement dans le navigateur."
+      },
+      services: {
+        title: "Services",
+        subtitle: "Conseil mode & marketing, design, développement et commandes d'illustration.",
+        offerHeading: "Ce que je propose",
+        casesHeading: "Études de cas",
+        contactHeading: "Contact",
+        namePh: "Votre nom",
+        emailPh: "E-mail",
+        subjectPh: "Sujet",
+        messagePh: "Parlez-moi de votre projet",
+        sendBtn: "Envoyer →",
+        formPending: "> Le point de terminaison Formspree n'est pas encore configuré. Utilisez l'e-mail ci-dessous."
+      },
+      diary: {
+        title: "Journal",
+        subtitle: "Carnet numérique — articles, travaux universitaires, recherches, processus et images.",
+        all: "Tous",
+        artigo: "Articles",
+        trabalho: "Travaux",
+        pesquisa: "Recherche",
+        diario: "Journal",
+        nota: "Notes",
+        back: "← Retour au Journal",
+        loading: "> Chargement de la publication...",
+        notFoundTitle: "Publication introuvable",
+        notFoundDesc: "L'article demandé n'existe pas ou a été déplacé.",
+        empty: "> Aucune publication dans cette catégorie pour le moment.",
+        imagesHeading: "Images",
+        attachmentsHeading: "Pièces jointes & Références",
+        singular: "publication",
+        plural: "publications"
+      }
+    },
+
+    ja: {
+      brand: {
+        siteName: "ヒロ // Hiro · デジタルアトリエ",
+        logoAlt: "ヒロ // Hiro ロゴ"
+      },
+      nav: {
+        ariaMain: "メインナビゲーション",
+        openMenu: "メニューを開く",
+        home: "ホーム",
+        projects: "プロジェクト",
+        gallery: "ギャラリー",
+        beats: "ビーツ",
+        prototypes: "プロトタイプ",
+        services: "サービス",
+        diary: "ダイアリー"
+      },
+      lang: {
+        label: "言語を選択"
+      },
+      theme: {
+        aria: "テーマを切り替え"
+      },
+      loading: {
+        text: "読み込み中"
+      },
+      footer: {
+        main: "ヒロ // Hiro · ATELIÊ DIGITAL // PORTFOLIO · デジタル構成主義",
+        diary: "ヒロ // Hiro · ダイアリー · デジタルノート"
+      },
+      home: {
+        eyebrow: "ヒロ // hiro · セッション開始",
+        title1: "ATELIÊ_",
+        title2: "DIGITAL",
+        subHtml: "<b>イラストレーター</b> &middot; <b>プロデューサー</b> &middot; <b>開発者</b> &middot; <b>デザイナー</b> &middot; <b>ファッション＆マーケティングコンサルタント</b>。コード、造形、線、リズムが交差する実験的デジタルアトリエ。",
+        ctaPrimary: "デモを体験 →",
+        ctaSecondary: "ギャラリーを見る",
+        ctaServices: "サービス"
+      },
+      gallery: {
+        title: "ギャラリー",
+        subtitle: "イラスト、スケッチ、キャラクター、モーション実験。",
+        all: "すべて",
+        digital: "デジタル",
+        sketch: "スケッチ",
+        character: "キャラクター",
+        motion: "モーション",
+        processTitle: "制作プロセス"
+      },
+      beats: {
+        title: "ビーツ",
+        subtitle: "バーチャル・ターンテーブル。オリジナル楽曲とスタジオラジオのお気に入り。",
+        tabOriginal: "オリジナル楽曲",
+        tabRadio: "スタジオラジオ"
+      },
+      prototypes: {
+        title: "プロトタイプ",
+        subtitle: "インタラクティブな実験作品。すべてブラウザ上で動作します。"
+      },
+      services: {
+        title: "サービス",
+        subtitle: "ファッション＆マーケティング相談、デザイン、開発、イラスト制作。",
+        offerHeading: "提供サービス",
+        casesHeading: "制作事例",
+        contactHeading: "お問い合わせ",
+        namePh: "お名前",
+        emailPh: "メールアドレス",
+        subjectPh: "件名",
+        messagePh: "プロジェクトについてお聞かせください",
+        sendBtn: "送信 →",
+        formPending: "> Formspreeの送信先が未設定です。下のメールリンクからご連絡ください。"
+      },
+      diary: {
+        title: "ダイアリー",
+        subtitle: "デジタルノート — 記事、大学レポート、リサーチ、制作記録と写真。",
+        all: "すべて",
+        artigo: "記事",
+        trabalho: "レポート",
+        pesquisa: "リサーチ",
+        diario: "日記",
+        nota: "ノート",
+        back: "← ダイアリーへ戻る",
+        loading: "> 記事を読み込み中...",
+        notFoundTitle: "記事が見つかりません",
+        notFoundDesc: "指定された記事は存在しないか、移動されました。",
+        empty: "> このカテゴリにはまだ投稿がありません。",
+        imagesHeading: "画像",
+        attachmentsHeading: "添付・参考リンク",
+        singular: "件",
+        plural: "件"
+      }
+    }
+  };
+
+  function readSaved() {
+    const saved = global.LV ? global.LV.storage.get(STORAGE_KEY, "pt") : "pt";
+    return SUPPORTED.includes(saved) ? saved : "pt";
+  }
+
+  let currentLang = readSaved();
+  document.documentElement.lang = HTML_LANG[currentLang] || "pt-BR";
+
+  function lookup(obj, path) {
+    return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+  }
+
+  function t(key, fallback) {
+    const val = lookup(DICT[currentLang], key);
+    if (val !== undefined) return val;
+    const ptVal = lookup(DICT.pt, key);
+    return ptVal !== undefined ? ptVal : (fallback !== undefined ? fallback : key);
+  }
+
+  function apply(root = document) {
+    root.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    root.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    root.querySelectorAll("[data-i18n-glitch]").forEach((el) => {
+      const text = t(el.dataset.i18nGlitch);
+      el.textContent = text;
+      el.setAttribute("data-text", text);
+    });
+    root.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+      el.dataset.i18nAttr.split(";").forEach((pair) => {
+        const [attr, key] = pair.split(":").map(s => s && s.trim());
+        if (attr && key) el.setAttribute(attr, t(key));
+      });
+    });
+    document.querySelectorAll(".lang-select").forEach((sel) => {
+      if (sel.value !== currentLang) sel.value = currentLang;
+    });
+  }
+
+  function setLang(lang) {
+    if (!SUPPORTED.includes(lang) || lang === currentLang) return;
+    currentLang = lang;
+    if (global.LV) global.LV.storage.set(STORAGE_KEY, lang);
+    document.documentElement.lang = HTML_LANG[lang] || "pt-BR";
+    apply(document);
+    document.dispatchEvent(new CustomEvent("lv:langchange", { detail: { lang } }));
+  }
+
+  function getLang() {
+    return currentLang;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => apply(document));
+
+  global.LVi18n = { t, apply, setLang, getLang, SUPPORTED };
+})(window);

@@ -93,12 +93,42 @@
   padding: 1.5rem;
 }
 
+/* Controles do Header (Idioma + Tema + Menu mobile) */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.lang-select {
+  padding: 0.42rem 0.55rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--fg);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  font-family: "JetBrains Mono", "Science Gothic", monospace;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.lang-select:hover,
+.lang-select:focus {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+.lang-select option {
+  background: var(--bg);
+  color: var(--fg);
+}
+
 /* Toggle de tema */
 .theme-toggle {
   position: relative;
   top: auto;
   right: auto;
-   margin-left: 1rem;
   z-index: 50;
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--border);
@@ -107,6 +137,8 @@
   letter-spacing: 0.1em;
   color: var(--fg);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   font-family: "JetBrains Mono", "Science Gothic", monospace;
+  white-space: nowrap;
 }
 .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }

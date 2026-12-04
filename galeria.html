@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Galeria · Portfolio</title>
+  <title>Galeria · ヒロ // Hiro</title>
   <meta name="description" content="Galeria de ilustrações, sketches e animações." />
-  <meta property="og:title" content="Galeria · Portfolio" />
+  <meta property="og:title" content="Galeria · ヒロ // Hiro" />
   <meta property="og:description" content="Galeria de ilustrações, sketches e animações." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
@@ -21,7 +21,9 @@
   <link rel="stylesheet" href="shared/css/layout.css" />
 
   <script src="shared/js/utils.js"></script>
+  <script src="shared/js/i18n.js"></script>
   <script src="shared/js/loading.js"></script>
+  <script src="shared/js/chrome.js" defer></script>
   <script src="shared/js/theme-toggle.js" defer></script>
   <script src="shared/js/menu.js" defer></script>
   <script src="shared/js/background-2d.js" defer></script>
@@ -29,33 +31,22 @@
   <script src="shared/js/background-switch.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="index.html"><img src="shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="index.html">Home</a>
-      <a href="galeria.html">Galeria</a>
-      <a href="beats.html">Beats</a>
-      <a href="prototipos.html">Protótipos</a>
-      <a href="consultoria.html">Serviços</a>
-      <a href="diario/">Diário</a>
-    </nav>
-  </header>
+  <header class="site-header" data-chrome="header"></header>
 
   <main>
     <section class="page-header">
       <div class="container">
-        <h1>Galeria</h1>
-        <p>Ilustrações, sketches, personagens e experimentos em movimento.</p>
+        <h1 data-i18n="gallery.title">Galeria</h1>
+        <p data-i18n="gallery.subtitle">Ilustrações, sketches, personagens e experimentos em movimento.</p>
       </div>
     </section>
 
     <div class="gallery-filters" id="filters">
-      <button type="button" class="is-active" data-cat="all">Todos</button>
-      <button type="button" data-cat="digital">Digital</button>
-      <button type="button" data-cat="sketch">Sketch</button>
-      <button type="button" data-cat="personagem">Personagem</button>
-      <button type="button" data-cat="motion">Motion</button>
+      <button type="button" class="is-active" data-cat="all" data-i18n="gallery.all">Todos</button>
+      <button type="button" data-cat="digital" data-i18n="gallery.digital">Digital</button>
+      <button type="button" data-cat="sketch" data-i18n="gallery.sketch">Sketch</button>
+      <button type="button" data-cat="personagem" data-i18n="gallery.character">Personagem</button>
+      <button type="button" data-cat="motion" data-i18n="gallery.motion">Motion</button>
     </div>
 
     <div class="masonry" id="masonry"></div>
@@ -70,16 +61,13 @@
         <h2 id="lb-title"></h2>
         <p class="mono" id="lb-cat"></p>
         <p id="lb-desc"></p>
-        <h3>Processo criativo</h3>
+        <h3 data-i18n="gallery.processTitle">Processo criativo</h3>
         <p id="lb-process"></p>
       </aside>
     </div>
   </div>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> · feito à mão · construtivismo digital</p>
-    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
-  </footer>
+  <footer class="site-footer" data-chrome="footer"></footer>
 
 <script>
 // Placeholders — substitua por arquivos reais em /galeria/categorias/

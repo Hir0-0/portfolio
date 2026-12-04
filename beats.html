@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Beats · Portfolio</title>
+  <title>Beats · ヒロ // Hiro</title>
   <meta name="description" content="Produções autorais e o radinho do estúdio." />
-  <meta property="og:title" content="Beats · Portfolio" />
+  <meta property="og:title" content="Beats · ヒロ // Hiro" />
   <meta property="og:description" content="Produções autorais e o radinho do estúdio." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
@@ -21,7 +21,9 @@
   <link rel="stylesheet" href="shared/css/layout.css" />
 
   <script src="shared/js/utils.js"></script>
+  <script src="shared/js/i18n.js"></script>
   <script src="shared/js/loading.js"></script>
+  <script src="shared/js/chrome.js" defer></script>
   <script src="shared/js/theme-toggle.js" defer></script>
   <script src="shared/js/menu.js" defer></script>
   <script src="shared/js/background-2d.js" defer></script>
@@ -30,30 +32,19 @@
   <script src="https://w.soundcloud.com/player/api.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="index.html"><img src="shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="index.html">Home</a>
-      <a href="galeria.html">Galeria</a>
-      <a href="beats.html">Beats</a>
-      <a href="prototipos.html">Protótipos</a>
-      <a href="consultoria.html">Serviços</a>
-      <a href="diario/">Diário</a>
-    </nav>
-  </header>
+  <header class="site-header" data-chrome="header"></header>
 
   <main>
     <section class="page-header">
       <div class="container">
-        <h1>Beats</h1>
-        <p>Toca-discos virtual. Produções autorais e o que está rolando no Radinho do estúdio.</p>
+        <h1 data-i18n="beats.title">Beats</h1>
+        <p data-i18n="beats.subtitle">Toca-discos virtual. Produções autorais e o que está rolando no Radinho do estúdio.</p>
       </div>
     </section>
 
     <div class="tabs" id="tabs">
-      <button type="button" class="is-active" data-tab="autorais">Produções Autorais</button>
-      <button type="button" data-tab="radinho">Mais Tocadas no Radinho</button>
+      <button type="button" class="is-active" data-tab="autorais" data-i18n="beats.tabOriginal">Produções Autorais</button>
+      <button type="button" data-tab="radinho" data-i18n="beats.tabRadio">Mais Tocadas no Radinho</button>
     </div>
 
     <div class="beats-viz">
@@ -67,10 +58,7 @@
     <div id="yt-player" style="display:none"></div>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> · feito à mão · construtivismo digital</p>
-    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
-  </footer>
+  <footer class="site-footer" data-chrome="footer"></footer>
 
 <script>
 const TRACKS = {

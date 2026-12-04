@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cadernos de campo · Portfolio</title>
+  <title>Cadernos de campo · ヒロ // Hiro</title>
   <meta name="description" content="Moleskine digital — anotações, processos e fragmentos." />
-  <meta property="og:title" content="Cadernos de campo · Portfolio" />
+  <meta property="og:title" content="Cadernos de campo · ヒロ // Hiro" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary" />
 
@@ -21,7 +21,9 @@
   <link rel="stylesheet" href="../shared/css/diario.css" />
 
   <script src="../shared/js/utils.js"></script>
+  <script src="../shared/js/i18n.js"></script>
   <script src="../shared/js/loading.js"></script>
+  <script src="../shared/js/chrome.js" defer></script>
   <script src="../shared/js/theme-toggle.js" defer></script>
   <script src="../shared/js/menu.js" defer></script>
   <script src="../shared/js/background-2d.js" defer></script>
@@ -29,26 +31,15 @@
   <script src="../shared/js/background-switch.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="../index.html"><img src="../shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="../index.html">Home</a>
-      <a href="../galeria.html">Galeria</a>
-      <a href="../beats.html">Beats</a>
-      <a href="../prototipos.html">Protótipos</a>
-      <a href="../consultoria.html">Serviços</a>
-      <a href="./">Diário</a>
-    </nav>
-  </header>
+  <header class="site-header" data-chrome="header"></header>
 
   <main>
     <article class="diario-post">
-      <a class="diario-back" href="./">← Voltar ao Diário</a>
+      <a class="diario-back" href="./" data-i18n="diary.back">← Voltar ao Diário</a>
       <header class="diario-post__header">
         <div class="diario-post__meta">
           <span class="date">15 de junho de 2026</span>
-          <span class="diario-badge">Diário</span>
+          <span class="diario-badge" data-i18n="diary.diario">Diário</span>
         </div>
         <h1>Cadernos de campo</h1>
         <div class="diario-post__tags">sketch · processo</div>
@@ -66,9 +57,6 @@
     </article>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> · diário · moleskine digital</p>
-    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
-  </footer>
+  <footer class="site-footer" data-chrome="footer" data-footer="diario"></footer>
 </body>
 </html>

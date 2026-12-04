@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Publicação · Diário · Portfolio</title>
-  <meta name="description" content="Artigos, trabalhos acadêmicos e registros do Diário." />
-  <meta property="og:title" content="Diário · Portfolio" />
+  <title>Publicação · Diário · ヒロ // Hiro</title>
+  <meta name="description" content="Artigos, trabalhos acadêmicos, pesquisas e registros do Diário." />
+  <meta property="og:title" content="Diário · ヒロ // Hiro" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary" />
 
@@ -21,7 +21,9 @@
   <link rel="stylesheet" href="../shared/css/diario.css" />
 
   <script src="../shared/js/utils.js"></script>
+  <script src="../shared/js/i18n.js"></script>
   <script src="../shared/js/loading.js"></script>
+  <script src="../shared/js/chrome.js" defer></script>
   <script src="../shared/js/theme-toggle.js" defer></script>
   <script src="../shared/js/menu.js" defer></script>
   <script src="../shared/js/background-2d.js" defer></script>
@@ -30,22 +32,11 @@
   <script src="diario.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-logo" href="../index.html"><img src="../shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="../index.html">Home</a>
-      <a href="../galeria.html">Galeria</a>
-      <a href="../beats.html">Beats</a>
-      <a href="../prototipos.html">Protótipos</a>
-      <a href="../consultoria.html">Serviços</a>
-      <a href="./">Diário</a>
-    </nav>
-  </header>
+  <header class="site-header" data-chrome="header"></header>
 
   <main>
     <article class="diario-post" id="diario-post">
-      <p class="mono">&gt; Carregando publicação...</p>
+      <p class="mono" data-i18n="diary.loading">&gt; Carregando publicação...</p>
     </article>
   </main>
 
@@ -59,9 +50,6 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> · diário · moleskine digital</p>
-    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
-  </footer>
+  <footer class="site-footer" data-chrome="footer" data-footer="diario"></footer>
 </body>
 </html>
