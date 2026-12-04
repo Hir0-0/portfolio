@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Compositor de Post · Diário · ヒロ // Hiro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght,YOPQ@8..144,25..151,100..900,25..135&family=JetBrains+Mono:wght@400;700&display=swap" />
+
+  <link rel="stylesheet" href="../shared/css/theme.css" />
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <link rel="stylesheet" href="../shared/css/terminal.css" />
+  <link rel="stylesheet" href="../shared/css/layout.css" />
+  <link rel="stylesheet" href="../shared/css/diario.css" />
+  <style>
+    .comp-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .comp-panel {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .comp-panel h2 {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .comp-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .comp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .comp-field label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+    }
+    .comp-field input,
+    .comp-field select,
+    .comp-field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+    .comp-field textarea {
+      min-height: 240px;
+      resize: vertical;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .comp-field input:focus,
+    .comp-field select:focus,
+    .comp-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .comp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .comp-toolbar button {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--fg);
+      padding: 0.28rem 0.55rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+    .comp-toolbar button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .comp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    .comp-row input {
+      padding: 0.48rem 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+    }
+    .comp-del {
+      border: 1px solid var(--border);
+      width: 34px;
+      color: var(--danger);
+      font-size: 1rem;
+    }
+    .comp-del:hover {
+      border-color: var(--danger);
+      background: var(--danger);
+      color: var(--bg);
+    }
+    .comp-inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .comp-inline-actions .btn,
+    .comp-inline-actions label.btn {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .comp-warn {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--warn);
+    }
+    .comp-status {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--c-green);
+      min-height: 1.2em;
+    }
+    .comp-json {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.85rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      max-height: 220px;
+      overflow: auto;
+      margin: 0;
+    }
+    .comp-steps {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--fg-soft);
+      line-height: 1.6;
+    }
+    .comp-preview-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1.35rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    @media (max-width: 960px) {
+      .comp-wrap {
+        grid-template-columns: 1fr;
+      }
+      .comp-grid-2,
+      .comp-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script src="../shared/js/utils.js"></script>
+  <script src="../shared/js/i18n.js"></script>
+  <script src="../shared/js/chrome.js" defer></script>
+  <script src="../shared/js/theme-toggle.js" defer></script>
+  <script src="../shared/js/menu.js" defer></script>
+  <script src="diario.js" defer></script>
+  <script src="compositor.js" defer></script>
+</head>
+<body>
+  <header class="site-header" data-chrome="header"></header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Compositor de Post</h1>
+        <p>Ferramenta auxiliar para criar artigos, trabalhos de faculdade, pesquisas e posts com imagens — gera o arquivo <code>.md</code> e o <code>posts.json</code> pronto para subir no GitHub.</p>
+      </div>
+    </section>
+
+    <div class="comp-wrap">
+      <!-- Coluna Esquerda: Editor -->
+      <section class="comp-panel">
+        <h2>&gt; 1. Metadados da Publicação</h2>
+
+        <div class="comp-grid-2">
+          <div class="comp-field">
+            <label for="c-title">Título</label>
+            <input id="c-title" type="text" placeholder="Ex: Estudo de Tipografia Construtivista" />
+          </div>
+          <div class="comp-field">
+            <label for="c-slug">Slug (URL / arquivo)</label>
+            <input id="c-slug" type="text" placeholder="estudo-tipografia-construtivista" />
+          </div>
+        </div>
+        <p class="comp-warn" id="c-slug-warn"></p>
+
+        <div class="comp-grid-2">
+          <div class="comp-field">
+            <label for="c-type">Categoria</label>
+            <select id="c-type">
+              <option value="artigo">Artigo</option>
+              <option value="trabalho">Trabalho de Faculdade</option>
+              <option value="pesquisa">Pesquisa</option>
+              <option value="diario">Diário</option>
+              <option value="nota">Nota / Post Rápido</option>
+            </select>
+          </div>
+          <div class="comp-field">
+            <label for="c-date">Data</label>
+            <input id="c-date" type="date" />
+          </div>
+        </div>
+
+        <div class="comp-grid-2">
+          <div class="comp-field">
+            <label for="c-mode">Formato de Armazenamento</label>
+            <select id="c-mode">
+              <option value="markdown">Arquivo Markdown (.md) — Artigos / Trabalhos</option>
+              <option value="inline">Texto inline no JSON — Post rápido / Rede social</option>
+            </select>
+          </div>
+          <div class="comp-field">
+            <label for="c-tags">Tags (separadas por vírgula)</label>
+            <input id="c-tags" type="text" placeholder="faculdade, pesquisa, design" />
+          </div>
+        </div>
+
+        <div class="comp-grid-2">
+          <div class="comp-field">
+            <label for="c-institution">Instituição / Faculdade (opcional)</label>
+            <input id="c-institution" type="text" placeholder="Ex: Universidade..." />
+          </div>
+          <div class="comp-field">
+            <label for="c-course">Disciplina / Curso (opcional)</label>
+            <input id="c-course" type="text" placeholder="Ex: Design Digital · 4º Semestre" />
+          </div>
+        </div>
+
+        <div class="comp-field">
+          <label for="c-summary">Resumo curto (exibido no card e no feed)</label>
+          <input id="c-summary" type="text" placeholder="Uma frase resumindo o conteúdo da publicação..." />
+        </div>
+
+        <div class="comp-field">
+          <label for="c-cover">Imagem de Capa (opcional)</label>
+          <div class="comp-inline-actions">
+            <input id="c-cover" type="text" placeholder="midias/capa.jpg" style="flex:1" />
+            <label class="btn" for="c-cover-pick">Escolher arquivo</label>
+            <input id="c-cover-pick" type="file" accept="image/*" style="display:none" />
+          </div>
+        </div>
+
+        <h2>&gt; 2. Conteúdo (Markdown + Tabelas + LaTeX)</h2>
+        <div class="comp-toolbar" id="c-md-toolbar">
+          <button type="button" data-md="h2">H2</button>
+          <button type="button" data-md="h3">H3</button>
+          <button type="button" data-md="bold">Negrito</button>
+          <button type="button" data-md="italic">Itálico</button>
+          <button type="button" data-md="quote">Citação</button>
+          <button type="button" data-md="list">Lista</button>
+          <button type="button" data-md="code">Código</button>
+          <button type="button" data-md="table">Tabela</button>
+          <button type="button" data-md="math">LaTeX $$</button>
+          <button type="button" data-md="img">Imagem</button>
+        </div>
+        <div class="comp-field">
+          <textarea id="c-body" placeholder="Escreva seu artigo, resumo do trabalho ou post aqui...&#10;&#10;## Introdução&#10;Use **negrito**, tabelas Markdown ou fórmulas como $E = mc^2$."></textarea>
+        </div>
+
+        <h2>&gt; 3. Galeria de Imagens (Carrossel no Feed &amp; Galeria no Post)</h2>
+        <div id="c-images-list"></div>
+        <div class="comp-inline-actions">
+          <button type="button" class="btn" id="c-add-image">+ Adicionar linha</button>
+          <label class="btn" for="c-pick-images">Selecionar imagens locais</label>
+          <input id="c-pick-images" type="file" accept="image/*" multiple style="display:none" />
+        </div>
+
+        <h2>&gt; 4. Anexos &amp; PDFs (preview embutido automático para .pdf)</h2>
+        <div id="c-attach-list"></div>
+        <div class="comp-inline-actions">
+          <button type="button" class="btn" id="c-add-attach">+ Adicionar anexo / PDF</button>
+        </div>
+
+        <h2>&gt; 5. Exportar para Publicar</h2>
+        <div class="comp-inline-actions">
+          <button type="button" class="btn btn--primary" id="c-dl-md">⬇ Baixar .md</button>
+          <button type="button" class="btn btn--primary" id="c-dl-json">⬇ Baixar posts.json completo</button>
+          <button type="button" class="btn" id="c-copy-json">Copiar JSON</button>
+          <button type="button" class="btn" id="c-copy-md">Copiar Markdown</button>
+          <button type="button" class="btn btn--warn" id="c-reset">Limpar</button>
+        </div>
+        <p class="comp-status" id="c-status" aria-live="polite"></p>
+        <ol class="comp-steps">
+          <li>Salve as imagens/PDF escolhidos em <code>diario/midias/</code>.</li>
+          <li>Salve o arquivo <code>.md</code> baixado em <code>diario/posts/</code> (no modo Markdown).</li>
+          <li>Substitua <code>diario/posts.json</code> pelo <code>posts.json</code> completo baixado (já mesclado com os posts antigos).</li>
+          <li>Faça commit e push na branch <code>main</code>.</li>
+        </ol>
+      </section>
+
+      <!-- Coluna Direita: Preview 1:1 + JSON Gerado -->
+      <section class="comp-panel">
+        <h2>&gt; Preview ao Vivo (como aparecerá no Diário)</h2>
+        <div class="comp-preview-box">
+          <article class="diario-post" id="c-preview" style="padding:0;margin:0;max-width:none"></article>
+        </div>
+
+        <h2>&gt; Bloco JSON Gerado</h2>
+        <pre class="comp-json" id="c-json-out"></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-chrome="footer" data-footer="diario"></footer>
+</body>
+</html>

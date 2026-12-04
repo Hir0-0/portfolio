@@ -2,6 +2,8 @@
 
 O Diário funciona 100% estático no GitHub Pages (zero build). Tudo é controlado por `diario/posts.json`.
 
+> **Atalho visual (recomendado):** abra **`diario/compositor.html`** (no site publicado em `/portfolio/diario/compositor.html` ou rodando localmente com `npm run serve`). Preencha o formulário, veja o preview ao vivo com imagens/tabelas/LaTeX e clique em **Baixar `.md`** + **Baixar `posts.json` completo** já mesclado!
+
 ## Recursos suportados automaticamente
 - **2 modos de visualização:** Grade estilo Blog e Feed estilo Rede Social (com carrossel de fotos inline).
 - **Busca (`/`) + filtros por categoria e `#tags`.**

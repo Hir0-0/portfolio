@@ -795,6 +795,16 @@
     renderArticle();
   }
 
+  window.LVDiario = {
+    parseMarkdown,
+    estimateReadingMinutes,
+    renderMathIfNeeded,
+    formatDate,
+    escapeHtml,
+    sanitizeUrl,
+    fetchPosts
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     initFeed();
     initPost();
