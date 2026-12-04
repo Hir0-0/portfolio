@@ -9,6 +9,7 @@
 
   const NAV_ITEMS = [
     { href: "index.html",       i18n: "nav.home",       label: "Home" },
+    { href: "projetos.html",    i18n: "nav.projects",   label: "Projetos" },
     { href: "galeria.html",     i18n: "nav.gallery",    label: "Galeria" },
     { href: "beats.html",       i18n: "nav.beats",      label: "Beats" },
     { href: "prototipos.html",  i18n: "nav.prototypes", label: "Protótipos" },

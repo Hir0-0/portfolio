@@ -1,0 +1,426 @@
+[
+  {
+    "id": "the-lead-colectron",
+    "title": "TheLeadColectron",
+    "category": "saas",
+    "status": "live",
+    "featured": true,
+    "updatedAt": "2026-12-04",
+    "accent": "#04B2D9",
+    "stack": ["TypeScript", "React", "TanStack Router", "Tailwind CSS", "Radix UI", "Vite"],
+    "demoUrl": "https://hir0-0.github.io/TheLeadColectron-demo-/",
+    "demoMode": "both",
+    "cover": "",
+    "media": [],
+    "meta": {
+      "primaryLanguage": "TypeScript",
+      "badge": "B2B Marketing Intelligence"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Dashboard de inteligência comercial para coleta e qualificação de leads segmentados por nicho e região geográfica.",
+        "problem": "Equipes de marketing e consultores perdem horas consolidando contatos comerciais espalhados em planilhas e diretórios sem padronização por segmento ou território.",
+        "architecture": "Interface SPA modular em TypeScript com roteamento tipado (TanStack Router), componentes acessíveis baseados em Radix UI e gerenciamento de estado estruturado para filtragem rápida de grandes listas de prospecção.",
+        "highlights": [
+          "Segmentação combinada por nicho de atuação e recorte geográfico",
+          "Painel analítico responsivo focado em produtividade comercial",
+          "Arquitetura de componentes reutilizáveis com tipagem estrita"
+        ]
+      },
+      "en": {
+        "tagline": "Commercial intelligence dashboard for collecting and qualifying marketing leads segmented by niche and geographic region.",
+        "problem": "Marketing teams and consultants lose hours consolidating scattered business contacts across spreadsheets without consistent niche or regional filtering.",
+        "architecture": "Modular TypeScript SPA built with type-safe routing (TanStack Router), accessible Radix UI primitives, and structured state management for rapid lead filtering.",
+        "highlights": [
+          "Combined segmentation by business niche and geographic area",
+          "Responsive analytical dashboard tailored for outreach workflows",
+          "Strictly typed, reusable UI component architecture"
+        ]
+      },
+      "fr": {
+        "tagline": "Tableau de bord d'intelligence commerciale pour collecter et qualifier des leads marketing par niche et zone géographique.",
+        "problem": "Les équipes marketing perdent un temps précieux à regrouper des contacts dispersés sans segmentation fiable par secteur ou territoire.",
+        "architecture": "SPA TypeScript modulaire avec routage typé (TanStack Router), primitives accessibles Radix UI et gestion d'état optimisée pour le filtrage rapide.",
+        "highlights": [
+          "Segmentation combinée par niche métier et région géographique",
+          "Interface analytique responsive dédiée à la prospection",
+          "Architecture de composants réutilisables fortement typée"
+        ]
+      },
+      "ja": {
+        "tagline": "ニッチ分野と地域別にマーケティングリードを収集・整理する商用ダッシュボード。",
+        "problem": "マーケティングチームやコンサルタントが散在する見込み顧客データを手作業で整理する非効率を解消します。",
+        "architecture": "型安全なTanStack Router、アクセシブルなRadix UI、構造化された状態管理を採用したTypeScript SPA設計。",
+        "highlights": [
+          "業種ニッチ×地域エリアでの高速セグメンテーション",
+          "営業・マーケティング実務向けのレスポンシブ分析UI",
+          "厳格な型定義による再利用可能なコンポーネント構造"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cifrachain",
+    "title": "CifraChain",
+    "category": "dev",
+    "status": "live",
+    "featured": true,
+    "updatedAt": "2026-12-04",
+    "accent": "#54D930",
+    "stack": ["JavaScript", "Web Crypto API", "NIST PQC (ML-KEM / ML-DSA)", "HTML5", "CSS3"],
+    "demoUrl": "https://hir0-0.github.io/CifraChain-cryptFiles/",
+    "demoMode": "both",
+    "cover": "",
+    "media": [],
+    "meta": {
+      "primaryLanguage": "JavaScript",
+      "badge": "Zero-Server · Post-Quantum Crypto"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Suíte client-side para cifragem em cadeia de arquivos e mensagens com Criptografia Pós-Quântica (NIST) e simulador quântico BB84.",
+        "problem": "Ferramentas online de criptografia costumam enviar dados a servidores terceiros ou restringem o usuário a um único algoritmo sem transparência educacional.",
+        "architecture": "Aplicação 100% client-side sem backend: combina Web Crypto API (AES-256-GCM, ECDH, PBKDF2) com módulos pós-quânticos NIST FIPS 203/204/205 (ML-KEM-768, ML-DSA-65, SLH-DSA), cadeia reordenável de cifras reversíveis, cofre local protegido por senha mestre e simulador interativo de QKD (protocolo BB84).",
+        "highlights": [
+          "Modo híbrido ECDH + ML-KEM-768 + AES-256-GCM resistente a ataques pós-quânticos",
+          "Assinatura digital pós-quântica (ML-DSA-65 e SLH-DSA) com verificação de integridade",
+          "Simulador visual do protocolo quântico BB84 com detecção de interceptação (QBER)",
+          "Processamento integral no dispositivo com exportação de pacotes de descriptografia"
+        ]
+      },
+      "en": {
+        "tagline": "Client-side cipher-chaining suite for files and messages featuring NIST Post-Quantum Cryptography and an interactive BB84 quantum simulator.",
+        "problem": "Online encryption tools often transmit sensitive payloads to remote servers or limit users to opaque single-cipher workflows.",
+        "architecture": "Zero-server browser architecture uniting Web Crypto API (AES-256-GCM, ECDH, PBKDF2) with NIST FIPS 203/204/205 post-quantum primitives (ML-KEM-768, ML-DSA-65, SLH-DSA), reorderable cipher pipelines, master-password encrypted profiles, and a visual BB84 QKD simulator.",
+        "highlights": [
+          "Hybrid ECDH + ML-KEM-768 + AES-256-GCM protection against Harvest Now, Decrypt Later",
+          "Post-quantum digital signatures (ML-DSA-65 & SLH-DSA) for authenticity verification",
+          "Interactive BB84 quantum key distribution simulator with eavesdropper & QBER analysis",
+          "100% local execution with zero backend dependencies"
+        ]
+      },
+      "fr": {
+        "tagline": "Suite client-side de chiffrement en chaîne de fichiers et messages avec cryptographie post-quantique (NIST) et simulateur BB84.",
+        "problem": "Les outils de chiffrement en ligne envoient souvent les données vers des serveurs tiers ou n'offrent aucune transparence pédagogique.",
+        "architecture": "Architecture 100 % locale sans serveur combinant Web Crypto API (AES-256-GCM, ECDH) et modules post-quantiques NIST FIPS 203/204/205 (ML-KEM-768, ML-DSA-65, SLH-DSA), pipelines de chiffrement réordonnables et simulateur QKD BB84.",
+        "highlights": [
+          "Chiffrement hybride ECDH + ML-KEM-768 + AES-256-GCM",
+          "Signatures numériques post-quantiques (ML-DSA-65 & SLH-DSA)",
+          "Simulateur interactif du protocole quantique BB84 avec calcul du QBER",
+          "Traitement intégralement local dans le navigateur"
+        ]
+      },
+      "ja": {
+        "tagline": "NIST耐量子暗号（PQC）とBB84量子暗号シミュレーターを備えたクライアントサイド暗号化スイート。",
+        "problem": "オンライン暗号化ツールはサーバーへデータを送信するリスクや、単一アルゴリズムに限定される制約があります。",
+        "architecture": "サーバー不要の100%ローカル構成。Web Crypto APIとNIST FIPS 203/204/205（ML-KEM-768 / ML-DSA-65 / SLH-DSA）、順序変更可能な暗号チェーン、BB84 QKDシミュレーターを統合。",
+        "highlights": [
+          "ECDH + ML-KEM-768 + AES-256-GCM によるハイブリッド耐量子暗号",
+          "ML-DSA-65 / SLH-DSA による耐量子デジタル署名と検証",
+          "盗聴検知（QBER）を可視化するBB84量子鍵配送シミュレーター",
+          "デバイス内で完結するゼロサーバー実行"
+        ]
+      }
+    }
+  },
+  {
+    "id": "socialmedia-planner",
+    "title": "SocialMedia Planner",
+    "category": "saas",
+    "status": "live",
+    "featured": true,
+    "updatedAt": "2026-10-07",
+    "accent": "#F2A03D",
+    "stack": ["TypeScript", "React", "TanStack Router", "Tailwind CSS", "Radix UI", "Vite"],
+    "demoUrl": "https://hir0-0.github.io/socialmedia-planner/",
+    "demoMode": "both",
+    "cover": "",
+    "media": [],
+    "meta": {
+      "primaryLanguage": "TypeScript",
+      "badge": "Editorial & Campaign Ops"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Plataforma de planejamento mensal para redes sociais, calendário editorial e organização de campanhas criativas.",
+        "problem": "Gerenciar calendários de conteúdo em múltiplos formatos e canais costuma fragmentar briefings, datas de publicação e status de aprovação.",
+        "architecture": "Aplicação web responsiva construída com React, TypeScript e TanStack Router, combinando formulários validados, componentes Radix UI e visualização estruturada por ciclo mensal.",
+        "highlights": [
+          "Visão clara do calendário mensal de publicações e campanhas",
+          "Fluxo ágil para cadastro, edição e categorização de peças editoriais",
+          "Design limpo pensado para consultoria de marketing e criadores"
+        ]
+      },
+      "en": {
+        "tagline": "Monthly social media planning workspace for editorial calendars and creative campaign organization.",
+        "problem": "Managing multi-channel content calendars often fragments briefings, publishing dates, and approval workflows across disconnected tools.",
+        "architecture": "Responsive React + TypeScript application using TanStack Router, validated forms, and Radix UI components structured around monthly editorial cycles.",
+        "highlights": [
+          "Clear monthly overview of scheduled posts and campaigns",
+          "Streamlined creation, editing, and tagging of editorial pieces",
+          "Clean workflow built for marketing consultants and creators"
+        ]
+      },
+      "fr": {
+        "tagline": "Espace de planification mensuelle pour réseaux sociaux, calendrier éditorial et gestion de campagnes créatives.",
+        "problem": "Gérer un calendrier éditorial multicanal disperse souvent les briefs, dates de publication et statuts de validation.",
+        "architecture": "Application web responsive en React, TypeScript et TanStack Router, associant composants accessibles Radix UI et vue mensuelle structurée.",
+        "highlights": [
+          "Vue claire du calendrier mensuel de publications",
+          "Gestion rapide des contenus, formats et campagnes",
+          "Interface pensée pour les consultants marketing et créateurs"
+        ]
+      },
+      "ja": {
+        "tagline": "SNSの月間編集カレンダーとクリエイティブ施策を一元管理するプランナーアプリ。",
+        "problem": "複数チャネルの投稿スケジュールや企画メモがバラバラになりやすい課題を整理します。",
+        "architecture": "React・TypeScript・TanStack Router・Radix UIを採用し、月次サイクルで直感的に操作できる構成。",
+        "highlights": [
+          "月間スケジュールとキャンペーンの全体可視化",
+          "企画の作成・編集・ステータス管理を効率化",
+          "マーケティング実務とクリエイター向けに最適化したUI"
+        ]
+      }
+    }
+  },
+  {
+    "id": "aistudio-game",
+    "title": "Projeto Game // Em Produção",
+    "category": "games",
+    "status": "indev",
+    "featured": true,
+    "updatedAt": "2026-12-04",
+    "accent": "#F25430",
+    "stack": ["HTML5", "Canvas / WebGL", "JavaScript", "Game Design"],
+    "demoUrl": "",
+    "demoMode": "embed",
+    "cover": "",
+    "media": [],
+    "meta": {
+      "primaryLanguage": "JavaScript",
+      "badge": "Playable In-Portfolio"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Aplicação interativa e jogo autoral em desenvolvimento — preparado para rodar diretamente embutido dentro do portfólio.",
+        "problem": "Proporcionar uma experiência jogável imediata no navegador sem downloads, integrando narrativa, estética autoral e resposta em tempo real.",
+        "architecture": "Slot nativo já integrado ao sandbox embutido do portfólio: assim que a build web for adicionada, o visitante poderá jogar em tela expandida diretamente nesta página.",
+        "highlights": [
+          "Execução nativa embutida no portfólio (modo sandbox interativo)",
+          "Projetado para desempenho fluido direto no navegador",
+          "Integração pronta para controles de teclado, mouse e tela cheia"
+        ]
+      },
+      "en": {
+        "tagline": "Original interactive game and web experience currently in production — built to run directly embedded inside the portfolio.",
+        "problem": "Deliver an instant, zero-install playable experience in the browser blending original art direction, systems design, and responsive feedback.",
+        "architecture": "Pre-wired to the portfolio's embedded interactive sandbox modal so players can launch and play directly on this page as soon as the web build lands.",
+        "highlights": [
+          "Native in-portfolio playable sandbox integration",
+          "Built for smooth browser-first performance",
+          "Ready for keyboard, mouse, and expanded viewport play"
+        ]
+      },
+      "fr": {
+        "tagline": "Jeu et expérience interactive originale en cours de production — conçu pour tourner directement intégré au portfolio.",
+        "problem": "Offrir une expérience jouable instantanée dans le navigateur sans installation, mêlant direction artistique originale et gameplay réactif.",
+        "architecture": "Déjà câblé avec la sandbox interactive du portfolio pour être lancé directement ici dès l'intégration du build web.",
+        "highlights": [
+          "Exécution intégrée directement dans le portfolio",
+          "Conçu pour une fluidité optimale sur navigateur",
+          "Prêt pour les contrôles clavier, souris et plein écran"
+        ]
+      },
+      "ja": {
+        "tagline": "現在制作中のオリジナルインタラクティブゲーム — ポートフォリオ内で直接プレイ可能になるよう設計済み。",
+        "problem": "インストール不要でブラウザから即座に体験できる、独自ビジュアルとゲームシステムの融合を目指しています。",
+        "architecture": "ポートフォリオ内蔵のサンドボックスモーダルと事前連携済み。Webビルドを配置するだけで即プレイ可能です。",
+        "highlights": [
+          "ポートフォリオ内埋め込みプレイにネイティブ対応",
+          "ブラウザ完結の軽快な動作設計",
+          "キーボード・マウス・拡大表示に最適化"
+        ]
+      }
+    }
+  },
+  {
+    "id": "code-architect",
+    "title": "ATELIÊ // Code Architect",
+    "category": "dev",
+    "status": "live",
+    "featured": false,
+    "updatedAt": "2026-10-23",
+    "accent": "#05AFF2",
+    "stack": ["TypeScript", "React", "Multi-LLM API", "Architecture Analysis"],
+    "demoUrl": "https://hir0-0.github.io/code-architect/",
+    "demoMode": "external",
+    "cover": "",
+    "media": [],
+    "meta": {
+      "primaryLanguage": "TypeScript",
+      "badge": "Multi-Provider AI Engineering"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Assistente de engenharia e análise arquitetural de código com suporte multi-API (Gemini, OpenAI, Claude, Groq e DeepSeek).",
+        "problem": "Avaliar estrutura de repositórios, mapear gargalos técnicos e planejar refatorações costuma prender o desenvolvedor a um único provedor de IA.",
+        "architecture": "SPA com camada abstrata de provedores de LLM configuráveis pelo usuário, preservando a mesma identidade visual construtivista/terminal do Ateliê Digital e oferecendo fluxos guiados de análise estrutural e geração de código.",
+        "highlights": [
+          "Suporte unificado a múltiplos provedores: Gemini, OpenAI, Claude, Groq e DeepSeek",
+          "Foco em revisão arquitetural, estruturação de projetos e planejamento técnico",
+          "Interface terminal responsiva com restauração de rotas SPA no GitHub Pages"
+        ]
+      },
+      "en": {
+        "tagline": "AI software engineering and code architecture workbench supporting multiple providers (Gemini, OpenAI, Claude, Groq, and DeepSeek).",
+        "problem": "Reviewing repository architecture and planning refactors often locks developers into a single AI vendor and rigid workflow.",
+        "architecture": "Single-page application with a pluggable multi-LLM adapter layer sharing the Digital Atelier constructivist aesthetic, enabling structured codebase inspection and guided engineering flows.",
+        "highlights": [
+          "Unified multi-provider support: Gemini, OpenAI, Claude, Groq, and DeepSeek",
+          "Built for architectural reviews, project scaffolding, and deep code analysis",
+          "Terminal-inspired responsive UI deployed statically"
+        ]
+      },
+      "fr": {
+        "tagline": "Atelier d'analyse d'architecture logicielle et d'ingénierie IA multi-API (Gemini, OpenAI, Claude, Groq et DeepSeek).",
+        "problem": "Analyser l'architecture d'un dépôt et planifier des refactorisations enferme souvent les développeurs dans un seul fournisseur d'IA.",
+        "architecture": "SPA dotée d'une couche d'adaptation multi-LLM reprenant l'esthétique terminal/constructiviste de l'Atelier Numérique pour guider la conception logicielle.",
+        "highlights": [
+          "Prise en charge unifiée de Gemini, OpenAI, Claude, Groq et DeepSeek",
+          "Orienté revue d'architecture, structuration et génération de code",
+          "Interface terminal responsive hébergée en statique"
+        ]
+      },
+      "ja": {
+        "tagline": "Gemini・OpenAI・Claude・Groq・DeepSeek対応のマルチAPIコード設計・解析ワークベンチ。",
+        "problem": "コードベースの設計レビューやリファクタリング計画が単一のAIプロバイダに依存してしまう課題を解決します。",
+        "architecture": "複数LLMプロバイダを切り替え可能なアダプター層を備えたSPA。デジタルアトリエ共通のターミナル美学で設計支援を提供。",
+        "highlights": [
+          "Gemini / OpenAI / Claude / Groq / DeepSeek に対応",
+          "アーキテクチャ分析・プロジェクト設計・コード生成に特化",
+          "静的ホスティング対応のレスポンシブターミナルUI"
+        ]
+      }
+    }
+  },
+  {
+    "id": "pixellab-studios-3d",
+    "title": "PixelLab Studios 3D",
+    "category": "tools3d",
+    "status": "indev",
+    "featured": false,
+    "updatedAt": "2026-10-21",
+    "accent": "#F2A03D",
+    "stack": ["3D Graphics", "Low-Poly", "Pixel Art", "Animation Tooling"],
+    "demoUrl": "",
+    "demoMode": "none",
+    "cover": "",
+    "media": [],
+    "meta": {
+      "primaryLanguage": "3D / Creative Tool",
+      "badge": "Low-Poly · Pixel Art"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Software generalista experimental voltado à modelagem 3D low-poly e animação com estética pixel art.",
+        "problem": "Ferramentas 3D tradicionais são pesadas e complexas para fluxos híbridos entre estética retrô pixel art, modelagem low-poly e animação estilizada.",
+        "architecture": "Projeto em fase de concepção e prototipação focado em unificar viewport low-poly, mapeamento simplificado de texturas pixeladas e linha do tempo de animação em uma ferramenta enxuta.",
+        "highlights": [
+          "Fluxo pensado especificamente para arte low-poly + pixel art",
+          "Integração entre modelagem simplificada e animação estilizada",
+          "Direcionado a jogos indie e experimentação visual"
+        ]
+      },
+      "en": {
+        "tagline": "Experimental generalist 3D creation software tailored for low-poly modeling and pixel-art animation workflows.",
+        "problem": "Traditional 3D suites carry heavy overhead for artists bridging retro pixel-art aesthetics with stylized low-poly modeling and animation.",
+        "architecture": "Early-stage creative tool exploring a unified low-poly viewport, crisp pixel-texture mapping, and a lightweight animation timeline.",
+        "highlights": [
+          "Workflow tailored specifically for low-poly + pixel-art aesthetics",
+          "Combines streamlined modeling with stylized animation tools",
+          "Aimed at indie game creators and experimental visual artists"
+        ]
+      },
+      "fr": {
+        "tagline": "Logiciel 3D généraliste expérimental dédié à la modélisation low-poly et à l'animation pixel art.",
+        "problem": "Les suites 3D classiques sont souvent trop lourdes pour des workflows hybrides mêlant esthétique pixel art rétro et modélisation low-poly.",
+        "architecture": "Outil créatif en développement visant à réunir viewport low-poly, textures pixelisées nettes et timeline d'animation légère.",
+        "highlights": [
+          "Workflow pensé pour le low-poly combiné au pixel art",
+          "Modélisation simplifiée et animation stylisée réunies",
+          "Conçu pour le jeu indépendant et l'expérimentation visuelle"
+        ]
+      },
+      "ja": {
+        "tagline": "ローポリゴン3Dモデリングとピクセルアートアニメーションに特化した実験的制作ソフトウェア。",
+        "problem": "従来の3Dツールはレトロなピクセルアート調ローポリ制作にはオーバースペックで操作が煩雑になりがちです。",
+        "architecture": "ローポリビューポート、ピクセルテクスチャ管理、軽量アニメーションタイムラインを統合する実験的ツール設計。",
+        "highlights": [
+          "ローポリ×ピクセルアート特化の制作ワークフロー",
+          "シンプルなモデリングとスタイライズドアニメーションの統合",
+          "インディーゲーム制作・ビジュアル実験向け"
+        ]
+      }
+    }
+  },
+  {
+    "id": "sistema-registro-cadastramento",
+    "title": "ERP Registro & Cadastramento",
+    "category": "saas",
+    "status": "live",
+    "featured": false,
+    "updatedAt": "2026-05-22",
+    "accent": "#04B2D9",
+    "stack": ["HTML5", "JavaScript", "IndexedDB", "Canvas Charts", "PWA"],
+    "demoUrl": "https://hir0-0.github.io/sistema-registro-cadastramento/",
+    "demoMode": "both",
+    "cover": "",
+    "media": [],
+    "meta": {
+      "primaryLanguage": "JavaScript",
+      "badge": "Offline-First · IndexedDB"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Sistema administrativo offline-first para controle de registros e cadastramentos, com gráficos em Canvas e exportação multiformato.",
+        "problem": "Manter histórico confiável de registros cadastrais sem depender de servidor externo, garantindo busca rápida, relatórios visuais e portabilidade dos dados.",
+        "architecture": "PWA autocontido em arquivo único utilizando IndexedDB para persistência local robusta, gráficos nativos em HTML5 Canvas, alternância de tema claro/escuro e módulo de importação/exportação em JSON, CSV, Excel (XLS) e impressão PDF.",
+        "highlights": [
+          "Banco de dados local IndexedDB — funciona 100% offline",
+          "Exportação completa em CSV, Excel (XLS), JSON e relatório para impressão/PDF",
+          "Gráficos analíticos renderizados em Canvas sem bibliotecas externas"
+        ]
+      },
+      "en": {
+        "tagline": "Offline-first administrative record-management system featuring native Canvas charts and multi-format report exports.",
+        "problem": "Keeping reliable registration logs without relying on external servers while preserving fast search, visual analytics, and full data portability.",
+        "architecture": "Self-contained single-file PWA powered by IndexedDB for durable local persistence, native HTML5 Canvas analytics, light/dark themes, and an ExportManager supporting JSON backup/restore, CSV, Excel (XLS), and PDF print layouts.",
+        "highlights": [
+          "Local IndexedDB database — runs 100% offline",
+          "Multi-format export to CSV, Excel (XLS), JSON backup, and PDF/Print",
+          "Zero-dependency HTML5 Canvas reporting charts"
+        ]
+      },
+      "fr": {
+        "tagline": "Système administratif offline-first de gestion de registres avec graphiques Canvas natifs et export multi-formats.",
+        "problem": "Assurer un suivi fiable des enregistrements sans serveur externe tout en offrant recherche rapide, tableaux de bord et portabilité des données.",
+        "architecture": "PWA autonome basée sur IndexedDB pour la persistance locale, graphiques HTML5 Canvas natifs, thème clair/sombre et export complet en JSON, CSV, Excel (XLS) et impression PDF.",
+        "highlights": [
+          "Base locale IndexedDB fonctionnant 100 % hors ligne",
+          "Exportation CSV, Excel (XLS), sauvegarde JSON et PDF",
+          "Graphiques analytiques en Canvas sans dépendance externe"
+        ]
+      },
+      "ja": {
+        "tagline": "IndexedDBによるオフライン対応・Canvasグラフ・多形式エクスポートを備えた登録管理システム。",
+        "problem": "外部サーバーに依存せず、検索性・可視化・データ移行性を保ったまま安全に記録管理を行うために設計しました。",
+        "architecture": "IndexedDBローカル永続化、HTML5 Canvas製グラフ、ダーク/ライト切替、JSONバックアップおよびCSV・Excel(XLS)・PDF印刷出力を単一ファイルPWAで実装。",
+        "highlights": [
+          "IndexedDB採用で完全オフライン動作",
+          "CSV / Excel(XLS) / JSON / PDF印刷の多形式エクスポート",
+          "外部ライブラリ不要のネイティブCanvasグラフ"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projetos &amp; Apps · ヒロ // Hiro</title>
+  <meta name="description" content="Aplicações web, ferramentas interativas e sistemas autorais de ヒロ // Hiro." />
+  <meta property="og:title" content="Projetos &amp; Apps · ヒロ // Hiro" />
+  <meta property="og:description" content="Aplicações web, ferramentas interativas e sistemas autorais." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght,YOPQ@8..144,25..151,100..900,25..135&family=JetBrains+Mono:wght@400;700&display=swap" />
+
+  <link rel="stylesheet" href="shared/css/theme.css" />
+  <link rel="stylesheet" href="shared/css/base.css" />
+  <link rel="stylesheet" href="shared/css/loading.css" />
+  <link rel="stylesheet" href="shared/css/terminal.css" />
+  <link rel="stylesheet" href="shared/css/layout.css" />
+  <link rel="stylesheet" href="shared/css/projetos.css" />
+
+  <script src="shared/js/utils.js"></script>
+  <script src="shared/js/i18n.js"></script>
+  <script src="shared/js/loading.js"></script>
+  <script src="shared/js/chrome.js" defer></script>
+  <script src="shared/js/theme-toggle.js" defer></script>
+  <script src="shared/js/menu.js" defer></script>
+  <script src="shared/js/background-2d.js" defer></script>
+  <script src="shared/js/background-3d.js" defer></script>
+  <script src="shared/js/background-switch.js" defer></script>
+  <script src="shared/js/projetos.js" defer></script>
+</head>
+<body>
+  <header class="site-header" data-chrome="header"></header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1 data-i18n="projects.title">Projetos &amp; Apps</h1>
+        <p data-i18n="projects.subtitle">Aplicações web, ferramentas interativas e sistemas autorais — filtre por categoria, tecnologia ou teste as demos diretamente.</p>
+      </div>
+    </section>
+
+    <section class="proj-controls" aria-label="Filtros de projetos">
+      <div class="proj-search-row">
+        <div class="proj-search">
+          <input id="proj-search-input" type="search" placeholder="Buscar projeto, tecnologia ou recurso... (atalho /)" data-i18n-attr="placeholder:projects.searchPh" />
+        </div>
+        <select id="proj-stack-select" class="proj-stack-select" aria-label="Filtrar por stack">
+          <option value="all">Todas as stacks</option>
+        </select>
+      </div>
+
+      <div class="proj-filter-row">
+        <div class="proj-filters" id="proj-filters">
+          <button type="button" class="is-active" data-cat="all" data-i18n="projects.all">Todos</button>
+          <button type="button" data-cat="featured" data-i18n="projects.featuredOnly">★ Destaques</button>
+          <button type="button" data-cat="saas" data-i18n="projects.cat_saas">SaaS &amp; Marketing</button>
+          <button type="button" data-cat="dev" data-i18n="projects.cat_dev">Dev &amp; IA</button>
+          <button type="button" data-cat="games" data-i18n="projects.cat_games">Jogos</button>
+          <button type="button" data-cat="tools3d" data-i18n="projects.cat_tools3d">Ferramentas 3D/RPG</button>
+        </div>
+        <span class="proj-count mono" id="proj-count"></span>
+      </div>
+    </section>
+
+    <section class="proj-grid" id="proj-grid"></section>
+  </main>
+
+  <!-- Modal Rico de Detalhes -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__box proj-modal__box">
+      <button class="modal__close" type="button" aria-label="Fechar" data-i18n-attr="aria-label:projects.modalClose">×</button>
+      <div class="proj-modal__scroll" id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Sandbox para Demos Embutidas (inclui futuro jogo AI Studio) -->
+  <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__box demo-modal__box">
+      <div class="demo-modal__bar">
+        <span class="demo-modal__title" id="demo-modal-title">&gt; DEMO</span>
+        <div class="demo-modal__actions">
+          <a class="btn" id="demo-modal-open" href="#" target="_blank" rel="noopener" data-i18n="projects.embedOpenTab">Abrir em nova aba ↗</a>
+          <button class="demo-modal__close" type="button" aria-label="Fechar" data-i18n-attr="aria-label:projects.modalClose">×</button>
+        </div>
+      </div>
+      <iframe class="demo-modal__frame" id="demo-modal-frame" title="Demo interativa" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads allow-forms allow-popups"></iframe>
+    </div>
+  </div>
+
+  <footer class="site-footer" data-chrome="footer"></footer>
+</body>
+</html>
