@@ -5,12 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Protótipos · Portfolio</title>
   <meta name="description" content="Experimentos em p5.js, Three.js e HTML/CSS/JS." />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght@8..144,25..151,100..900&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <meta property="og:title" content="Protótipos · Portfolio" />
+  <meta property="og:description" content="Experimentos em p5.js, Three.js e HTML/CSS/JS." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght,YOPQ@8..144,25..151,100..900,25..135&family=JetBrains+Mono:wght@400;700&display=swap" />
+
   <link rel="stylesheet" href="shared/css/theme.css" />
   <link rel="stylesheet" href="shared/css/base.css" />
   <link rel="stylesheet" href="shared/css/loading.css" />
   <link rel="stylesheet" href="shared/css/terminal.css" />
   <link rel="stylesheet" href="shared/css/layout.css" />
+
   <script src="shared/js/utils.js"></script>
   <script src="shared/js/loading.js"></script>
   <script src="shared/js/theme-toggle.js" defer></script>
@@ -21,9 +30,9 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" aria-label="Abrir menu">≡</button>
-    <nav class="site-nav">
+    <a class="site-logo" href="index.html"><img src="shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
+    <nav class="site-nav" aria-label="Principal">
       <a href="index.html">Home</a>
       <a href="galeria.html">Galeria</a>
       <a href="beats.html">Beats</a>
@@ -45,7 +54,7 @@
       <aside class="proto-list" id="proto-list"></aside>
       <div>
         <div class="proto-stage">
-          <iframe id="proto-iframe" title="Demo" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
+          <iframe id="proto-iframe" title="Demo" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads"></iframe>
         </div>
         <div class="proto-meta">
           <h2 id="proto-title"></h2>
@@ -57,14 +66,19 @@
     </div>
   </main>
 
+  <footer class="site-footer">
+    <p>© <span id="y"></span> · feito à mão · construtivismo digital</p>
+    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  </footer>
+
 <script>
-// Cada protótipo deve viver em /prototipos/<slug>/index.html
+// Cada protótipo vive em prototipos/<slug>/index.html
 const PROTOS = [
-  { slug:"campo-vetorial",  title:"Campo vetorial p5.js", tags:"p5.js · canvas",       desc:"Partículas seguindo um campo de fluxo Perlin.", gh:"https://github.com/" },
-  { slug:"sphere-glitch",   title:"Esfera glitch",        tags:"three.js · shader",    desc:"IcosaSfera com deformação no fragment shader.", gh:"https://github.com/" },
-  { slug:"typo-construct",  title:"Tipografia construct", tags:"html · css · js",      desc:"Sistema de poster generativo construtivista.",  gh:"https://github.com/" },
-  { slug:"audio-bars",      title:"Audio bars",           tags:"web audio · canvas",   desc:"Visualização FFT reativa a microfone.",         gh:"https://github.com/" },
-  { slug:"auroria", title:"Auroria: as ruinas", tags:"IndieGame - Roguelike - ColonySim - Survival", desc:"Embarque em uma aventura roguelike de exploracao de dungeons, construcao de cidades e gerenciamento de recursos.", gh:"https://github.com/"}
+  { slug:"campo-vetorial",  title:"Campo vetorial p5.js", tags:"p5.js · canvas",       desc:"Partículas seguindo um campo de fluxo Perlin.", gh:"https://github.com/Hir0-0/portfolio/tree/main/prototipos/campo-vetorial" },
+  { slug:"sphere-glitch",   title:"Esfera glitch",        tags:"three.js · shader",    desc:"IcosaSfera com deformação no fragment shader.", gh:"https://github.com/Hir0-0/portfolio/tree/main/prototipos/sphere-glitch" },
+  { slug:"typo-construct",  title:"Tipografia construct", tags:"html · css · js",      desc:"Sistema de poster generativo construtivista.",  gh:"https://github.com/Hir0-0/portfolio/tree/main/prototipos/typo-construct" },
+  { slug:"audio-bars",      title:"Audio bars",           tags:"web audio · canvas",   desc:"Visualização FFT reativa a microfone.",         gh:"https://github.com/Hir0-0/portfolio/tree/main/prototipos/audio-bars" },
+  { slug:"auroria",         title:"Auroria: as ruínas",   tags:"IndieGame · Roguelike · ColonySim · Survival", desc:"Embarque em uma aventura roguelike de exploração de dungeons, construção de cidades e gerenciamento de recursos.", gh:"https://github.com/Hir0-0/Astoria-The-Abyss" }
 ];
 
 const list = document.getElementById("proto-list");
@@ -73,8 +87,8 @@ const frame = document.getElementById("proto-iframe");
 function select(i) {
   document.querySelectorAll("#proto-list button").forEach((b, j) => b.classList.toggle("is-active", i === j));
   const p = PROTOS[i];
-  // Carrega a demo (cria stub se a pasta ainda não existir)
   frame.src = `prototipos/${p.slug}/index.html`;
+  frame.title = `Demo — ${p.title}`;
   document.getElementById("proto-title").textContent = p.title;
   document.getElementById("proto-tags").textContent = "> " + p.tags;
   document.getElementById("proto-desc").textContent = p.desc;
@@ -82,6 +96,7 @@ function select(i) {
 }
 PROTOS.forEach((p, i) => {
   const b = document.createElement("button");
+  b.type = "button";
   b.textContent = p.title;
   b.onclick = () => select(i);
   list.appendChild(b);

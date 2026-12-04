@@ -2,7 +2,7 @@
    background-2d.js — formas construtivistas reativas ao mouse
    ========================================================= */
 (function () {
-  let canvas, ctx, shapes = [], raf, w = 0, h = 0;
+  let canvas, ctx, shapes = [], raf = null, w = 0, h = 0;
   const mouse = { x: -9999, y: -9999, active: false };
 
   function palette() {
@@ -32,32 +32,62 @@
     }
   }
 
+  function recolorShapes() {
+    const colors = palette();
+    shapes.forEach((s, i) => {
+      s.color = colors[i % colors.length];
+    });
+    if (LV.prefersReduced() && ctx) renderFrame(false);
+  }
+
   function resize() {
+    if (!canvas) return;
     const dims = LV.resizeCanvas(canvas);
     w = dims.w; h = dims.h;
     makeShapes();
+    if (LV.prefersReduced() && ctx) renderFrame(false);
   }
 
-  function draw() {
+  function onMouseMove(e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+  }
+
+  function onMouseOut() {
+    mouse.active = false;
+  }
+
+  function onVisibilityChange() {
+    if (!canvas || LV.prefersReduced()) return;
+    if (document.hidden) {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+    } else if (!raf) {
+      raf = requestAnimationFrame(draw);
+    }
+  }
+
+  function renderFrame(step) {
     ctx.clearRect(0, 0, w, h);
     for (const s of shapes) {
-      // reação ao mouse
-      if (mouse.active) {
-        const dx = s.x - mouse.x;
-        const dy = s.y - mouse.y;
-        const d2 = dx * dx + dy * dy;
-        const max = 350 * 350;
-        if (d2 < max) {
-          const f = (1 - d2 / max) * 2.0;
-          s.x += (dx / Math.sqrt(d2 || 1)) * f;
-          s.y += (dy / Math.sqrt(d2 || 1)) * f;
+      if (step) {
+        if (mouse.active) {
+          const dx = s.x - mouse.x;
+          const dy = s.y - mouse.y;
+          const d2 = dx * dx + dy * dy;
+          const max = 350 * 350;
+          if (d2 < max) {
+            const f = (1 - d2 / max) * 2.0;
+            s.x += (dx / Math.sqrt(d2 || 1)) * f;
+            s.y += (dy / Math.sqrt(d2 || 1)) * f;
+          }
         }
+        s.x += s.vx; s.y += s.vy; s.rot += s.rotSpeed;
+        if (s.x < -120) s.x = w + 120;
+        if (s.x > w + 120) s.x = -120;
+        if (s.y < -120) s.y = h + 120;
+        if (s.y > h + 120) s.y = -120;
       }
-      s.x += s.vx; s.y += s.vy; s.rot += s.rotSpeed;
-      if (s.x < -120) s.x = w + 120;
-      if (s.x > w + 120) s.x = -120;
-      if (s.y < -120) s.y = h + 120;
-      if (s.y > h + 120) s.y = -120;
 
       ctx.save();
       ctx.globalAlpha = s.alpha;
@@ -87,14 +117,16 @@
       }
       ctx.restore();
     }
+  }
+
+  function draw() {
+    if (!ctx) return;
+    renderFrame(true);
     raf = requestAnimationFrame(draw);
   }
 
   function attach() {
-    if (canvas) return;
-    if (document.getElementById("bg-canvas")) {
-    return;
-  }
+    if (canvas || document.getElementById("bg-canvas")) return;
     if (LV.isMobile()) return;
     canvas = document.createElement("canvas");
     canvas.id = "bg-canvas";
@@ -102,23 +134,28 @@
     ctx = canvas.getContext("2d");
     resize();
     window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", (e) => {
-      mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
-    });
-    window.addEventListener("mouseout", () => { mouse.active = false; });
-    draw();
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseout", onMouseOut);
+    document.addEventListener("lv:themechange", recolorShapes);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    if (LV.prefersReduced()) {
+      renderFrame(false);
+    } else {
+      draw();
+    }
   }
+
   function detach() {
-    if (raf) cancelAnimationFrame(raf);
-
-  window.removeEventListener("resize", resize);
-
-  if (canvas) {
-    canvas.remove();
-  }
-
-  canvas = null;
-  ctx = null;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    window.removeEventListener("resize", resize);
+    window.removeEventListener("mousemove", onMouseMove);
+    window.removeEventListener("mouseout", onMouseOut);
+    document.removeEventListener("lv:themechange", recolorShapes);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    if (canvas) canvas.remove();
+    canvas = null;
+    ctx = null;
+    shapes = [];
   }
 
   window.LVBg2D = { attach, detach };

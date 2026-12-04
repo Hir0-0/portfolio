@@ -1,45 +1,38 @@
 # Portfolio / Diário Criativo
 
-Site estático para GitHub Pages — HTML/CSS/JS puros + Three.js (CDN) + Eleventy (apenas para a seção Diário).
+Site estático para GitHub Pages — HTML/CSS/JS puros + Three.js (CDN).
+
+- **Site publicado:** https://hir0-0.github.io/portfolio/
 
 ## Estrutura
 
 ```
 /                       → páginas estáticas (index, galeria, beats, prototipos, consultoria)
-shared/                 → CSS, JS e assets compartilhados
-galeria/                → mídias da galeria (categorias/...)
-prototipos/             → cada protótipo em sua própria pasta
-src/                    → fonte 11ty do Diário
-diario/                 → output gerado pelo 11ty (commitar para GitHub Pages)
+shared/                 → CSS, JS e assets compartilhados (logo.png, diskette.mp3)
+galeria/                → mídias da galeria
+prototipos/             → cada protótipo interativo em sua própria pasta
+diario/                 → blog/diário estático orientado a JSON + Markdown (posts.json, posts/, midias/)
 ```
 
-## Comandos
+## Rodar localmente
 
 ```bash
-npm install
-npm run build      # gera /diario/
-npm run serve      # dev server do 11ty na seção Diário
-```
-
-Para servir o site completo localmente (todas as páginas + diário):
-
-```bash
-npx serve .
-# ou
+npm run serve
+# ou diretamente:
 python3 -m http.server 8080
 ```
 
+## Publicar no Diário (Artigos, Trabalhos e Imagens)
+
+Consulte o guia rápido em [`diario/README.md`](diario/README.md) para adicionar novos artigos, trabalhos de faculdade ou posts com imagens editando apenas `diario/posts.json`.
+
 ## Deploy no GitHub Pages
 
-1. `npm run build` — gera `/diario/`.
-2. Commit de tudo (raiz + `diario/`).
-3. Em **Settings → Pages**: source = branch `main`, pasta `/ (root)`.
+1. Faça commit das alterações na branch `main`.
+2. Em **Settings → Pages**: source = branch `main`, pasta `/ (root)`.
 
-## TODOs
+## Próximos ajustes de conteúdo
 
-- Substituir `shared/assets/logo.png` (atualmente ASCII art no loading).
-- Substituir `shared/assets/diskette.mp3` (atualmente arquivo vazio/silencioso).
-- Adicionar mídias reais em `galeria/categorias/`.
-- Configurar endpoint do Formspree em `consultoria.html` (`<form action="TODO_FORMSPREE_URL">`).
-- Adicionar IDs reais de tracks SoundCloud / YouTube em `beats.html`.
-- Popular `prototipos/` com demos reais (p5.js / Three.js / HTML).
+- Adicionar mídias reais em `galeria/categorias/` e atualizar `galeria.html`.
+- Configurar endpoint real do Formspree em `consultoria.html` (`<form action="...">`) e atualizar o e-mail de contato.
+- Substituir os placeholders de `audio-bars` e `sphere-glitch` em `prototipos/`.

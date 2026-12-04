@@ -16,6 +16,9 @@
     set(key, val) { try { localStorage.setItem(key, val); } catch {} }
   };
 
+  // Aplica o tema salvo imediatamente para evitar flash (FOUC) na tela de loading
+  document.documentElement.setAttribute("data-theme", storage.get("lv-theme", "light"));
+
   // Anima cor com requestAnimationFrame e canvas helper
   function resizeCanvas(canvas) {
     const dpr = window.devicePixelRatio || 1;

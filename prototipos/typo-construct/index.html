@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tipografia Construct — Protótipo</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0a0d0a;
+      color: #F2E8D5;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow: hidden;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      height: 100%;
+    }
+    .controls {
+      border-right: 1px solid rgba(84, 217, 48, 0.25);
+      background: #11150f;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      font-size: 12px;
+    }
+    .controls h1 {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #54D930;
+      text-transform: uppercase;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8fce7f;
+    }
+    .field input[type="text"],
+    .field select {
+      background: #0a0d0a;
+      border: 1px solid rgba(84, 217, 48, 0.35);
+      color: #F2E8D5;
+      padding: 6px 8px;
+      font: inherit;
+      font-size: 12px;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: #F25430;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      flex: 1;
+      border: 1px solid #04B2D9;
+      background: transparent;
+      color: #05AFF2;
+      padding: 7px 8px;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #04B2D9;
+      color: #0a0d0a;
+    }
+    button.primary {
+      border-color: #F25430;
+      color: #F25430;
+    }
+    button.primary:hover {
+      background: #F25430;
+      color: #0a0d0a;
+    }
+    .stage {
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(255,255,255,0.03) 3px, rgba(255,255,255,0.03) 4px),
+        #0a0d0a;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 3 / 4;
+      border: 1px solid rgba(242, 232, 213, 0.25);
+      box-shadow: 8px 8px 0 rgba(242, 84, 48, 0.35);
+    }
+    @media (max-width: 640px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .controls {
+        border-right: none;
+        border-bottom: 1px solid rgba(84, 217, 48, 0.25);
+        max-height: 44vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="controls">
+      <h1>&gt; TYPO_CONSTRUCT</h1>
+
+      <div class="field">
+        <label for="headline">Título</label>
+        <input id="headline" type="text" value="CONSTRUÇÃO" maxlength="22" />
+      </div>
+
+      <div class="field">
+        <label for="sub">Subtítulo</label>
+        <input id="sub" type="text" value="ATELIÊ DIGITAL // 01" maxlength="32" />
+      </div>
+
+      <div class="field">
+        <label for="palette">Paleta</label>
+        <select id="palette">
+          <option value="rodchenko">Rodchenko (Creme + Vermelho)</option>
+          <option value="terminal">Terminal (Preto + Verde)</option>
+          <option value="bauhaus">Bauhaus (Azul + Laranja)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="angle">Inclinação: <span id="angle-val">-14°</span></label>
+        <input id="angle" type="range" min="-35" max="35" value="-14" />
+      </div>
+
+      <div class="field">
+        <label for="density">Geometria: <span id="density-val">7</span></label>
+        <input id="density" type="range" min="3" max="14" value="7" />
+      </div>
+
+      <div class="row">
+        <button id="regen" type="button" class="primary">↻ Gerar</button>
+        <button id="export" type="button">↓ PNG</button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <canvas id="poster" width="600" height="800"></canvas>
+    </main>
+  </div>
+
+<script>
+const PALETTES = {
+  rodchenko: { bg: "#F2E8D5", ink: "#1a1d18", primary: "#F25430", secondary: "#04B2D9", accent: "#F2A03D" },
+  terminal:  { bg: "#0a0d0a", ink: "#F2E8D5", primary: "#54D930", secondary: "#05AFF2", accent: "#F25430" },
+  bauhaus:   { bg: "#ece1c6", ink: "#11150f", primary: "#04B2D9", secondary: "#F2A03D", accent: "#F25430" }
+};
+
+const canvas = document.getElementById("poster");
+const ctx = canvas.getContext("2d");
+const headlineInput = document.getElementById("headline");
+const subInput = document.getElementById("sub");
+const paletteSelect = document.getElementById("palette");
+const angleInput = document.getElementById("angle");
+const densityInput = document.getElementById("density");
+const angleVal = document.getElementById("angle-val");
+const densityVal = document.getElementById("density-val");
+
+let seed = 1042;
+function rand() {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+}
+
+function drawPoster(currentSeed) {
+  seed = currentSeed;
+  const pal = PALETTES[paletteSelect.value];
+  const W = canvas.width;
+  const H = canvas.height;
+  const deg = Number(angleInput.value);
+  const count = Number(densityInput.value);
+
+  angleVal.textContent = deg + "°";
+  densityVal.textContent = count;
+
+  // Fundo
+  ctx.fillStyle = pal.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grade construtivista sutil
+  ctx.strokeStyle = pal.ink;
+  ctx.globalAlpha = 0.08;
+  ctx.lineWidth = 1;
+  for (let x = 40; x < W; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 40; y < H; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Composição geométrica
+  const colors = [pal.primary, pal.secondary, pal.accent, pal.ink];
+  for (let i = 0; i < count; i++) {
+    const kind = Math.floor(rand() * 4);
+    const x = 60 + rand() * (W - 120);
+    const y = 80 + rand() * (H - 160);
+    const size = 40 + rand() * 170;
+    const color = colors[i % colors.length];
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((rand() - 0.5) * 0.9);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = i % 3 === 0 ? 0.9 : 0.65;
+
+    if (kind === 0) {
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.45, 0, Math.PI * 2);
+      i % 2 === 0 ? ctx.fill() : (ctx.lineWidth = 8, ctx.stroke());
+    } else if (kind === 1) {
+      ctx.fillRect(-size * 0.6, -size * 0.14, size * 1.2, size * 0.28);
+    } else if (kind === 2) {
+      ctx.beginPath();
+      ctx.moveTo(0, -size * 0.55);
+      ctx.lineTo(size * 0.55, size * 0.45);
+      ctx.lineTo(-size * 0.55, size * 0.45);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.lineWidth = 4;
+      for (let k = -2; k <= 2; k++) {
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.5, k * 12);
+        ctx.lineTo(size * 0.5, k * 12);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Faixa tipográfica diagonal
+  ctx.save();
+  ctx.translate(W / 2, H * 0.52);
+  ctx.rotate((deg * Math.PI) / 180);
+
+  const title = (headlineInput.value || "CONSTRUÇÃO").toUpperCase();
+  ctx.fillStyle = pal.ink;
+  ctx.fillRect(-W * 0.65, -56, W * 1.3, 112);
+
+  ctx.fillStyle = pal.primary;
+  ctx.fillRect(-W * 0.65, -64, W * 1.3, 8);
+
+  ctx.fillStyle = pal.bg;
+  ctx.font = "900 58px 'Arial Black', Impact, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(title, 0, 2, W * 0.92);
+  ctx.restore();
+
+  // Cabeçalho e rodapé técnicos
+  const sub = (subInput.value || "ATELIÊ DIGITAL // 01").toUpperCase();
+  ctx.fillStyle = pal.ink;
+  ctx.font = "700 16px monospace";
+  ctx.textAlign = "left";
+  ctx.fillText("> " + sub, 32, 44);
+  ctx.textAlign = "right";
+  ctx.fillText("SEED #" + String(currentSeed % 10000).padStart(4, "0"), W - 32, 44);
+
+  // Moldura brutalista
+  ctx.strokeStyle = pal.ink;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(16, 16, W - 32, H - 32);
+
+  ctx.fillStyle = pal.ink;
+  ctx.textAlign = "left";
+  ctx.font = "700 13px monospace";
+  ctx.fillText("SYSTEM://TYPO_CONSTRUCT", 32, H - 34);
+  ctx.textAlign = "right";
+  ctx.fillText(paletteSelect.value.toUpperCase(), W - 32, H - 34);
+}
+
+let activeSeed = Math.floor(Math.random() * 9000) + 1000;
+const rerender = () => drawPoster(activeSeed);
+
+[headlineInput, subInput, paletteSelect, angleInput, densityInput].forEach(el => {
+  el.addEventListener("input", rerender);
+});
+
+document.getElementById("regen").addEventListener("click", () => {
+  activeSeed = Math.floor(Math.random() * 9000) + 1000;
+  rerender();
+});
+
+document.getElementById("export").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.download = `typo-construct-${activeSeed}.png`;
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+});
+
+rerender();
+</script>
+</body>
+</html>

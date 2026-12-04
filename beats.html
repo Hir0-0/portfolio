@@ -5,12 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Beats · Portfolio</title>
   <meta name="description" content="Produções autorais e o radinho do estúdio." />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght@8..144,25..151,100..900&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <meta property="og:title" content="Beats · Portfolio" />
+  <meta property="og:description" content="Produções autorais e o radinho do estúdio." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght,YOPQ@8..144,25..151,100..900,25..135&family=JetBrains+Mono:wght@400;700&display=swap" />
+
   <link rel="stylesheet" href="shared/css/theme.css" />
   <link rel="stylesheet" href="shared/css/base.css" />
   <link rel="stylesheet" href="shared/css/loading.css" />
   <link rel="stylesheet" href="shared/css/terminal.css" />
   <link rel="stylesheet" href="shared/css/layout.css" />
+
   <script src="shared/js/utils.js"></script>
   <script src="shared/js/loading.js"></script>
   <script src="shared/js/theme-toggle.js" defer></script>
@@ -19,13 +28,12 @@
   <script src="shared/js/background-3d.js" defer></script>
   <script src="shared/js/background-switch.js" defer></script>
   <script src="https://w.soundcloud.com/player/api.js"></script>
-  <script src="https://www.youtube.com/iframe_api"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" aria-label="Abrir menu">≡</button>
-    <nav class="site-nav">
+    <a class="site-logo" href="index.html"><img src="shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
+    <nav class="site-nav" aria-label="Principal">
       <a href="index.html">Home</a>
       <a href="galeria.html">Galeria</a>
       <a href="beats.html">Beats</a>
@@ -44,8 +52,8 @@
     </section>
 
     <div class="tabs" id="tabs">
-      <button class="is-active" data-tab="autorais">Produções Autorais</button>
-      <button data-tab="radinho">Mais Tocadas no Radinho</button>
+      <button type="button" class="is-active" data-tab="autorais">Produções Autorais</button>
+      <button type="button" data-tab="radinho">Mais Tocadas no Radinho</button>
     </div>
 
     <div class="beats-viz">
@@ -55,60 +63,108 @@
     <div class="beats-grid" id="grid"></div>
 
     <!-- iframes ocultos controlados via JS -->
-    <iframe id="sc-player" allow="autoplay" style="display:none" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/293&auto_play=false"></iframe>
+    <iframe id="sc-player" title="SoundCloud Player" allow="autoplay" style="display:none" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/890760337&auto_play=false"></iframe>
     <div id="yt-player" style="display:none"></div>
   </main>
 
+  <footer class="site-footer">
+    <p>© <span id="y"></span> · feito à mão · construtivismo digital</p>
+    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  </footer>
+
 <script>
-// Substitua pelos IDs reais de SoundCloud (track URL) e YouTube (videoId)
 const TRACKS = {
   autorais: [
-    { id:"a1", type:"sc",  title:"Check Your R34L1TY", artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A890760337" },
-    { id:"a2", type:"sc",  title:"A A A A Tari Tari",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A889398301" },
-    { id:"a3", type:"sc",  title:"Não faço ideia do que to fazendo",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A764409193" },
-    { id:"a4", type:"sc",  title:"Space Thunderstorm",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A743655190" },
-    { id:"a5", type:"sc",  title:"Campo Aberto",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A680418941" },
-    { id:"a6", type:"sc",  title:"Glitch",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A678158142" },
-    { id:"a7", type:"sc",  title:"Tsuki",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A665037935" },
-    { id:"a8", type:"sc",  title:"Escreveu Não Leu O Pau Comeu",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A655963163" },
-    { id:"a9", type:"sc",  title:"Joji - Attention (Hiro Flip)",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A606926862" },
-    { id:"a10", type:"sc",  title:"breathe in, Chillout",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A532064787" },
-    { id:"a11", type:"sc",  title:"Happy Dot",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A529829370" },
-    { id:"a12", type:"sc",  title:"Ghost Boss Fight",  artist:"ヒロ - Hiro", scUrl:"https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A524902401" },
-    //{ id:"a4", type:"yt",  title:"Loop Cinza",    artist:"Você", ytId:"dQw4w9WgXcQ" }
+    { id:"a1",  type:"sc", title:"Check Your R34L1TY",                artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/890760337" },
+    { id:"a2",  type:"sc", title:"A A A A Tari Tari",                 artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/889398301" },
+    { id:"a3",  type:"sc", title:"Não faço ideia do que to fazendo",  artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/764409193" },
+    { id:"a4",  type:"sc", title:"Space Thunderstorm",                artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/743655190" },
+    { id:"a5",  type:"sc", title:"Campo Aberto",                      artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/680418941" },
+    { id:"a6",  type:"sc", title:"Glitch",                            artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/678158142" },
+    { id:"a7",  type:"sc", title:"Tsuki",                             artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/665037935" },
+    { id:"a8",  type:"sc", title:"Escreveu Não Leu O Pau Comeu",      artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/655963163" },
+    { id:"a9",  type:"sc", title:"Joji - Attention (Hiro Flip)",      artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/606926862" },
+    { id:"a10", type:"sc", title:"breathe in, Chillout",              artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/532064787" },
+    { id:"a11", type:"sc", title:"Happy Dot",                         artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/529829370" },
+    { id:"a12", type:"sc", title:"Ghost Boss Fight",                  artist:"ヒロ - Hiro", scUrl:"https://api.soundcloud.com/tracks/524902401" }
   ],
   radinho: [
-    { id:"r1", type:"yt",  title:"BRVXO - CORAL CRIAS & GHOSTLY GROOVES (FT. DJ SHADOW NEGÃO)",          artist:"BRVXO e DJ SHADOW NEG4O",         ytId:"5Ujvz32vZ4U" },
-    { id:"r2", type:"yt",  title:"I Didn't Come Here for Art",          artist:"Lynks",         ytId:"o45cxJBn5aI" },
-    { id:"r3", type:"yt",  title:"Mr. Producer (feat. BC Kingdom)",          artist:"Kim Petras",         ytId:"ukNXJLYk9yQ" },
-    { id:"r4", type:"yt",  title:"Femme Hysteria",          artist:"Haute & Freddy",         ytId:"ZA9FdL5PP-k" },
-    { id:"r5", type:"yt",  title:"EVERYTHING I'VE EVER WANTED",          artist:"Tiffany Day",         ytId:"eaYz6MbOPjA" },
-    { id:"r6", type:"yt",  title:"Feel Good Inc.",          artist:"Dorian Electra",         ytId:"WtYGHlZGRAI" },
-    { id:"r7", type:"yt",  title:"MOBILE",          artist:"DJ ARANA",         ytId:"-qQ2OQk9to4" },
-    { id:"r8", type:"yt",  title:"Bolhas de Samael",          artist:"DJ ARANA Feat. MC NITO",         ytId:"T8NnVX9qGNs" },
-    { id:"r9", type:"yt",  title:"FRLET3 (DJ DENGUE REMIX)",          artist:"DJ DENGUE, MARIASSS",         ytId:"I8wTB7R1PyY" },
-    { id:"r10", type:"yt",  title:"9090 Te Ligam",          artist:"ogoin, Linguini e Mylena Drague",         ytId:"Uq53NwBPaRs" },
-    //{ id:"r2", type:"sc",  title:"Friend selection",        artist:"Vários",         scUrl:"https://api.soundcloud.com/tracks/295" },
-    //{ id:"r3", type:"yt",  title:"Madlib instrumentals",    artist:"Madlib",         ytId:"M7lc1UVf-VE" }
+    { id:"r1",  type:"yt", title:"BRVXO - CORAL CRIAS & GHOSTLY GROOVES (FT. DJ SHADOW NEGÃO)", artist:"BRVXO e DJ SHADOW NEG4O",       ytId:"5Ujvz32vZ4U" },
+    { id:"r2",  type:"yt", title:"I Didn't Come Here for Art",        artist:"Lynks",                         ytId:"o45cxJBn5aI" },
+    { id:"r3",  type:"yt", title:"Mr. Producer (feat. BC Kingdom)",   artist:"Kim Petras",                    ytId:"ukNXJLYk9yQ" },
+    { id:"r4",  type:"yt", title:"Femme Hysteria",                    artist:"Haute & Freddy",                ytId:"ZA9FdL5PP-k" },
+    { id:"r5",  type:"yt", title:"EVERYTHING I'VE EVER WANTED",       artist:"Tiffany Day",                   ytId:"eaYz6MbOPjA" },
+    { id:"r6",  type:"yt", title:"Feel Good Inc.",                    artist:"Dorian Electra",                ytId:"WtYGHlZGRAI" },
+    { id:"r7",  type:"yt", title:"MOBILE",                            artist:"DJ ARANA",                      ytId:"-qQ2OQk9to4" },
+    { id:"r8",  type:"yt", title:"Bolhas de Samael",                  artist:"DJ ARANA Feat. MC NITO",        ytId:"T8NnVX9qGNs" },
+    { id:"r9",  type:"yt", title:"FRLET3 (DJ DENGUE REMIX)",          artist:"DJ DENGUE, MARIASSS",           ytId:"I8wTB7R1PyY" },
+    { id:"r10", type:"yt", title:"9090 Te Ligam",                     artist:"ogoin, Linguini e Mylena Drague", ytId:"Uq53NwBPaRs" }
   ]
 };
 
-let curTab = "autorais", current = null, ytReady = false, ytPlayer, scWidget;
+let curTab = "autorais";
+let current = null;
+let isPlaying = false;
+let ytReady = false;
+let pendingYtId = null;
+let ytPlayer = null;
+let scWidget = null;
+
 const grid = document.getElementById("grid");
 const canvas = document.getElementById("viz");
 const ctx = canvas.getContext("2d");
 
-// SoundCloud Widget
-scWidget = SC.Widget(document.getElementById("sc-player"));
+// SoundCloud Widget (com guarda caso bloqueado por extensão/rede)
+if (window.SC && typeof window.SC.Widget === "function") {
+  try {
+    scWidget = SC.Widget(document.getElementById("sc-player"));
+  } catch {}
+}
 
-// YouTube IFrame API
-function onYouTubeIframeAPIReady() {
+// YouTube IFrame API (registrada antes de carregar o script externo para evitar race condition)
+function initYouTubePlayer() {
+  if (ytPlayer || !window.YT || !window.YT.Player) return;
   ytPlayer = new YT.Player("yt-player", {
-    videoId: "dQw4w9WgXcQ",
-    events: { onReady: () => { ytReady = true; } }
+    videoId: TRACKS.radinho[0].ytId,
+    events: {
+      onReady: () => {
+        ytReady = true;
+        if (pendingYtId) {
+          const id = pendingYtId;
+          pendingYtId = null;
+          ytPlayer.loadVideoById(id);
+          ytPlayer.playVideo();
+        }
+      }
+    }
   });
 }
-window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+window.onYouTubeIframeAPIReady = initYouTubePlayer;
+if (window.YT && window.YT.Player) {
+  initYouTubePlayer();
+} else {
+  const ytScript = document.createElement("script");
+  ytScript.src = "https://www.youtube.com/iframe_api";
+  ytScript.async = true;
+  document.head.appendChild(ytScript);
+}
+
+function stopOtherPlayers(exceptType) {
+  if (exceptType !== "sc" && scWidget) {
+    try { scWidget.pause(); } catch {}
+  }
+  if (exceptType !== "yt" && ytReady && ytPlayer) {
+    try { ytPlayer.pauseVideo(); } catch {}
+  }
+}
+
+function syncPlayingUI() {
+  document.querySelectorAll(".beat-card").forEach(c => {
+    const active = isPlaying && current && c.dataset.id === current.id;
+    c.classList.toggle("is-playing", Boolean(active));
+  });
+}
 
 function render() {
   const list = TRACKS[curTab];
@@ -119,87 +175,135 @@ function render() {
         <h3>${t.title}</h3>
         <div class="artist">${t.artist} · ${t.type.toUpperCase()}</div>
         <div class="ctrls">
-          <button data-act="play">▶ Play</button>
-          <button data-act="pause">‖</button>
-          <button data-act="stop">■</button>
+          <button type="button" data-act="play">▶ Play</button>
+          <button type="button" data-act="pause" aria-label="Pausar">‖</button>
+          <button type="button" data-act="stop" aria-label="Parar">■</button>
         </div>
       </div>
     </article>`).join("");
+  syncPlayingUI();
 }
 
 document.getElementById("tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.remove("is-active"));
   b.classList.add("is-active");
-  curTab = b.dataset.tab; render();
+  curTab = b.dataset.tab;
+  render();
 });
 
 grid.addEventListener("click", e => {
   const btn = e.target.closest("button"); if (!btn) return;
   const card = e.target.closest(".beat-card");
+  if (!card) return;
   const track = TRACKS[curTab].find(t => t.id === card.dataset.id);
+  if (!track) return;
   const act = btn.dataset.act;
-  document.querySelectorAll(".beat-card").forEach(c => c.classList.remove("is-playing"));
 
   if (act === "play") {
+    const isSameTrack = current && current.id === track.id;
+    stopOtherPlayers(track.type);
     current = track;
-    card.classList.add("is-playing");
-    if (track.type === "sc") {
-      scWidget.load(track.scUrl, { auto_play: true });
-    } else if (track.type === "yt" && ytReady) {
-      ytPlayer.loadVideoById(track.ytId);
-      ytPlayer.playVideo();
+    isPlaying = true;
+    if (track.type === "sc" && scWidget) {
+      if (isSameTrack) {
+        scWidget.play();
+      } else {
+        progress = 0;
+        scWidget.load(track.scUrl, { auto_play: true });
+      }
+    } else if (track.type === "yt") {
+      if (ytReady && ytPlayer) {
+        if (isSameTrack) {
+          ytPlayer.playVideo();
+        } else {
+          progress = 0;
+          ytPlayer.loadVideoById(track.ytId);
+          ytPlayer.playVideo();
+        }
+      } else {
+        pendingYtId = track.ytId;
+      }
     }
   } else if (act === "pause") {
-    if (current && current.type === "sc") scWidget.pause();
-    else if (current && ytReady) ytPlayer.pauseVideo();
-  } else {
-    if (current && current.type === "sc") scWidget.pause();
-    else if (current && ytReady) ytPlayer.stopVideo();
+    if (!current || current.id !== track.id) return;
+    isPlaying = false;
+    if (current.type === "sc" && scWidget) scWidget.pause();
+    else if (current.type === "yt" && ytReady && ytPlayer) ytPlayer.pauseVideo();
+  } else if (act === "stop") {
+    if (!current || current.id !== track.id) return;
+    isPlaying = false;
+    progress = 0;
+    if (current.type === "sc" && scWidget) {
+      scWidget.pause();
+      try { scWidget.seekTo(0); } catch {}
+    } else if (current.type === "yt" && ytReady && ytPlayer) {
+      ytPlayer.stopVideo();
+    }
     current = null;
   }
+
+  syncPlayingUI();
 });
 
-// Viz abstrato — pulsa com tempo (e responde a posição da música quando disponível)
+// Viz abstrato — pulsa com tempo e acompanha a posição da música quando disponível
 let progress = 0;
 function tickProgress() {
-  if (current && current.type === "sc" && scWidget) {
-    scWidget.getPosition(p => { scWidget.getDuration(d => { if (d > 0) progress = (p % d) / d; }); });
-  } else if (current && current.type === "yt" && ytReady && ytPlayer.getDuration) {
-    try { const d = ytPlayer.getDuration(); const p = ytPlayer.getCurrentTime();
-      if (d > 0) progress = p / d; } catch {}
+  if (isPlaying && current && current.type === "sc" && scWidget) {
+    try {
+      scWidget.getPosition(p => {
+        scWidget.getDuration(d => { if (d > 0) progress = (p % d) / d; });
+      });
+    } catch {}
+  } else if (isPlaying && current && current.type === "yt" && ytReady && ytPlayer && ytPlayer.getDuration) {
+    try {
+      const d = ytPlayer.getDuration();
+      const p = ytPlayer.getCurrentTime();
+      if (d > 0) progress = p / d;
+    } catch {}
   }
   setTimeout(tickProgress, 500);
 }
 tickProgress();
 
 function resizeViz() {
-  canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
-  canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.max(1, canvas.offsetWidth * dpr);
+  canvas.height = Math.max(1, canvas.offsetHeight * dpr);
+  if (LV.prefersReduced()) drawViz(0);
 }
-window.addEventListener("resize", resizeViz); resizeViz();
+window.addEventListener("resize", resizeViz);
+resizeViz();
 
-function viz(t) {
+function drawViz(t) {
   const W = canvas.width, H = canvas.height;
-  ctx.clearRect(0,0,W,H);
-  const palette = ["#54D930","#04B2D9","#F2A03D","#F25430","#05AFF2"];
+  ctx.clearRect(0, 0, W, H);
+  const palette = ["#54D930", "#04B2D9", "#F2A03D", "#F25430", "#05AFF2"];
   const bars = 64;
   for (let i = 0; i < bars; i++) {
     const x = (i / bars) * W;
-    const seed = Math.sin(t*0.002 + i*0.4) * 0.5 + 0.5;
-    const pulse = 0.4 + (current ? 0.8 : 0.2) * seed;
-    const h = (H * 0.6) * pulse * (0.6 + Math.sin(t*0.003 + i)*0.4);
+    const seed = Math.sin(t * 0.002 + i * 0.4) * 0.5 + 0.5;
+    const pulse = 0.4 + (isPlaying ? 0.8 : 0.2) * seed;
+    const h = (H * 0.6) * pulse * (0.6 + Math.sin(t * 0.003 + i) * 0.4);
     ctx.fillStyle = palette[i % palette.length];
     ctx.globalAlpha = 0.7;
-    ctx.fillRect(x, H/2 - h/2, W/bars - 2, h);
+    ctx.fillRect(x, H / 2 - h / 2, Math.max(1, W / bars - 2), h);
   }
-  // marcador de progresso
   ctx.globalAlpha = 1;
   ctx.fillStyle = "#F25430";
   ctx.fillRect(progress * W - 1, 0, 2, H);
-  requestAnimationFrame(viz);
 }
-requestAnimationFrame(viz);
+
+function vizLoop(t) {
+  if (!document.hidden) drawViz(t);
+  requestAnimationFrame(vizLoop);
+}
+
+if (LV.prefersReduced()) {
+  drawViz(0);
+} else {
+  requestAnimationFrame(vizLoop);
+}
 
 render();
 </script>

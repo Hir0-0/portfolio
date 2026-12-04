@@ -1,0 +1,389 @@
+/* =========================================================
+   diario.css — estilos compartilhados do Diário / Blog
+   ========================================================= */
+
+.diario-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.5rem 1.5rem 0.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.diario-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.diario-filters button {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+  transition: all 0.2s ease;
+}
+
+.diario-filters button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.diario-filters button.is-active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.diario-count {
+  font-size: 0.75rem;
+  color: var(--fg-soft);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.diario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+.diario-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.diario-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--accent);
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.diario-card__cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  margin-bottom: 0.25rem;
+  background: var(--bg-soft);
+}
+
+.diario-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.diario-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.diario-card h3 {
+  margin: 0;
+  color: var(--fg);
+  font-size: 1.25rem;
+}
+
+.diario-card p {
+  margin: 0;
+  color: var(--fg-soft);
+  font-size: 0.92rem;
+}
+
+.diario-card .date {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.diario-card .tags {
+  font-size: 0.7rem;
+  color: var(--fg-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.diario-empty {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--border);
+  padding: 2rem;
+  text-align: center;
+  color: var(--fg-soft);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Página de post / artigo */
+.diario-post {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.diario-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.diario-back:hover {
+  border-color: var(--accent);
+}
+
+.diario-post__header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.diario-post__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.diario-post h1 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+}
+
+.diario-post .date {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+.diario-post__tags {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--fg-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.diario-post__cover {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.diario-post__cover img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.diario-post__body {
+  line-height: 1.75;
+}
+
+.diario-post__body h2,
+.diario-post h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.diario-post__body h3,
+.diario-post h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+}
+
+.diario-post__body ul,
+.diario-post__body ol,
+.diario-post ul,
+.diario-post ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.diario-post__body li,
+.diario-post li {
+  margin-bottom: 0.4rem;
+}
+
+.diario-post img,
+.diario-post video {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+}
+
+.diario-post figure {
+  margin: 1.5rem 0;
+}
+
+.diario-post figure img {
+  margin: 0;
+  width: 100%;
+}
+
+.diario-post figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--fg-soft);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.diario-post blockquote {
+  border-left: 3px solid var(--warn);
+  padding: 0.5rem 1rem;
+  margin: 1.5rem 0;
+  color: var(--fg-soft);
+  font-style: italic;
+  background: var(--panel);
+}
+
+.diario-post blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.diario-post pre {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  overflow: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  margin: 1.5rem 0;
+}
+
+.diario-post code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9em;
+  background: var(--bg-soft);
+  padding: 0.1rem 0.35rem;
+}
+
+.diario-post pre code {
+  background: none;
+  padding: 0;
+}
+
+.diario-post hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* Galeria de imagens anexadas ao post */
+.diario-gallery {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.diario-gallery h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.diario-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.diario-gallery__item {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  margin: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.diario-gallery__item:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.diario-gallery__item img {
+  margin: 0;
+  border: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.diario-gallery__item figcaption {
+  padding: 0.5rem 0.7rem;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+/* Anexos / links de referência (ex: PDF de trabalho, repo, slides) */
+.diario-attachments {
+  margin-top: 2rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.diario-attachments h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.diario-attachments__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (max-width: 720px) {
+  .diario-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .diario-toolbar {
+    padding: 1rem 1rem 0.25rem;
+  }
+  .diario-post {
+    padding: 1.5rem 1rem 3rem;
+  }
+}

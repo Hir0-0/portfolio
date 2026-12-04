@@ -692,7 +692,23 @@ body.targeting-mode #game-canvas { cursor: crosshair; }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
-  :root { --sidebar-w: 0px; }
-  #stats-panel { display: none; }
+  #app {
+    flex-direction: column;
+  }
+  #center-col {
+    order: 2;
+    min-height: 0;
+  }
+  #stats-panel {
+    order: 1;
+    width: 100%;
+    max-height: 110px;
+    border-left: none;
+    border-bottom: 1px solid var(--bg-border);
+    padding: 5px 8px;
+  }
+  #log-area {
+    height: 76px;
+  }
   #inventory-panel { width: 96vw; }
 }

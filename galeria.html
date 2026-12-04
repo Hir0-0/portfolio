@@ -5,12 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Galeria · Portfolio</title>
   <meta name="description" content="Galeria de ilustrações, sketches e animações." />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght@8..144,25..151,100..900&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <meta property="og:title" content="Galeria · Portfolio" />
+  <meta property="og:description" content="Galeria de ilustrações, sketches e animações." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght,YOPQ@8..144,25..151,100..900,25..135&family=JetBrains+Mono:wght@400;700&display=swap" />
+
   <link rel="stylesheet" href="shared/css/theme.css" />
   <link rel="stylesheet" href="shared/css/base.css" />
   <link rel="stylesheet" href="shared/css/loading.css" />
   <link rel="stylesheet" href="shared/css/terminal.css" />
   <link rel="stylesheet" href="shared/css/layout.css" />
+
   <script src="shared/js/utils.js"></script>
   <script src="shared/js/loading.js"></script>
   <script src="shared/js/theme-toggle.js" defer></script>
@@ -21,9 +30,9 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" aria-label="Abrir menu">≡</button>
-    <nav class="site-nav">
+    <a class="site-logo" href="index.html"><img src="shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
+    <nav class="site-nav" aria-label="Principal">
       <a href="index.html">Home</a>
       <a href="galeria.html">Galeria</a>
       <a href="beats.html">Beats</a>
@@ -42,19 +51,19 @@
     </section>
 
     <div class="gallery-filters" id="filters">
-      <button class="is-active" data-cat="all">Todos</button>
-      <button data-cat="digital">Digital</button>
-      <button data-cat="sketch">Sketch</button>
-      <button data-cat="personagem">Personagem</button>
-      <button data-cat="motion">Motion</button>
+      <button type="button" class="is-active" data-cat="all">Todos</button>
+      <button type="button" data-cat="digital">Digital</button>
+      <button type="button" data-cat="sketch">Sketch</button>
+      <button type="button" data-cat="personagem">Personagem</button>
+      <button type="button" data-cat="motion">Motion</button>
     </div>
 
     <div class="masonry" id="masonry"></div>
     <div class="pagination" id="pagination"></div>
   </main>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox__close" aria-label="Fechar">×</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Fechar">×</button>
     <div class="lightbox__content">
       <div class="lightbox__media" id="lb-media"></div>
       <aside class="lightbox__info">
@@ -67,7 +76,10 @@
     </div>
   </div>
 
-  <footer class="site-footer"><p>© ateliê digital</p></footer>
+  <footer class="site-footer">
+    <p>© <span id="y"></span> · feito à mão · construtivismo digital</p>
+    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  </footer>
 
 <script>
 // Placeholders — substitua por arquivos reais em /galeria/categorias/
@@ -96,7 +108,7 @@ function render() {
   const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
   if (curPage > pages) curPage = 1;
   const slice = list.slice((curPage-1)*PER_PAGE, curPage*PER_PAGE);
-  grid.innerHTML = slice.map((it, idx) => `
+  grid.innerHTML = slice.map(it => `
     <figure class="masonry__item" data-idx="${ITEMS.indexOf(it)}">
       ${it.src.endsWith(".mp4")
         ? `<video src="${it.src}" muted loop autoplay playsinline></video>`
@@ -107,7 +119,9 @@ function render() {
   pag.innerHTML = "";
   for (let i = 1; i <= pages; i++) {
     const b = document.createElement("button");
-    b.textContent = i; if (i === curPage) b.classList.add("is-active");
+    b.type = "button";
+    b.textContent = i;
+    if (i === curPage) b.classList.add("is-active");
     b.onclick = () => { curPage = i; render(); window.scrollTo({top:0,behavior:"smooth"}); };
     pag.appendChild(b);
   }
@@ -121,9 +135,16 @@ document.getElementById("filters").addEventListener("click", e => {
 
 // Lightbox
 const lb = document.getElementById("lightbox");
+function closeLightbox() {
+  lb.classList.remove("is-open");
+  lb.setAttribute("aria-hidden", "true");
+  document.getElementById("lb-media").innerHTML = "";
+}
+
 grid.addEventListener("click", e => {
   const fig = e.target.closest(".masonry__item"); if (!fig) return;
   const it = ITEMS[+fig.dataset.idx];
+  if (!it) return;
   document.getElementById("lb-media").innerHTML = it.src.endsWith(".mp4")
     ? `<video src="${it.src}" controls autoplay></video>`
     : `<img src="${it.src}" alt="${it.title}" />`;
@@ -132,12 +153,13 @@ grid.addEventListener("click", e => {
   document.getElementById("lb-desc").textContent = it.desc;
   document.getElementById("lb-process").textContent = it.process;
   lb.classList.add("is-open");
+  lb.setAttribute("aria-hidden", "false");
 });
 lb.addEventListener("click", e => {
-  if (e.target === lb || e.target.classList.contains("lightbox__close")) {
-    lb.classList.remove("is-open");
-    document.getElementById("lb-media").innerHTML = "";
-  }
+  if (e.target === lb || e.target.classList.contains("lightbox__close")) closeLightbox();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && lb.classList.contains("is-open")) closeLightbox();
 });
 
 render();

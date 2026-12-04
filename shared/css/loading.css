@@ -34,12 +34,14 @@
 .loading-text {
   font-size: 0.95rem;
   letter-spacing: 0.2em;
-  color: var(--c-cream);
+  color: var(--fg);
   margin-bottom: 1.5rem;
 }
 .loading-cursor {
   display: inline-block;
   width: 10px;
+  height: 1em;
+  vertical-align: -0.15em;
   background: var(--accent);
   margin-left: 4px;
   animation: blink 0.9s steps(2) infinite;
@@ -69,7 +71,7 @@
   margin-top: 1.25rem;
   font-size: 0.7rem;
   letter-spacing: 0.18em;
-  color: var(--c-blue-2);
+  color: var(--terminal-fg);
   display: flex;
   gap: 1rem;
   text-transform: uppercase;
@@ -79,15 +81,15 @@
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
-  border: 1px solid var(--c-green);
-  color: var(--c-green);
+  border: 1px solid var(--terminal-fg);
+  color: var(--terminal-fg);
   padding: 0.35rem 0.7rem;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
   background: transparent;
   font-family: inherit;
 }
-.loading-mute:hover { background: var(--c-green); color: var(--c-dark); }
+.loading-mute:hover { background: var(--terminal-fg); color: var(--bg); }
 
 /* Scanlines decoração */
 .loading-screen::after {

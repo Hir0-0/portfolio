@@ -7,10 +7,14 @@
   document.documentElement.setAttribute("data-theme", saved);
 
   document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+
     const btn = document.createElement("button");
     btn.className = "theme-toggle";
+    btn.type = "button";
     btn.setAttribute("aria-label", "Alternar tema");
-    document.querySelector(".site-header").appendChild(btn);
+    header.appendChild(btn);
 
     const render = () => {
       const t = document.documentElement.getAttribute("data-theme");
@@ -26,6 +30,7 @@
       document.documentElement.setAttribute("data-theme", next);
       LV.storage.set(KEY, next);
       render();
+      document.dispatchEvent(new CustomEvent("lv:themechange", { detail: { theme: next } }));
     });
   });
 })();

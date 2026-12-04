@@ -5,12 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Serviços · Portfolio</title>
   <meta name="description" content="Consultoria de marketing e encomendas de ilustração." />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght@8..144,25..151,100..900&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <meta property="og:title" content="Serviços · Portfolio" />
+  <meta property="og:description" content="Consultoria de marketing e encomendas de ilustração." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Science+Gothic:opsz,wdth,wght,YOPQ@8..144,25..151,100..900,25..135&family=JetBrains+Mono:wght@400;700&display=swap" />
+
   <link rel="stylesheet" href="shared/css/theme.css" />
   <link rel="stylesheet" href="shared/css/base.css" />
   <link rel="stylesheet" href="shared/css/loading.css" />
   <link rel="stylesheet" href="shared/css/terminal.css" />
   <link rel="stylesheet" href="shared/css/layout.css" />
+
   <script src="shared/js/utils.js"></script>
   <script src="shared/js/loading.js"></script>
   <script src="shared/js/theme-toggle.js" defer></script>
@@ -21,9 +30,9 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">// PORT<span>FOLIO</span>_</a>
-    <button class="nav-toggle" aria-label="Abrir menu">≡</button>
-    <nav class="site-nav">
+    <a class="site-logo" href="index.html"><img src="shared/assets/logo.png" alt="Logo Portfolio">// PORT<span>FOLIO</span>_</a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">≡</button>
+    <nav class="site-nav" aria-label="Principal">
       <a href="index.html">Home</a>
       <a href="galeria.html">Galeria</a>
       <a href="beats.html">Beats</a>
@@ -53,31 +62,35 @@
 
     <section class="svc-section" id="contato">
       <h2>Contato</h2>
-      <form class="contact-form" action="TODO_FORMSPREE_URL" method="POST">
+      <form class="contact-form" id="contact-form" action="TODO_FORMSPREE_URL" method="POST">
         <input name="name" placeholder="Seu nome" required />
         <input name="email" type="email" placeholder="E-mail" required />
         <input name="subject" placeholder="Assunto" />
         <textarea name="message" placeholder="Conte-me sobre o projeto" required></textarea>
         <button class="btn btn--primary" type="submit">Enviar →</button>
+        <p class="mono" id="form-status" aria-live="polite" style="margin:0;font-size:0.8rem;color:var(--warn);"></p>
       </form>
       <div class="socials">
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" target="_blank" rel="noopener">Behance</a>
-        <a href="#" target="_blank" rel="noopener">GitHub</a>
-        <a href="#" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://github.com/Hir0-0" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://soundcloud.com/" target="_blank" rel="noopener">SoundCloud</a>
         <a href="mailto:hello@exemplo.com">E-mail</a>
       </div>
     </section>
   </main>
 
-  <div class="modal" id="modal" aria-hidden="true">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal__box">
-      <button class="modal__close" aria-label="Fechar">×</button>
+      <button class="modal__close" type="button" aria-label="Fechar">×</button>
       <h2 id="m-title"></h2>
       <p class="mono" id="m-meta"></p>
       <div id="m-body"></div>
     </div>
   </div>
+
+  <footer class="site-footer">
+    <p>© <span id="y"></span> · feito à mão · construtivismo digital</p>
+    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  </footer>
 
 <script>
 const SERVICES = [
@@ -87,7 +100,7 @@ const SERVICES = [
   { title:"Trilha & sound design",    meta:"audio · loops",        body:"Beats, loops e identidade sonora para vídeos curtos e apps." }
 ];
 const CASES = [
-  { title:"Este portfólio", meta:"design · código",   body:"O próprio site que você está navegando: HTML/CSS/JS puros, Three.js, 11ty. Estética construtivista com modo terminal." },
+  { title:"Este portfólio", meta:"design · código",   body:"O próprio site que você está navegando: HTML/CSS/JS puros e Three.js. Estética construtivista com modo terminal." },
   { title:"Caso B (placeholder)", meta:"branding", body:"Substitua por um case real." },
   { title:"Caso C (placeholder)", meta:"editorial", body:"Substitua por um case real." }
 ];
@@ -96,24 +109,45 @@ const sg = document.getElementById("svc-grid");
 const cg = document.getElementById("cases-grid");
 const modal = document.getElementById("modal");
 
-function card(it) {
+function createCard(it) {
   const el = document.createElement("article");
   el.className = "svc-card";
   el.innerHTML = `<h3>${it.title}</h3><p>${it.meta}</p>`;
-  el.onclick = () => open(it);
+  el.onclick = () => openModal(it);
   return el;
 }
-SERVICES.forEach(s => sg.appendChild(card(s)));
-CASES.forEach(c => cg.appendChild(card(c)));
+SERVICES.forEach(s => sg.appendChild(createCard(s)));
+CASES.forEach(c => cg.appendChild(createCard(c)));
 
-function open(it) {
+function openModal(it) {
   document.getElementById("m-title").textContent = it.title;
   document.getElementById("m-meta").textContent = "> " + it.meta;
   document.getElementById("m-body").innerHTML = `<p>${it.body}</p>`;
   modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
 }
+
+function closeModal() {
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
 modal.addEventListener("click", e => {
-  if (e.target === modal || e.target.classList.contains("modal__close")) modal.classList.remove("is-open");
+  if (e.target === modal || e.target.classList.contains("modal__close")) closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+});
+
+// Evita redirecionamento para 404 enquanto o endpoint do Formspree não estiver configurado
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+contactForm.addEventListener("submit", e => {
+  const action = contactForm.getAttribute("action") || "";
+  if (!action || action.includes("TODO_FORMSPREE_URL")) {
+    e.preventDefault();
+    formStatus.textContent = "> Formulário ainda sem endpoint Formspree configurado. Use o link de E-mail ou GitHub abaixo.";
+  }
 });
 </script>
 </body>

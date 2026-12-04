@@ -1,5 +1,8 @@
 {
   "name": "portfolio-diario-criativo",
   "version": "1.0.0",
-  "description": "Portfolio + Diario criativo estatico para GitHub Pages"
+  "description": "Portfolio + Diario criativo estatico para GitHub Pages",
+  "scripts": {
+    "serve": "python3 -m http.server 8080"
+  }
 }
