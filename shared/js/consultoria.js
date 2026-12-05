@@ -47,6 +47,13 @@
           demoUrl: "https://hir0-0.github.io/TheLeadColectron-demo-/"
         },
         {
+          title: "Munsell 3D Color Analyzer",
+          meta: "Three.js · ciência da cor · moda & design",
+          body: "Analisador cromático interativo em 3D no espaço Munsell (Matiz, Valor e Croma) com clustering K-Means em CIELAB, harmonias 3D, Rosa dos Ventos de Matiz, auditoria WCAG e exportação PNG/SVG/JSON.",
+          projectId: "munsell-3d-color-analyzer",
+          demoUrl: "prototipos/munsell-3d-color-analyzer/index.html"
+        },
+        {
           title: "SocialMedia Planner",
           meta: "produto digital · planejamento editorial",
           body: "Ferramenta web de planejamento mensal para redes sociais que centraliza calendário editorial, formatos e campanhas criativas em uma interface limpa e ágil voltada a criadores e estrategistas de marketing.",
@@ -98,6 +105,13 @@
           body: "TypeScript/React dashboard for collecting and qualifying marketing leads segmented by niche and geographic region — streamlining B2B prospecting for consultants and commercial teams.",
           projectId: "the-lead-colectron",
           demoUrl: "https://hir0-0.github.io/TheLeadColectron-demo-/"
+        },
+        {
+          title: "Munsell 3D Color Analyzer",
+          meta: "Three.js · color science · fashion & design",
+          body: "Interactive 3D color-space analyzer in the Munsell system (Hue, Value, Chroma) featuring CIELAB K-Means clustering, 3D harmony lines, Hue Compass Rose, WCAG contrast auditing, and PNG/SVG/JSON export.",
+          projectId: "munsell-3d-color-analyzer",
+          demoUrl: "prototipos/munsell-3d-color-analyzer/index.html"
         },
         {
           title: "SocialMedia Planner",
@@ -153,6 +167,13 @@
           demoUrl: "https://hir0-0.github.io/TheLeadColectron-demo-/"
         },
         {
+          title: "Munsell 3D Color Analyzer",
+          meta: "Three.js · science couleur · mode & design",
+          body: "Analyseur chromatique 3D interactif dans l'espace Munsell (Teinte, Valeur, Chroma) avec K-Means CIELAB, harmonies 3D, Rose des Vents, audit WCAG et export PNG/SVG/JSON.",
+          projectId: "munsell-3d-color-analyzer",
+          demoUrl: "prototipos/munsell-3d-color-analyzer/index.html"
+        },
+        {
           title: "SocialMedia Planner",
           meta: "produit numérique · calendrier éditorial",
           body: "Outil de planification mensuelle pour réseaux sociaux centralisant calendrier éditorial, campagnes et créations dans une interface claire et rapide.",
@@ -204,6 +225,13 @@
           body: "ニッチ分野×地域別にマーケティングリードを収集・整理するTypeScript/React製ダッシュボード。B2B開拓業務を大幅に効率化。",
           projectId: "the-lead-colectron",
           demoUrl: "https://hir0-0.github.io/TheLeadColectron-demo-/"
+        },
+        {
+          title: "Munsell 3D Color Analyzer",
+          meta: "Three.js · 色彩解析 · ファッション＆デザイン",
+          body: "マンセル色空間（色相・明度・彩度）の3Dカラーアナライザー。CIELAB K-Means代表色抽出、3D配色調和、WCAGコントラスト診断、PNG/SVG/JSON出力を搭載。",
+          projectId: "munsell-3d-color-analyzer",
+          demoUrl: "prototipos/munsell-3d-color-analyzer/index.html"
         },
         {
           title: "SocialMedia Planner",

@@ -124,11 +124,80 @@
     }
   },
   {
+    "id": "munsell-3d-color-analyzer",
+    "title": "Munsell 3D Color Analyzer",
+    "category": "tools3d",
+    "status": "live",
+    "featured": true,
+    "updatedAt": "2026-12-05",
+    "accent": "#F2A03D",
+    "stack": ["Three.js", "WebGL", "JavaScript", "CIELAB / K-Means", "WCAG", "SVG/PNG Export"],
+    "demoUrl": "prototipos/munsell-3d-color-analyzer/index.html",
+    "demoMode": "both",
+    "cover": "shared/assets/projects/munsell-3d-cover.webp",
+    "media": [
+      { "type": "image", "src": "shared/assets/projects/munsell-3d-cover.webp", "caption": "Sólido Munsell 3D com centroides K-Means (CIELAB) e inspeção de notação cromática" },
+      { "type": "image", "src": "shared/assets/projects/munsell-3d-harmony.webp", "caption": "Detecção automática de harmonia cromática com linhas âncora no espaço 3D" },
+      { "type": "image", "src": "shared/assets/projects/munsell-3d-stats.webp", "caption": "Histogramas de Valor e Croma + Rosa dos Ventos de Matiz (24 fatias)" },
+      { "type": "image", "src": "shared/assets/projects/munsell-3d-wcag.webp", "caption": "Auditoria automática de contraste WCAG (AA 4.5:1 / AAA 7:1)" }
+    ],
+    "meta": {
+      "primaryLanguage": "JavaScript",
+      "badge": "3D Color Science · Three.js"
+    },
+    "i18n": {
+      "pt": {
+        "tagline": "Analisador cromático interativo em 3D no espaço Munsell (Matiz, Valor e Croma) com clustering K-Means em CIELAB, harmonias 3D, contraste WCAG e exportação completa.",
+        "problem": "Analisar paletas de imagens, obras de arte ou referências de moda em seletores 2D esconde a distribuição real de luminosidade (Valor), saturação perceptual (Croma) e equilíbrio cromático.",
+        "architecture": "Aplicação client-side autocontida em Three.js (r160+) com pipeline de amostragem de pixels em Canvas, conversão perceptual sRGB → CIELAB → notação Munsell, K-Means configurável (k = 5–16), comparação multi-imagem (overlay, envelope e fatias) e gerador de relatórios visuais em PNG, SVG e JSON.",
+        "highlights": [
+          "Visualização orbital 3D no sólido Munsell (Matiz, Valor 0–10 e Croma) com inspeção pontual em tempo real",
+          "Clustering K-Means em espaço perceptual CIELAB + detecção automática de harmonias com linhas no 3D",
+          "Histogramas de Valor/Croma, Rosa dos Ventos de Matiz (24 fatias) e auditoria de contraste WCAG AA/AAA",
+          "Comparação de múltiplas imagens e exportação pronta em PNG, SVG vetorial e JSON"
+        ]
+      },
+      "en": {
+        "tagline": "Interactive 3D color-space analyzer in the Munsell system (Hue, Value, Chroma) featuring CIELAB K-Means clustering, 3D harmonies, WCAG contrast audit, and PNG/SVG/JSON export.",
+        "problem": "Inspecting image palettes, artwork, or fashion references in flat 2D pickers hides the true perceptual distribution of Value, Chroma, and chromatic balance.",
+        "architecture": "Self-contained client-side Three.js (r160+) engine combining Canvas pixel sampling, perceptual sRGB → CIELAB → Munsell notation conversion, configurable K-Means clustering (k = 5–16), multi-image comparison modes (overlay, envelope, slices), and visual report export in PNG, SVG, and JSON.",
+        "highlights": [
+          "Interactive 3D Munsell solid (Hue, Value 0–10, Chroma) with real-time point inspection tooltips",
+          "Perceptual CIELAB K-Means dominant clustering and automatic 3D harmony anchor lines",
+          "Value & Chroma histograms, 24-slice Hue Compass Rose, and WCAG AA/AAA contrast auditing",
+          "Multi-image comparison and one-click PNG, vector SVG, and JSON exports"
+        ]
+      },
+      "fr": {
+        "tagline": "Analyseur chromatique 3D interactif dans l'espace Munsell (Teinte, Valeur, Chroma) avec clustering K-Means CIELAB, harmonies 3D, audit WCAG et export PNG/SVG/JSON.",
+        "problem": "Analyser les palettes d'images ou de références mode dans des sélecteurs 2D masque la répartition perceptuelle réelle de la Valeur, du Chroma et de l'équilibre chromatique.",
+        "architecture": "Moteur client-side autonome en Three.js (r160+) combinant échantillonnage Canvas, conversion perceptuelle sRGB → CIELAB → notation Munsell, K-Means configurable (k = 5–16), comparaison multi-images et export de rapports PNG, SVG et JSON.",
+        "highlights": [
+          "Solide de Munsell 3D interactif (Teinte, Valeur 0–10, Chroma) avec inspection au survol",
+          "Clustering K-Means en CIELAB et détection d'harmonies avec lignes d'ancrage en 3D",
+          "Histogrammes Valeur/Chroma, Rose des Vents des Teintes (24 secteurs) et audit WCAG AA/AAA",
+          "Comparaison multi-images et exportation directe en PNG, SVG et JSON"
+        ]
+      },
+      "ja": {
+        "tagline": "マンセル色空間（色相・明度・彩度）で画像を立体解析する3Dカラーアナライザー。CIELAB K-Meansクラスタリング、3D配色調和、WCAGコントラスト診断、PNG/SVG/JSON出力を搭載。",
+        "problem": "2Dカラーピッカーだけでは、アート・デザイン・ファッション参照画像の知覚的な明度・彩度分布や配色バランスを立体的に把握できません。",
+        "architecture": "Three.js (r160+) による完全クライアントサイド構成。Canvasピクセル抽出、sRGB→CIELAB→マンセル表記変換、可変K-Means（k=5〜16）、複数画像比較（オーバーレイ／エンベロープ／スライス）、PNG・SVG・JSONレポート出力を統合。",
+        "highlights": [
+          "マンセル色立体（色相・明度0〜10・彩度）のインタラクティブ3D可視化とリアルタイム座標検査",
+          "知覚均等空間CIELABでのK-Means代表色抽出と3D空間上の配色調和ライン表示",
+          "明度・彩度ヒストグラム、24分割の色相ローズチャート、WCAG AA/AAAコントラスト監査",
+          "複数画像の比較モードおよびPNG・ベクターSVG・JSONエクスポート対応"
+        ]
+      }
+    }
+  },
+  {
     "id": "socialmedia-planner",
     "title": "SocialMedia Planner",
     "category": "saas",
     "status": "live",
-    "featured": true,
+    "featured": false,
     "updatedAt": "2026-10-07",
     "accent": "#F2A03D",
     "stack": ["TypeScript", "React", "TanStack Router", "Tailwind CSS", "Radix UI", "Vite"],
