@@ -10,7 +10,7 @@
     "stack": ["TypeScript", "React", "TanStack Router", "Tailwind CSS", "Radix UI", "Vite"],
     "demoUrl": "https://hir0-0.github.io/TheLeadColectron-demo-/",
     "demoMode": "both",
-    "cover": "",
+    "cover": "shared/assets/projects/leadcolectron-cover.webp",
     "media": [],
     "meta": {
       "primaryLanguage": "TypeScript",
@@ -70,7 +70,7 @@
     "stack": ["JavaScript", "Web Crypto API", "NIST PQC (ML-KEM / ML-DSA)", "HTML5", "CSS3"],
     "demoUrl": "https://hir0-0.github.io/CifraChain-cryptFiles/",
     "demoMode": "both",
-    "cover": "",
+    "cover": "shared/assets/projects/cifrachain-cover.webp",
     "media": [],
     "meta": {
       "primaryLanguage": "JavaScript",
@@ -136,10 +136,10 @@
     "demoMode": "both",
     "cover": "shared/assets/projects/munsell-3d-cover.webp",
     "media": [
-      { "type": "image", "src": "shared/assets/projects/munsell-3d-cover.webp", "caption": "Sólido Munsell 3D com centroides K-Means (CIELAB) e inspeção de notação cromática" },
-      { "type": "image", "src": "shared/assets/projects/munsell-3d-harmony.webp", "caption": "Detecção automática de harmonia cromática com linhas âncora no espaço 3D" },
+      { "type": "image", "src": "shared/assets/projects/munsell-3d-cover.webp", "caption": "Sólido Munsell 3D em modo Dark Terminal com comparação multi-imagem e K-Means (CIELAB)" },
+      { "type": "image", "src": "shared/assets/projects/munsell-3d-light.webp", "caption": "Modo Light Construtivista (#F2E8D5) com cores dominantes e comparação lado a lado em 3D" },
       { "type": "image", "src": "shared/assets/projects/munsell-3d-stats.webp", "caption": "Histogramas de Valor e Croma + Rosa dos Ventos de Matiz (24 fatias)" },
-      { "type": "image", "src": "shared/assets/projects/munsell-3d-wcag.webp", "caption": "Auditoria automática de contraste WCAG (AA 4.5:1 / AAA 7:1)" }
+      { "type": "image", "src": "shared/assets/projects/munsell-3d-export.webp", "caption": "Modal de exportação completa em relatório visual PNG, SVG vetorial e JSON" }
     ],
     "meta": {
       "primaryLanguage": "JavaScript",
@@ -198,12 +198,12 @@
     "category": "saas",
     "status": "live",
     "featured": false,
-    "updatedAt": "2026-10-07",
+    "updatedAt": "2026-12-05",
     "accent": "#F2A03D",
     "stack": ["TypeScript", "React", "Tailwind CSS", "Radix UI", "IndexedDB", "jsPDF"],
     "demoUrl": "https://hir0-0.github.io/socialmedia-planner/",
     "demoMode": "both",
-    "cover": "",
+    "cover": "shared/assets/projects/socialmedia-planner-cover.webp",
     "media": [],
     "meta": {
       "primaryLanguage": "TypeScript",
@@ -263,7 +263,7 @@
     "stack": ["HTML5", "Canvas / WebGL", "JavaScript", "Game Design"],
     "demoUrl": "",
     "demoMode": "embed",
-    "cover": "",
+    "cover": "shared/assets/projects/aistudio-game-cover.webp",
     "media": [],
     "meta": {
       "primaryLanguage": "JavaScript",
@@ -323,7 +323,7 @@
     "stack": ["TypeScript", "React", "Multi-LLM API", "Architecture Analysis"],
     "demoUrl": "https://hir0-0.github.io/code-architect/",
     "demoMode": "external",
-    "cover": "",
+    "cover": "shared/assets/projects/code-architect-cover.webp",
     "media": [],
     "meta": {
       "primaryLanguage": "TypeScript",
@@ -383,7 +383,7 @@
     "stack": ["3D Graphics", "Low-Poly", "Pixel Art", "Animation Tooling"],
     "demoUrl": "",
     "demoMode": "none",
-    "cover": "",
+    "cover": "shared/assets/projects/pixellab-3d-cover.webp",
     "media": [],
     "meta": {
       "primaryLanguage": "3D / Creative Tool",
@@ -443,7 +443,7 @@
     "stack": ["HTML5", "JavaScript", "IndexedDB", "Canvas Charts", "PWA"],
     "demoUrl": "https://hir0-0.github.io/sistema-registro-cadastramento/",
     "demoMode": "both",
-    "cover": "",
+    "cover": "shared/assets/projects/erp-registro-cover.webp",
     "media": [],
     "meta": {
       "primaryLanguage": "JavaScript",
