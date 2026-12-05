@@ -13,14 +13,9 @@ A vitrine de **Projetos & Apps** (`projetos.html`) lê tudo de `data/projects.js
 - `"both"` → oferece ambos (**Rodar Aqui ▶** e **Demo ao Vivo ↗**).
 - `"none"` → exibe **Em breve** (ideal para projetos ainda sem demo publicada).
 
-## Exemplo: Plugando o futuro jogo do AI Studio para rodar dentro do portfólio
-1. Coloque os arquivos do build do jogo em `prototipos/meu-jogo-aistudio/index.html` (ou `apps/meu-jogo/index.html`).
-2. No item `"id": "aistudio-game"` dentro de `data/projects.json`, atualize:
-   - `"title"`: nome oficial do jogo
-   - `"status"`: `"live"` ou `"mvp"`
-   - `"demoUrl"`: `"prototipos/meu-jogo-aistudio/index.html"`
-   - `"demoMode"`: `"embed"` (ou `"both"`)
-   - `"cover"`: `"shared/assets/projects/meu-jogo-capa.webp"`
-3. Faça commit e push na `main` — o jogo aparecerá automaticamente na vitrine e na Home pronto para jogar dentro do site!
+## Exemplo: Adicionando um novo jogo jogável no portfólio
+1. Publique a build web no GitHub Pages (como em `The Well — Aetheria: O Poço`) ou coloque os arquivos estáticos em `prototipos/<slug>/index.html`.
+2. Adicione a entrada em `data/projects.json` com `"category": "games"`, `"status": "live"`, `"demoMode": "both"` e `"cover": "shared/assets/projects/<slug>-cover.webp"`.
+3. Faça commit e push na `main` — o jogo aparecerá automaticamente na vitrine e na Home pronto para jogar embutido ou em tela cheia!
 
 > **Privacidade:** por padrão, `data/projects.json` não inclui links públicos de repositórios GitHub.

@@ -253,61 +253,65 @@
     }
   },
   {
-    "id": "aistudio-game",
-    "title": "Projeto Game // Em Produção",
+    "id": "the-well",
+    "title": "The Well — Aetheria: O Poço",
     "category": "games",
-    "status": "indev",
+    "status": "live",
     "featured": true,
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-05",
     "accent": "#F25430",
-    "stack": ["HTML5", "Canvas / WebGL", "JavaScript", "Game Design"],
-    "demoUrl": "",
-    "demoMode": "embed",
-    "cover": "shared/assets/projects/aistudio-game-cover.webp",
+    "stack": ["TypeScript", "React", "Three.js (2.5D)", "HTML5 Canvas", "WFC Procedural", "Firebase"],
+    "demoUrl": "https://hir0-0.github.io/The-Well/",
+    "demoMode": "both",
+    "cover": "shared/assets/projects/the-well-cover.webp",
     "media": [],
     "meta": {
-      "primaryLanguage": "JavaScript",
-      "badge": "Playable In-Portfolio"
+      "primaryLanguage": "TypeScript",
+      "badge": "2D / 2.5D Survival Roguelike"
     },
     "i18n": {
       "pt": {
-        "tagline": "Aplicação interativa e jogo autoral em desenvolvimento — preparado para rodar diretamente embutido dentro do portfólio.",
-        "problem": "Proporcionar uma experiência jogável imediata no navegador sem downloads, integrando narrativa, estética autoral e resposta em tempo real.",
-        "architecture": "Slot nativo já integrado ao sandbox embutido do portfólio: assim que a build web for adicionada, o visitante poderá jogar em tela expandida diretamente nesta página.",
+        "tagline": "RPG roguelike de sobrevivência híbrido 2D/2.5D em Three.js com mundo procedural em chunks, 100 andares abissais em O Poço e editor de conteúdo integrado in-game.",
+        "problem": "Jogos RPG web costumam sacrificar profundidade sistêmica ou travar em uma única camada gráfica, sem permitir ao jogador expandir itens, criaturas ou cenários dentro da própria engine.",
+        "architecture": "Arquitetura híbrida paralela sobre núcleo único de simulação (mundo procedural em chunks com Wave Function Collapse, facções, caravanas, economia, housing, crafting, ciclo dia/noite e clima): alterna ao vivo entre renderizador Canvas 2D clássico e Three.js 2.5D ortográfico com billboards, iluminação dinâmica, matriz de skills 8×8, editor in-game [F1], 6 idiomas, modo convidado offline e slots em nuvem via Firebase.",
         "highlights": [
-          "Execução nativa embutida no portfólio (modo sandbox interativo)",
-          "Projetado para desempenho fluido direto no navegador",
-          "Integração pronta para controles de teclado, mouse e tela cheia"
+          "Motor híbrido 2D Canvas + 2.5D Three.js ortográfico com iluminação dinâmica e fallback automático",
+          "Dungeon procedural de 100 andares ('O Poço') com bosses a cada 10 níveis e WFC no overworld",
+          "Editor de conteúdo integrado in-game [F1] para itens, criaturas, receitas e modelos 3D (.obj/.mtl)",
+          "Sistemas completos de sobrevivência, matriz de habilidades 8×8, facções, caravanas, save offline e nuvem"
         ]
       },
       "en": {
-        "tagline": "Original interactive game and web experience currently in production — built to run directly embedded inside the portfolio.",
-        "problem": "Deliver an instant, zero-install playable experience in the browser blending original art direction, systems design, and responsive feedback.",
-        "architecture": "Pre-wired to the portfolio's embedded interactive sandbox modal so players can launch and play directly on this page as soon as the web build lands.",
+        "tagline": "Hybrid 2D/2.5D survival roguelike RPG in Three.js featuring chunk-based procedural worlds, 100 abyssal floors in The Well, and a built-in in-game content editor.",
+        "problem": "Browser RPGs often trade away systemic depth or lock players into a single rendering layer without letting creators author new items, mobs, or world assets inside the engine.",
+        "architecture": "Parallel dual-renderer architecture sharing one simulation core (WFC procedural chunks, factions, caravans, economy, housing, crafting, day/night & weather cycles): switches live between classic 2D Canvas and orthographic Three.js 2.5D with billboard sprites, dynamic lighting, an 8×8 skill matrix, [F1] in-game content editor, 6 languages, offline guest play, and Firebase cloud save slots.",
         "highlights": [
-          "Native in-portfolio playable sandbox integration",
-          "Built for smooth browser-first performance",
-          "Ready for keyboard, mouse, and expanded viewport play"
+          "Hybrid 2D Canvas + orthographic Three.js 2.5D renderer with dynamic lighting and safe fallback",
+          "100-floor abyssal dungeon ('The Well') with boss arenas every 10 levels and WFC procedural overworld",
+          "Integrated [F1] in-game content editor for custom items, mobs, recipes, and 3D (.obj/.mtl) models",
+          "Full survival loop, 8×8 skill matrix, factions, caravans, housing, and offline/cloud saves"
         ]
       },
       "fr": {
-        "tagline": "Jeu et expérience interactive originale en cours de production — conçu pour tourner directement intégré au portfolio.",
-        "problem": "Offrir une expérience jouable instantanée dans le navigateur sans installation, mêlant direction artistique originale et gameplay réactif.",
-        "architecture": "Déjà câblé avec la sandbox interactive du portfolio pour être lancé directement ici dès l'intégration du build web.",
+        "tagline": "RPG roguelike de survie hybride 2D/2.5D sous Three.js avec monde procédural en chunks, 100 étages abyssaux dans Le Puits et éditeur de contenu intégré en jeu.",
+        "problem": "Les RPG navigateur sacrifient souvent la richesse systémique ou restent figés sur un seul moteur graphique sans offrir d'outils de création directement intégrés.",
+        "architecture": "Architecture hybride à double moteur de rendu partageant un même noyau de simulation (chunks procéduraux WFC, factions, caravanes, économie, housing, artisanat, cycle jour/nuit et météo) : bascule à chaud entre Canvas 2D classique et Three.js 2.5D orthographique, matrice de compétences 8×8, éditeur intégré [F1], 6 langues et sauvegardes hors ligne ou cloud.",
         "highlights": [
-          "Exécution intégrée directement dans le portfolio",
-          "Conçu pour une fluidité optimale sur navigateur",
-          "Prêt pour les contrôles clavier, souris et plein écran"
+          "Double moteur Canvas 2D + Three.js 2.5D orthographique avec éclairage dynamique",
+          "Donjon abyssal de 100 étages avec arènes de boss tous les 10 niveaux et monde WFC",
+          "Éditeur de contenu intégré [F1] pour objets, créatures, recettes et modèles 3D (.obj/.mtl)",
+          "Survie complète, matrice 8×8, factions, caravanes, mode invité hors ligne et cloud Firebase"
         ]
       },
       "ja": {
-        "tagline": "現在制作中のオリジナルインタラクティブゲーム — ポートフォリオ内で直接プレイ可能になるよう設計済み。",
-        "problem": "インストール不要でブラウザから即座に体験できる、独自ビジュアルとゲームシステムの融合を目指しています。",
-        "architecture": "ポートフォリオ内蔵のサンドボックスモーダルと事前連携済み。Webビルドを配置するだけで即プレイ可能です。",
+        "tagline": "Three.jsによる2D/2.5Dハイブリッド・サバイバルローグライクRPG。プロシージャルワールド、全100層の深淵ダンジョン『The Well』、ゲーム内コンテンツエディタを統合。",
+        "problem": "ブラウザRPGはシステム面の奥深さや描画表現が限定されがちで、エンジン内で直接アイテムやモンスターを拡張できる構成が少ない課題がありました。",
+        "architecture": "共通シミュレーション核（WFCプロシージャル生成・派閥・キャラバン・経済・クラフト・ハウジング・昼夜と天候）上に2D CanvasとThree.js 2.5D正射影レンダラーを並列実装。8×8スキルマトリクス、ゲーム内エディタ[F1]、6言語対応、オフラインゲストプレイ＆Firebaseクラウドセーブを備えます。",
         "highlights": [
-          "ポートフォリオ内埋め込みプレイにネイティブ対応",
-          "ブラウザ完結の軽快な動作設計",
-          "キーボード・マウス・拡大表示に最適化"
+          "2D CanvasとThree.js 2.5D正射影レンダラーを動的切替できるハイブリッド描画エンジン",
+          "10層ごとのボスアリーナを備えた全100層の深淵ダンジョン『O Poço』とWFCワールド生成",
+          "アイテム・敵・レシピ・3Dモデル（.obj/.mtl）を直接編集できるゲーム内エディタ[F1]",
+          "8×8スキルツリー、サバイバル、派閥、キャラバン、オフライン／クラウドセーブ対応"
         ]
       }
     }

@@ -53,7 +53,7 @@
       <aside class="proto-list" id="proto-list"></aside>
       <div>
         <div class="proto-stage">
-          <iframe id="proto-iframe" title="Demo" allow="microphone; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads"></iframe>
+          <iframe id="proto-iframe" title="Demo" allow="microphone; autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads allow-forms allow-popups allow-modals"></iframe>
         </div>
         <div class="proto-meta">
           <h2 id="proto-title"></h2>
@@ -70,6 +70,7 @@
 <script>
 const PROTOS = [
   { slug:"munsell-3d-color-analyzer", title:"Munsell 3D Color Analyzer", tags:"three.js · webgl · cielab · wcag", desc:"Analisador interativo de cores em 3D no espaço Munsell (Matiz, Valor e Croma) com K-Means em CIELAB, harmonias 3D, rosa dos ventos cromática, contraste WCAG e exportação PNG/SVG/JSON." },
+  { slug:"the-well",        title:"The Well — Aetheria: O Poço", tags:"three.js 2.5d · roguelike · editor in-game", desc:"RPG roguelike de sobrevivência híbrido 2D/2.5D com 100 andares abissais em O Poço, geração procedural WFC, matriz de skills 8×8 e editor de conteúdo integrado [F1].", url:"https://hir0-0.github.io/The-Well/" },
   { slug:"campo-vetorial",  title:"Campo vetorial",       tags:"canvas · flow field",          desc:"Partículas seguindo um campo vetorial contínuo em tempo real." },
   { slug:"sphere-glitch",   title:"Esfera glitch",        tags:"three.js · glsl shader",       desc:"Icosaedro 3D com deformação vertex/fragment shader, burst glitch e rotação interativa." },
   { slug:"typo-construct",  title:"Tipografia construct", tags:"html · css · canvas",          desc:"Sistema de pôster generativo construtivista com exportação em PNG." },
