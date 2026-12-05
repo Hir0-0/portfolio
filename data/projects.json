@@ -201,7 +201,7 @@
     "updatedAt": "2026-10-07",
     "accent": "#F2A03D",
     "stack": ["TypeScript", "React", "Tailwind CSS", "Radix UI", "IndexedDB", "jsPDF"],
-    "demoUrl": "apps/socialmedia-planner/index.html",
+    "demoUrl": "https://hir0-0.github.io/socialmedia-planner/",
     "demoMode": "both",
     "cover": "",
     "media": [],

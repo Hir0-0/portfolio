@@ -58,7 +58,7 @@
           meta: "produto digital · planejamento editorial",
           body: "Ferramenta web de planejamento mensal para redes sociais que centraliza calendário editorial, formatos e campanhas criativas em uma interface limpa e ágil voltada a criadores e estrategistas de marketing.",
           projectId: "socialmedia-planner",
-          demoUrl: "apps/socialmedia-planner/index.html"
+          demoUrl: "https://hir0-0.github.io/socialmedia-planner/"
         }
       ]
     },
@@ -118,7 +118,7 @@
           meta: "digital product · editorial ops",
           body: "Monthly social media planning workspace unifying editorial calendars, creative formats, and campaign tracking in a fast, clean workflow for creators and marketing strategists.",
           projectId: "socialmedia-planner",
-          demoUrl: "apps/socialmedia-planner/index.html"
+          demoUrl: "https://hir0-0.github.io/socialmedia-planner/"
         }
       ]
     },
@@ -178,7 +178,7 @@
           meta: "produit numérique · calendrier éditorial",
           body: "Outil de planification mensuelle pour réseaux sociaux centralisant calendrier éditorial, campagnes et créations dans une interface claire et rapide.",
           projectId: "socialmedia-planner",
-          demoUrl: "apps/socialmedia-planner/index.html"
+          demoUrl: "https://hir0-0.github.io/socialmedia-planner/"
         }
       ]
     },
@@ -238,7 +238,7 @@
           meta: "デジタルプロダクト · 編集運用",
           body: "SNSの月間編集カレンダーとキャンペーンを一元管理するWebプランナー。クリエイターとマーケターの実務フローに最適化。",
           projectId: "socialmedia-planner",
-          demoUrl: "apps/socialmedia-planner/index.html"
+          demoUrl: "https://hir0-0.github.io/socialmedia-planner/"
         }
       ]
     }
