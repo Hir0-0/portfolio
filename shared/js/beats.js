@@ -441,33 +441,204 @@
     }
     tickProgress();
 
-    // Visualizador Canvas
+    // =========================================================
+    // Visualizador Audio Bars FFT (engine portada de prototipos/audio-bars)
+    // Modos: Barras FFT (com picos), Espelho e Radial 360° + Mic FFT opcional
+    // =========================================================
+    const VIZ_MODE_KEY = "lv-beats-viz-mode";
+    const vizWrap = document.getElementById("beats-viz");
+    const vizModeSel = document.getElementById("viz-mode");
+    const vizMicBtn = document.getElementById("viz-mic");
+    const VIZ_PALETTE = ["#54D930", "#04B2D9", "#05AFF2", "#F2A03D", "#F25430"];
+    const BIN_COUNT = 64;
+    const peaks = new Float32Array(BIN_COUNT);
+    const smoothBins = new Float32Array(BIN_COUNT);
+
+    let vizMode = window.LV ? LV.storage.get(VIZ_MODE_KEY, "bars") : "bars";
+    if (!["bars", "mirror", "radial"].includes(vizMode)) vizMode = "bars";
+    if (vizModeSel) vizModeSel.value = vizMode;
+
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let micStream = null;
+    let micActive = false;
+
+    function syncVizModeUI() {
+      if (vizWrap) vizWrap.classList.toggle("is-radial", vizMode === "radial");
+      resizeViz();
+    }
+
+    if (vizModeSel) {
+      vizModeSel.addEventListener("change", () => {
+        vizMode = vizModeSel.value;
+        if (window.LV) LV.storage.set(VIZ_MODE_KEY, vizMode);
+        syncVizModeUI();
+      });
+    }
+
+    function stopMic() {
+      if (micStream) {
+        micStream.getTracks().forEach(tr => tr.stop());
+        micStream = null;
+      }
+      micActive = false;
+      if (vizMicBtn) {
+        vizMicBtn.classList.remove("is-on");
+        vizMicBtn.textContent = "🎙 Mic FFT";
+      }
+    }
+
+    async function toggleMic() {
+      if (micActive) {
+        stopMic();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.8;
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        }
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const src = audioCtx.createMediaStreamSource(micStream);
+        src.connect(analyser);
+        micActive = true;
+        if (vizMicBtn) {
+          vizMicBtn.classList.add("is-on");
+          vizMicBtn.textContent = "■ Mic ON";
+        }
+      } catch {
+        stopMic();
+      }
+    }
+
+    if (vizMicBtn) vizMicBtn.addEventListener("click", toggleMic);
+    window.addEventListener("beforeunload", stopMic);
+
+    let vizW = 1, vizH = 1;
     function resizeViz() {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(1, canvas.offsetWidth * dpr);
-      canvas.height = Math.max(1, canvas.offsetHeight * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vizW = Math.max(1, canvas.offsetWidth);
+      vizH = Math.max(1, canvas.offsetHeight);
+      canvas.width = vizW * dpr;
+      canvas.height = vizH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#0a0d0a";
+      ctx.fillRect(0, 0, vizW, vizH);
       if (LV.prefersReduced()) drawViz(0);
     }
     window.addEventListener("resize", resizeViz);
-    resizeViz();
+    syncVizModeUI();
+
+    function sampleSpectrum(ts) {
+      const values = new Float32Array(BIN_COUNT);
+      if (micActive && analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+        for (let i = 0; i < BIN_COUNT; i++) values[i] = freqData[i] / 255;
+        return values;
+      }
+
+      if (isPlaying) {
+        const gain = Math.max(0.18, volume / 100);
+        const beatPhase = (ts * 0.00205) % 1;
+        const kick = Math.pow(Math.max(0, 1 - beatPhase * 3.4), 2.2);
+        const snarePhase = ((ts * 0.00205) + 0.5) % 1;
+        const snare = Math.pow(Math.max(0, 1 - snarePhase * 4.5), 2.0);
+
+        for (let i = 0; i < BIN_COUNT; i++) {
+          const norm = i / BIN_COUNT;
+          const bassWeight = Math.exp(-norm * 5.2) * kick * 0.92;
+          const midWeight = Math.exp(-Math.pow((norm - 0.34) / 0.22, 2)) * (0.28 + 0.55 * snare);
+          const wave = 0.5 + 0.5 * Math.sin(ts * 0.0055 + i * 0.42 + Math.cos(ts * 0.002 + i * 0.15));
+          const highShimmer = norm > 0.55 ? (0.14 + 0.34 * wave * (0.5 + 0.5 * Math.sin(ts * 0.011 + i * 1.7))) : 0;
+          const target = Math.min(1, (bassWeight + midWeight * wave + highShimmer + 0.07) * gain);
+          smoothBins[i] += (target - smoothBins[i]) * 0.35;
+          values[i] = smoothBins[i];
+        }
+      } else {
+        for (let i = 0; i < BIN_COUNT; i++) {
+          const idle = 0.06 + 0.1 * (Math.sin(ts * 0.002 + i * 0.25) * 0.5 + 0.5);
+          smoothBins[i] += (idle - smoothBins[i]) * 0.15;
+          values[i] = smoothBins[i];
+        }
+      }
+      return values;
+    }
 
     function drawViz(ts) {
-      const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-      const palette = ["#54D930", "#04B2D9", "#F2A03D", "#F25430", "#05AFF2"];
-      const bars = 64;
-      for (let i = 0; i < bars; i++) {
-        const x = (i / bars) * W;
-        const seed = Math.sin(ts * 0.002 + i * 0.4) * 0.5 + 0.5;
-        const pulse = 0.4 + (isPlaying ? 0.8 : 0.2) * seed;
-        const h = (H * 0.6) * pulse * (0.6 + Math.sin(ts * 0.003 + i) * 0.4);
-        ctx.fillStyle = palette[i % palette.length];
-        ctx.globalAlpha = (i / bars) <= progress ? 0.95 : 0.45;
-        ctx.fillRect(x, H / 2 - h / 2, Math.max(1, W / bars - 2), h);
+      const W = vizW, H = vizH;
+      ctx.fillStyle = "rgba(10, 13, 10, 0.28)";
+      ctx.fillRect(0, 0, W, H);
+
+      const values = sampleSpectrum(ts);
+
+      if (vizMode === "radial") {
+        const cx = W / 2, cy = H / 2;
+        const baseR = Math.min(W, H) * 0.2;
+        const maxLen = Math.min(W, H) * 0.26;
+        for (let i = 0; i < BIN_COUNT; i++) {
+          const ang = (i / BIN_COUNT) * Math.PI * 2 - Math.PI / 2;
+          const v = values[i];
+          const len = 6 + v * maxLen;
+          ctx.strokeStyle = VIZ_PALETTE[i % VIZ_PALETTE.length];
+          ctx.globalAlpha = (i / BIN_COUNT) <= progress || !current ? 0.95 : 0.45;
+          ctx.lineWidth = Math.max(2, (Math.PI * 2 * baseR) / BIN_COUNT - 2);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * baseR, cy + Math.sin(ang) * baseR);
+          ctx.lineTo(cx + Math.cos(ang) * (baseR + len), cy + Math.sin(ang) * (baseR + len));
+          ctx.stroke();
+        }
+        // Arco de progresso ao redor do núcleo
+        if (current && progress > 0) {
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = "#F25430";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, baseR - 6, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        const padX = 16;
+        const usableW = Math.max(1, W - padX * 2);
+        const stepW = usableW / BIN_COUNT;
+        const barW = Math.max(2, stepW - 3);
+
+        for (let i = 0; i < BIN_COUNT; i++) {
+          const v = values[i];
+          peaks[i] = Math.max(v, peaks[i] - 0.01);
+          const x = padX + i * stepW;
+          const color = VIZ_PALETTE[i % VIZ_PALETTE.length];
+          ctx.globalAlpha = (i / BIN_COUNT) <= progress || !current ? 0.95 : 0.5;
+
+          if (vizMode === "mirror") {
+            const halfH = Math.max(2, v * (H * 0.42));
+            ctx.fillStyle = color;
+            ctx.fillRect(x, H / 2 - halfH, barW, halfH * 2);
+          } else {
+            const h = Math.max(3, v * (H * 0.78));
+            const y = H - 14 - h;
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, barW, h);
+            // Indicador de pico (falling peak cap)
+            const py = H - 14 - Math.max(3, peaks[i] * (H * 0.78));
+            ctx.globalAlpha = 0.95;
+            ctx.fillStyle = "#F2E8D5";
+            ctx.fillRect(x, py - 3, barW, 2);
+          }
+        }
+
+        // Marcador de progresso clicável (seek)
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#F25430";
+        ctx.fillRect(progress * W - 1, 0, 2, H);
       }
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#F25430";
-      ctx.fillRect(progress * W - 1, 0, 2, H);
     }
 
     function vizLoop(ts) {

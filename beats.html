@@ -92,9 +92,22 @@
       </div>
     </section>
 
-    <div class="beats-viz">
-      <canvas id="viz" title="Clique para avançar na faixa"></canvas>
-    </div>
+    <section class="beats-viz" id="beats-viz" aria-label="Visualizador Audio Bars FFT">
+      <div class="beats-viz__box">
+        <div class="beats-viz__bar">
+          <span class="beats-viz__title">&gt; AUDIO_BARS // FFT</span>
+          <div class="beats-viz__controls">
+            <button type="button" id="viz-mic" title="Ativar espectro FFT via microfone">🎙 Mic FFT</button>
+            <select id="viz-mode" aria-label="Modo visual do Audio Bars">
+              <option value="bars">Barras FFT</option>
+              <option value="mirror">Espelho</option>
+              <option value="radial">Radial 360°</option>
+            </select>
+          </div>
+        </div>
+        <canvas id="viz" title="Clique para avançar na faixa"></canvas>
+      </div>
+    </section>
 
     <div class="beats-grid" id="grid"></div>
 

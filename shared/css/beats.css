@@ -173,8 +173,69 @@
   color: var(--accent);
 }
 
-.beats-viz canvas {
+/* Visualizador Audio Bars FFT (mesma engine do protótipo) */
+.beats-viz__box {
+  border: 1px solid var(--border);
+  background: #0a0d0a;
+  overflow: hidden;
+}
+
+.beats-viz__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid rgba(84, 217, 48, 0.28);
+  background: rgba(17, 21, 15, 0.92);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.beats-viz__title {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #54D930;
+  font-weight: 700;
+}
+
+.beats-viz__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.beats-viz__controls button,
+.beats-viz__controls select {
+  border: 1px solid #04B2D9;
+  background: #0a0d0a;
+  color: #05AFF2;
+  padding: 0.28rem 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+.beats-viz__controls button:hover,
+.beats-viz__controls button.is-on {
+  background: #54D930;
+  border-color: #54D930;
+  color: #0a0d0a;
+}
+
+.beats-viz canvas {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  background: #0a0d0a;
+  display: block;
+  cursor: pointer;
+}
+
+.beats-viz.is-radial canvas {
+  height: 280px;
 }
 
 /* Capa dentro do vinil nos cards */
