@@ -1,98 +1,185 @@
 [
   {
-    "src": "https://picsum.photos/seed/a/600/800",
+    "src": "galeria/categorias/digital/o-iluminado.webp",
     "cat": "digital",
-    "title": "Composição #01",
-    "year": "2026",
-    "desc": "Estudo de cor em CMYK.",
-    "process": "Pintura digital em camadas com paleta restrita."
+    "title": "O Iluminado",
+    "desc": "Retrato simbólico de figura mascarada em quimono azul-real diante de um halo solar dourado e céu rubro-magenta.",
+    "process": "Pintura digital com pinceladas marcadas no tecido, explorando o contraste complementar entre azul profundo, ouro e carmesim."
   },
   {
-    "src": "https://picsum.photos/seed/b/600/420",
-    "cat": "sketch",
-    "title": "Gesto rápido",
-    "year": "2026",
-    "desc": "Sketchbook de café.",
-    "process": "5 min, bic azul, papel pardo."
-  },
-  {
-    "src": "https://picsum.photos/seed/c/600/600",
+    "src": "galeria/categorias/personagem/cotton-candy-clouds.webp",
     "cat": "personagem",
-    "title": "Garoto-rádio",
-    "year": "2026",
-    "desc": "Personagem para zine.",
-    "process": "Lápis 2B + finalização vetorial."
+    "title": "Cotton Candy Clouds",
+    "desc": "Personagem fantasminha de gorro vermelho flutuando sobre um mar de nuvens rosadas e lilases ao entardecer.",
+    "process": "Pintura digital atmosférica com pincéis texturizados, focando na suavidade volumétrica das nuvens e no contraste de escala."
   },
   {
-    "src": "https://picsum.photos/seed/d/600/900",
+    "src": "galeria/categorias/digital/daft-punk.webp",
     "cat": "digital",
-    "title": "Néon construtivo",
-    "year": "2026",
-    "desc": "Cartaz fictício.",
-    "process": "Grid 8 col, tipografia variável."
+    "title": "Daft Punk",
+    "desc": "Tributo ilustrado à dupla francesa com destaque para os reflexos metálicos dos capacetes sobre fundo azul noturno.",
+    "process": "Lineart expressiva combinada a texturas foscas nos ternos e brilhos especulares concentrados nos visores."
   },
   {
-    "src": "https://picsum.photos/seed/e/600/520",
-    "cat": "sketch",
-    "title": "Estudo de mão",
-    "year": "2026",
-    "desc": "Anatomia.",
-    "process": "Referência fotográfica + memória."
-  },
-  {
-    "src": "https://picsum.photos/seed/f/600/720",
-    "cat": "personagem",
-    "title": "Fada-modem",
-    "year": "2026",
-    "desc": "Concept art.",
-    "process": "Iteração rápida em silhuetas."
-  },
-  {
-    "src": "https://picsum.photos/seed/g/600/400",
+    "src": "galeria/categorias/motion/bucolic-social-distancing.gif",
     "cat": "motion",
-    "title": "Loop CMYK",
-    "year": "2026",
-    "desc": "Animação curta em loop.",
-    "process": "12 frames, after effects + posterize."
+    "title": "Bucolic Social Distancing (Loop)",
+    "desc": "Versão animada em loop da clareira em pixel art, trazendo movimento sutil aos cervos e à atmosfera ensolarada da floresta.",
+    "process": "Animação quadro a quadro em pixel art (25 frames em loop contínuo) preservando a iluminação diagonal sobre a vegetação."
   },
   {
-    "src": "https://picsum.photos/seed/h/600/600",
-    "cat": "digital",
-    "title": "Retícula",
-    "year": "2026",
-    "desc": "Experimento com half-tone.",
-    "process": "Filtro custom + máscara de cor."
-  },
-  {
-    "src": "https://picsum.photos/seed/i/600/820",
+    "src": "galeria/categorias/personagem/madness-demon.webp",
     "cat": "personagem",
-    "title": "Operadora",
-    "year": "2026",
-    "desc": "Personagem para HQ.",
-    "process": "Pose dinâmica + paleta limitada."
+    "title": "Madness Demon",
+    "desc": "Personagem demoníaco de pele escarlate, chifres dourados e mão esquelética diante de um fundo espiral hipnótico.",
+    "process": "Ilustração autoral combinando contorno nítido, cor chapada vibrante e padrão ótico concêntrico com textura de tela."
   },
   {
-    "src": "https://picsum.photos/seed/j/600/500",
-    "cat": "sketch",
-    "title": "Paisagem urbana",
-    "year": "2026",
-    "desc": "Plein air digital.",
-    "process": "30 min observando da janela."
-  },
-  {
-    "src": "https://picsum.photos/seed/k/600/680",
+    "src": "galeria/categorias/digital/estudo-hardlight.webp",
     "cat": "digital",
-    "title": "Geometria mole",
-    "year": "2026",
-    "desc": "Forma orgânica em SVG.",
-    "process": "Bezier exportado e tratado."
+    "title": "Estudo Hardlight",
+    "desc": "Estudo de luz dura incidindo sobre pele e vidro, contrastando o céu lavanda suave com uma estampa psicodélica fluida.",
+    "process": "Pintura digital explorando modos de mesclagem hard light, recorte preciso de sombras e texturas marmorizadas de alto contraste."
   },
   {
-    "src": "https://picsum.photos/seed/l/600/600",
-    "cat": "motion",
-    "title": "Glitch suave",
-    "year": "2026",
-    "desc": "Loop hipnótico.",
-    "process": "Datamoshing controlado."
+    "src": "galeria/categorias/sketch/estudo-thrift-store.webp",
+    "cat": "sketch",
+    "title": "Estudo Arquitetônico — Thrift Store",
+    "desc": "Prancha de estudo de observação de fachada sob luz solar direta, acompanhada da referência fotográfica e paleta mapeada.",
+    "process": "Decomposição prévia de valores e amostras de cor (céu, fachada e sombras projetadas) antes da pintura livre da cena."
+  },
+  {
+    "src": "galeria/categorias/digital/anime-girl-floating.webp",
+    "cat": "digital",
+    "title": "Flutuação Ácida",
+    "desc": "Ilustração pop-surrealista de personagem demoníaca suspensa entre olhos gigantes em pixel art sobre fundo amarelo-ácido.",
+    "process": "Choque estético entre lineart limpa, paleta neon saturada e colagem de elementos gráficos em pixel art."
+  },
+  {
+    "src": "galeria/categorias/digital/avatar-aang.webp",
+    "cat": "digital",
+    "title": "Aang & o Dragão",
+    "desc": "Fanart de Avatar: A Lenda de Aang unindo a postura de dobra à silhueta de um dragão azul sob o sol escarlate.",
+    "process": "Pintura digital texturizada com atmosfera quente em ocre e vermelhão equilibrada pelos tons frios de índigo."
+  },
+  {
+    "src": "galeria/categorias/personagem/the-wolf.webp",
+    "cat": "personagem",
+    "title": "The Wolf",
+    "desc": "Lobo antropomórfico retratado com auréola azul-cobalto sobre fundo escuro manchado de vermelho profundo.",
+    "process": "Desenho em hachuras cruzadas em azul e violeta simulando traço de esferográfica com acabamento sombrio texturizado."
+  },
+  {
+    "src": "galeria/categorias/digital/spooky-season-velas.webp",
+    "cat": "digital",
+    "title": "Spooky Season — Velas",
+    "desc": "Ilustração de horror inspirada na estética de mangá sombrio, em alto contraste carmesim e preto.",
+    "process": "Nanquim digital com hachuras densas, textura de papel envelhecido e paleta duotone entre vermelho intenso e sombra pura."
+  },
+  {
+    "src": "galeria/categorias/digital/halo-iridescencia.webp",
+    "cat": "digital",
+    "title": "Halo & Iridescência",
+    "desc": "Estudo pictórico de cor explorando cabelo rosa pastel, halo geométrico laranja e reflexos cromáticos líquidos.",
+    "process": "Pintura digital sem lineart, trabalhando transições macias de pele e contraste entre o fundo ciano profundo e o brilho holográfico."
+  },
+  {
+    "src": "galeria/categorias/digital/blond-pixel.webp",
+    "cat": "digital",
+    "title": "Blond — Pixel Cover",
+    "desc": "Releitura em pixel art da capa icônica de Blond (Frank Ocean), incluindo tipografia, código de barras e selo em baixa resolução.",
+    "process": "Série de capas musicais traduzidas para grade de pixels com paleta contida e síntese geométrica da pose e dos azulejos."
+  },
+  {
+    "src": "galeria/categorias/sketch/estudo-cor-e-luz-01.webp",
+    "cat": "sketch",
+    "title": "Estudo de Cor e Luz #01",
+    "desc": "Sketch rápido de cor e luz explorando o contraste ácido entre balaclava amarela e casaco verde-turquesa com paleta à mostra.",
+    "process": "Pintura direta em blocos de cor com registro das amostras laterais na tela para controlar temperatura e saturação."
+  },
+  {
+    "src": "galeria/categorias/digital/spooky-season-serpente.webp",
+    "cat": "digital",
+    "title": "Spooky Season — Serpente",
+    "desc": "Ilustração vertical de horror pop combinando figura ciclópica azul, serpente verde neon e fundo vermelho sangue.",
+    "process": "Traço orgânico com hachuras leves e pintura vibrante construída sobre tríade cromática de vermelho, ciano e verde ácido."
+  },
+  {
+    "src": "galeria/categorias/digital/bluesman-pixel.webp",
+    "cat": "digital",
+    "title": "Bluesman — Pixel Cover",
+    "desc": "Homenagem em pixel art à estética de Bluesman (Baco Exu do Blues), com moldura de visor e detalhes tipográficos.",
+    "process": "Pixel art de cena completa destacando a textura do muro de pedras, o terno branco chapado e a guitarra vermelha como ponto focal."
+  },
+  {
+    "src": "galeria/categorias/personagem/hiro-icon-2021.webp",
+    "cat": "personagem",
+    "title": "Persona Icon — DANGER",
+    "year": "2021",
+    "desc": "Avatar autoral de persona com sorriso afiado, chifres roxos e cabelo verde sobre tipografia holográfica \"DANGER\".",
+    "process": "Lineart expressiva de influência mangá punk, textura de grafite no rosto e efeito cromático iridescente no lettering."
+  },
+  {
+    "src": "galeria/categorias/digital/luz-atras-das-grades.webp",
+    "cat": "digital",
+    "title": "Luz Atrás das Grades",
+    "desc": "Estudo de iluminação dramática com contraluz dourada, sombras filtradas e olhar alaranjado em atmosfera sombria.",
+    "process": "Exercício de cor e luz focado na projeção de sombras sobre os volumes do rosto e em composição simétrica com halo simbólico."
+  },
+  {
+    "src": "galeria/categorias/digital/icarus-fall.webp",
+    "cat": "digital",
+    "title": "Icarus Fall",
+    "desc": "Composição poética da queda de Ícaro em meio a nuvens monumentais azuis, com penas douradas dispersas no vento.",
+    "process": "Pixel art pictórica em escala ampla, usando o contraste entre a figura minúscula e a massa dramática das nuvens."
+  },
+  {
+    "src": "galeria/categorias/digital/damn-pixel.webp",
+    "cat": "digital",
+    "title": "DAMN. — Pixel Cover",
+    "desc": "Versão em pixel art da capa de DAMN. (Kendrick Lamar), ressaltando o vermelho intenso e o fundo de tijolos.",
+    "process": "Reconstrução da iluminação frontal e da expressão facial em grade de pixels com paleta enxuta de vermelho, branco e sombras quentes."
+  },
+  {
+    "src": "galeria/categorias/personagem/halloween-colors.webp",
+    "cat": "personagem",
+    "title": "Halloween Colors",
+    "desc": "Variação gráfica do personagem fantasma cercado por espíritos coloridos em neon que ultrapassam a moldura central.",
+    "process": "Mistura de pintura atmosférica no quadro interno com formas fluidas em neon sobre fundo branco limpo."
+  },
+  {
+    "src": "galeria/categorias/digital/lo-fi-girl-pixel.webp",
+    "cat": "digital",
+    "title": "Lo-Fi Girl — Pixel Art",
+    "desc": "Releitura aconchegante da clássica cena da Lo-Fi Girl estudando à janela com seu gato laranja e a cidade ao fundo.",
+    "process": "Pixel art widescreen equilibrando o calor alaranjado da luminária contra os tons frios da paisagem urbana."
+  },
+  {
+    "src": "galeria/categorias/digital/born-to-die-pixel.webp",
+    "cat": "digital",
+    "title": "Born to Die — Pixel Cover",
+    "desc": "Releitura em pixel art da capa de Born to Die (Lana Del Rey), preservando a paleta cinematográfica de céu azul e carro retrô.",
+    "process": "Construção em camadas de pixel art combinando retrato minimalista, tipografia condensada e sombreamento suave."
+  },
+  {
+    "src": "galeria/categorias/digital/syre-pixel.webp",
+    "cat": "digital",
+    "title": "SYRE — Pixel Cover",
+    "desc": "Releitura em pixel art da capa de SYRE (Jaden), equilibrando o entardecer magenta-roxo com a tipografia amarela vibrante.",
+    "process": "Estudo de gradiente de pôr do sol em pixel art com granulação controlada e contraste complementar entre amarelo e violeta."
+  },
+  {
+    "src": "galeria/categorias/digital/danger-boys-pixel.webp",
+    "cat": "digital",
+    "title": "Are You Afraid of the Danger Boys",
+    "desc": "Releitura em pixel art da capa do álbum do Danger Incorporated, mantendo a composição sombria e tipografia retrô.",
+    "process": "Tradução de fotografia de capa para grade de pixels com foco em silhuetas, vegetação texturizada e moldura escura."
+  },
+  {
+    "src": "galeria/categorias/digital/bucolic-social-distancing.webp",
+    "cat": "digital",
+    "title": "Bucolic Social Distancing",
+    "desc": "Cena bucólica em pixel art de cervos descansando em uma clareira iluminada por feixes diagonais de sol.",
+    "process": "Pixel art de cenário com foco em profundidade atmosférica, dithering sutil na vegetação e raios de luz volumétrica."
   }
 ]
