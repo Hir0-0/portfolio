@@ -1,5 +1,61 @@
 [
   {
+    "slug": "mushi-gdd-narrativo",
+    "title": "Mushi — Game Design Document Narrativo",
+    "date": "2026-11-23",
+    "type": "trabalho",
+    "institution": "Centro Universitário Belas Artes de São Paulo",
+    "course": "Digital Storytelling · Jogos Digitais",
+    "author": "Orientação: Prof. Dr. Diogo Augusto Gonçalves",
+    "tags": ["game-design", "narrativa", "gdd", "storytelling", "terror"],
+    "summary": "Projeto original de jogo narrativo ambientado no fim dos anos 1980: sinopse em três atos, fichas de personagens, worldbuilding analógico e roteiro completo da Fase 1.",
+    "cover": "",
+    "file": "posts/mushi-gdd-narrativo.md",
+    "images": [],
+    "attachments": []
+  },
+  {
+    "slug": "dramaturgia-sonora-nos-jogos-digitais",
+    "title": "A Dramaturgia Sonora nos Jogos Digitais: uma análise de três gêneros",
+    "date": "2026-11-23",
+    "type": "trabalho",
+    "institution": "Centro Universitário Belas Artes de São Paulo",
+    "course": "Áudio para Jogos Digitais · Design de Jogos Digitais",
+    "tags": ["audio", "sound-design", "game-design", "musica", "analise"],
+    "summary": "Análise comparativa da dramaturgia sonora em Monster Hunter Wilds, Super Mario Galaxy e Alien: Isolation à luz de Murray Schafer, Karen Collins e Marcello Amalfi.",
+    "cover": "midias/dramaturgia-sonora-jogos/cover.webp",
+    "file": "posts/dramaturgia-sonora-nos-jogos-digitais.md",
+    "images": [
+      {
+        "src": "midias/dramaturgia-sonora-jogos/monster-hunter-wilds.webp",
+        "caption": "Figura 1 — Momento de combate dinâmico em Monster Hunter Wilds (Capcom, 2025)."
+      },
+      {
+        "src": "midias/dramaturgia-sonora-jogos/super-mario-galaxy.webp",
+        "caption": "Figura 2 — A chegada de Mario ao planeta em Super Mario Galaxy (Nintendo, 2007)."
+      },
+      {
+        "src": "midias/dramaturgia-sonora-jogos/alien-isolation.webp",
+        "caption": "Figura 3 — A tensão atmosférica na chegada à estação espacial em Alien: Isolation (Creative Assembly, 2014)."
+      }
+    ],
+    "attachments": []
+  },
+  {
+    "slug": "resenha-critica-half-real-jesper-juul",
+    "title": "Resenha Crítica: Half-Real — Videogames entre regras reais e mundos ficcionais",
+    "date": "2026-11-17",
+    "type": "trabalho",
+    "institution": "Centro Universitário Belas Artes de São Paulo",
+    "course": "Jogos Digitais",
+    "tags": ["game-studies", "resenha", "game-design", "teoria", "narrativa"],
+    "summary": "Leitura crítica do capítulo \"Regras e ficção\", de Jesper Juul: o conceito de meio real, círculo mágico, paredes invisíveis, simulações estilizadas e metáfora da dificuldade.",
+    "cover": "",
+    "file": "posts/resenha-critica-half-real-jesper-juul.md",
+    "images": [],
+    "attachments": []
+  },
+  {
     "slug": "primeiro-post",
     "title": "Primeiro post — abertura do caderno",
     "date": "2026-06-22",
