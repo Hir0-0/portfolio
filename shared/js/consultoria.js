@@ -1336,11 +1336,12 @@
     }
 
     async function submitToBackend(fields) {
-      const formspreeUrl = (contactForm.dataset.formspree || "").trim();
+      const actionAttr = (contactForm.getAttribute("action") || "").trim();
+      const formspreeUrl = (contactForm.dataset.formspree || (/^https:\/\/formspree\.io\/f\//.test(actionAttr) ? actionAttr : "")).trim();
       const web3formsKey = (contactForm.dataset.web3formsKey || "").trim();
       const formsubmitUrl = (contactForm.dataset.ajaxEndpoint || `https://formsubmit.co/ajax/${CONTACT_EMAIL}`).trim();
 
-      // 1. Formspree (prioridade máxima quando configurado em data-formspree)
+      // 1. Formspree (prioridade máxima quando configurado em data-formspree ou action)
       if (formspreeUrl && /^https:\/\/formspree\.io\/f\//.test(formspreeUrl)) {
         const res = await fetchWithTimeout(formspreeUrl, {
           method: "POST",
@@ -1348,6 +1349,7 @@
           body: JSON.stringify({
             name: fields.name,
             email: fields.email,
+            _replyto: fields.email,
             service: fields.service,
             budget: fields.budget,
             timeline: fields.timeline,
@@ -1358,7 +1360,8 @@
         }, 12000);
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok !== false) return { status: "ok" };
-        return { status: "error", detail: data.error || "" };
+        const errList = Array.isArray(data.errors) ? data.errors.map((x) => x.message).join("; ") : "";
+        return { status: "error", detail: errList || data.error || `HTTP ${res.status}` };
       }
 
       // 2. Web3Forms (quando configurado em data-web3forms-key)
