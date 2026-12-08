@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Serviços · ヒロ // Hiro</title>
-  <meta name="description" content="Consultoria de moda e marketing, design, desenvolvimento e encomendas de ilustração." />
+  <meta name="description" content="Consultoria de moda e marketing, design, desenvolvimento web, encomendas de ilustração e produção musical." />
   <meta property="og:title" content="Serviços · ヒロ // Hiro" />
-  <meta property="og:description" content="Consultoria de moda e marketing, design, desenvolvimento e encomendas de ilustração." />
+  <meta property="og:description" content="Consultoria de moda e marketing, design, desenvolvimento web, encomendas de ilustração e produção musical." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hir0-0.github.io/portfolio/consultoria.html" />
   <meta property="og:image" content="https://hir0-0.github.io/portfolio/shared/assets/og-cover.png" />
@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="shared/css/loading.css" />
   <link rel="stylesheet" href="shared/css/terminal.css" />
   <link rel="stylesheet" href="shared/css/layout.css" />
+  <link rel="stylesheet" href="shared/css/consultoria.css" />
 
   <script src="shared/js/utils.js"></script>
   <script src="shared/js/i18n.js"></script>
@@ -47,41 +48,163 @@
       <div class="container">
         <h1 data-i18n="services.title">Serviços</h1>
         <p data-i18n="services.subtitle">Consultoria de moda e marketing, design, desenvolvimento e encomendas de ilustração.</p>
+        <div class="svc-hero-meta">
+          <div class="avail-badge" role="status">
+            <span class="avail-badge__dot" aria-hidden="true"></span>
+            <span data-i18n="services.availBadge">Disponível para projetos &amp; consultorias · Resposta em até 24h</span>
+          </div>
+          <div class="svc-quick-links">
+            <a class="btn btn--primary" href="#contato" data-i18n="services.ctaQuote">Solicitar orçamento ↓</a>
+            <a class="btn" href="#processo" data-i18n="services.ctaProcess">Como funciona</a>
+            <a class="btn" href="#cases" data-i18n="services.ctaCases">Cases</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="svc-section" id="servicos">
-      <h2 data-i18n="services.offerHeading">O que ofereço</h2>
+      <div class="svc-section__head">
+        <p class="svc-section__eyebrow" data-i18n="services.offerEyebrow">disciplinas // escopo &amp; entregas</p>
+        <h2 data-i18n="services.offerHeading">O que ofereço</h2>
+        <p class="svc-section__lead" data-i18n="services.offerLead">Clique em qualquer serviço para ver os entregáveis completos ou vá direto para o orçamento com o assunto preenchido.</p>
+      </div>
       <div class="svc-grid" id="svc-grid"></div>
     </section>
 
+    <section class="svc-section" id="processo">
+      <div class="svc-section__head">
+        <p class="svc-section__eyebrow" data-i18n="services.processEyebrow">workflow // do briefing à entrega</p>
+        <h2 data-i18n="services.processHeading">Como funciona</h2>
+      </div>
+      <div class="process-grid" id="process-grid"></div>
+    </section>
+
     <section class="svc-section" id="cases">
-      <h2 data-i18n="services.casesHeading">Cases</h2>
-      <div class="svc-grid" id="cases-grid"></div>
+      <div class="svc-section__head">
+        <p class="svc-section__eyebrow" data-i18n="services.casesEyebrow">seleção // projetos em produção</p>
+        <h2 data-i18n="services.casesHeading">Cases</h2>
+      </div>
+      <div class="cases-grid" id="cases-grid"></div>
     </section>
 
     <section class="svc-section" id="contato">
-      <h2 data-i18n="services.contactHeading">Contato</h2>
-      <form class="contact-form" id="contact-form" action="TODO_FORMSPREE_URL" method="POST">
-        <input name="name" placeholder="Seu nome" data-i18n-attr="placeholder:services.namePh" required />
-        <input name="email" type="email" placeholder="E-mail" data-i18n-attr="placeholder:services.emailPh" required />
-        <input name="subject" placeholder="Assunto" data-i18n-attr="placeholder:services.subjectPh" />
-        <textarea name="message" placeholder="Conte-me sobre o projeto" data-i18n-attr="placeholder:services.messagePh" required></textarea>
-        <button class="btn btn--primary" type="submit" data-i18n="services.sendBtn">Enviar →</button>
-        <p class="mono" id="form-status" aria-live="polite" style="margin:0;font-size:0.8rem;color:var(--warn);"></p>
-      </form>
-      <div class="socials">
-        <a href="https://www.instagram.com/__hiro_o" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.behance.net/gabriel-cata-preta" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.linkedin.com/in/gabriel-miranda-cata-preta/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:poisedera@gmail.com">poisedera@gmail.com</a>
+      <div class="svc-section__head">
+        <p class="svc-section__eyebrow" data-i18n="services.contactEyebrow">contato // iniciar conversa</p>
+        <h2 data-i18n="services.contactHeading">Contato &amp; Orçamento</h2>
+        <p class="svc-section__lead" data-i18n="services.contactLead">Conte brevemente sobre a sua ideia, marca ou produto. A mensagem vai direto para o meu e-mail — sem burocracia.</p>
+      </div>
+
+      <div class="contact-layout">
+        <form
+          class="contact-form"
+          id="contact-form"
+          action="https://formsubmit.co/poisedera@gmail.com"
+          method="POST"
+          data-ajax-endpoint="https://formsubmit.co/ajax/poisedera@gmail.com"
+          novalidate
+        >
+          <!-- Campos ocultos de configuração FormSubmit.co e proteção anti-spam -->
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" id="f-hidden-subject" value="[Portfólio Hiro] Novo contato" />
+          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-name"><span data-i18n="services.labelName">Nome</span> <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Seu nome" data-i18n-attr="placeholder:services.namePh" required />
+            </div>
+            <div class="form-field">
+              <label for="f-email"><span data-i18n="services.labelEmail">E-mail</span> <span class="req">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" data-i18n-attr="placeholder:services.emailPh" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="f-service"><span data-i18n="services.labelService">Serviço de interesse</span></label>
+            <select id="f-service" name="service"></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-budget"><span data-i18n="services.labelBudget">Faixa de orçamento</span></label>
+              <select id="f-budget" name="budget"></select>
+            </div>
+            <div class="form-field">
+              <label for="f-timeline"><span data-i18n="services.labelTimeline">Prazo desejado</span></label>
+              <select id="f-timeline" name="timeline"></select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="f-subject"><span data-i18n="services.labelSubject">Assunto</span></label>
+            <input id="f-subject" name="subject" type="text" placeholder="Ex: Site para marca autoral, dashboard, capa..." data-i18n-attr="placeholder:services.subjectPh" />
+          </div>
+
+          <div class="form-field">
+            <label for="f-message">
+              <span><span data-i18n="services.labelMessage">Detalhes do projeto</span> <span class="req">*</span></span>
+              <span class="form-char-count" id="f-char-count">0 / 2000</span>
+            </label>
+            <textarea id="f-message" name="message" maxlength="2000" placeholder="Conte-me sobre o projeto, referências e objetivos" data-i18n-attr="placeholder:services.messagePh" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" id="f-submit" type="submit" data-i18n="services.sendBtn">Enviar mensagem →</button>
+            <a class="btn" id="f-mailto-direct" href="mailto:poisedera@gmail.com" data-i18n="services.mailtoBtn">Abrir no e-mail ↗</a>
+          </div>
+
+          <div class="mono form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="contact-aside">
+          <div class="contact-card">
+            <h3 class="contact-card__title" data-i18n="services.infoTitle">// Informações rápidas</h3>
+            <ul class="contact-specs">
+              <li>
+                <span class="contact-specs__k" data-i18n="services.specStatusKey">Status</span>
+                <span class="contact-specs__v" style="color: var(--c-green);" data-i18n="services.specStatusVal">● Agenda aberta</span>
+              </li>
+              <li>
+                <span class="contact-specs__k" data-i18n="services.specResponseKey">Resposta</span>
+                <span class="contact-specs__v" data-i18n="services.specResponseVal">Até 24h úteis</span>
+              </li>
+              <li>
+                <span class="contact-specs__k" data-i18n="services.specLangsKey">Idiomas</span>
+                <span class="contact-specs__v">PT · EN · FR · JA</span>
+              </li>
+              <li>
+                <span class="contact-specs__k" data-i18n="services.specModeKey">Atendimento</span>
+                <span class="contact-specs__v" data-i18n="services.specModeVal">Remoto · Brasil &amp; Global</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <h3 class="contact-card__title" data-i18n="services.directEmailTitle">// E-mail direto</h3>
+            <div class="email-copy-box">
+              <a href="mailto:poisedera@gmail.com" id="direct-email-link">poisedera@gmail.com</a>
+              <button type="button" class="copy-btn" id="copy-email-btn" data-email="poisedera@gmail.com" data-i18n="services.copyEmail">Copiar</button>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3 class="contact-card__title" data-i18n="services.socialsTitle">// Redes &amp; Portfólios</h3>
+            <div class="socials">
+              <a href="https://github.com/Hir0-0" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.instagram.com/__hiro_o" target="_blank" rel="noopener">Instagram ↗</a>
+              <a href="https://www.behance.net/gabriel-cata-preta" target="_blank" rel="noopener">Behance ↗</a>
+              <a href="https://www.linkedin.com/in/gabriel-miranda-cata-preta/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal__box">
-      <button class="modal__close" type="button" aria-label="Fechar">×</button>
+      <button class="modal__close" type="button" aria-label="Fechar" data-i18n-attr="aria-label:projects.modalClose">×</button>
       <h2 id="m-title"></h2>
       <p class="mono" id="m-meta"></p>
       <div id="m-body"></div>

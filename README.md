@@ -29,7 +29,7 @@ python3 -m http.server 8080
 - **Subir artes reais na Galeria:** [`galeria/README.md`](galeria/README.md)
 
 ## Ativações opcionais
-- **Formulário de contato (Formspree):** em `consultoria.html`, substitua `action="TODO_FORMSPREE_URL"` pela URL do seu formulário Formspree.
+- **Formulário de contato (FormSubmit.co):** já configurado em `consultoria.html` com envio AJAX direto para `poisedera@gmail.com` (no 1º envio publicado, basta clicar no link de ativação única enviado pelo FormSubmit para esse e-mail).
 - **Analytics sem cookies (GoatCounter):** em `shared/js/chrome.js`, preencha `GOATCOUNTER_SITE = "seu-codigo"`.
 
 ## Deploy no GitHub Pages
