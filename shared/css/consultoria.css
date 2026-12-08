@@ -513,6 +513,26 @@
   font-weight: 700;
 }
 
+.form-status__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.form-status__actions .btn {
+  padding: 0.42rem 0.78rem;
+  font-size: 0.72rem;
+  border-width: 1px;
+  text-decoration: none;
+}
+
+.contact-form input.is-invalid,
+.contact-form textarea.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 2px 2px 0 var(--danger);
+}
+
 /* Coluna lateral de contato */
 .contact-aside {
   display: flex;

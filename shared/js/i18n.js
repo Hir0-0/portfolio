@@ -166,7 +166,11 @@
         formSending: "> Transmitindo mensagem para poisedera@gmail.com...",
         formSuccess: "> Mensagem enviada com sucesso! Obrigado pelo contato — responderei em até 24h úteis.",
         formActivation: "> Envio registrado! Se este for o primeiro envio do formulário, basta confirmar o link de ativação enviado pelo FormSubmit para poisedera@gmail.com.",
-        formError: "> Não foi possível enviar automaticamente agora. Clique em 'Abrir no e-mail ↗' para enviar sua mensagem já preenchida."
+        formError: "> Não foi possível enviar automaticamente agora (o serviço de entrega pode estar temporariamente indisponível). Use um dos atalhos abaixo com sua mensagem já preenchida:",
+        formTimeout: "> O servidor demorou para responder. Use um dos atalhos abaixo para enviar sua mensagem já preenchida:",
+        gmailBtn: "Enviar via Gmail ↗",
+        copyMsgBtn: "Copiar mensagem",
+        copiedMsgBtn: "✓ Mensagem copiada!"
       },
       diary: {
         title: "Diário",
@@ -358,7 +362,11 @@
         formSending: "> Transmitting message to poisedera@gmail.com...",
         formSuccess: "> Message sent successfully! Thanks for reaching out — I'll reply within 24 business hours.",
         formActivation: "> Submission received! If this is the first form submission, confirm the one-time FormSubmit activation link sent to poisedera@gmail.com.",
-        formError: "> Could not submit automatically right now. Click 'Open in email ↗' to send your pre-filled message directly."
+        formError: "> Automatic delivery is temporarily unavailable right now. Use one of the pre-filled options below to send your message:",
+        formTimeout: "> The form server timed out. Use one of the pre-filled options below to send your message:",
+        gmailBtn: "Send via Gmail ↗",
+        copyMsgBtn: "Copy message",
+        copiedMsgBtn: "✓ Message copied!"
       },
       diary: {
         title: "Journal",
@@ -550,7 +558,11 @@
         formSending: "> Transmission du message vers poisedera@gmail.com...",
         formSuccess: "> Message envoyé avec succès ! Merci — je vous répondrai sous 24h ouvrées.",
         formActivation: "> Envoi enregistré ! S'il s'agit du premier test du formulaire, confirmez le lien d'activation FormSubmit reçu sur poisedera@gmail.com.",
-        formError: "> Envoi automatique indisponible pour le moment. Cliquez sur 'Ouvrir dans l'e-mail ↗' pour envoyer votre message pré-rempli."
+        formError: "> L'envoi automatique est temporairement indisponible. Utilisez l'une des options pré-remplies ci-dessous :",
+        formTimeout: "> Le serveur a mis trop de temps à répondre. Utilisez l'une des options pré-remplies ci-dessous :",
+        gmailBtn: "Envoyer via Gmail ↗",
+        copyMsgBtn: "Copier le message",
+        copiedMsgBtn: "✓ Message copié !"
       },
       diary: {
         title: "Journal",
@@ -742,7 +754,11 @@
         formSending: "> poisedera@gmail.com へメッセージを送信しています...",
         formSuccess: "> 送信が完了しました！お問い合わせありがとうございます。24時間以内にご返信いたします。",
         formActivation: "> 送信を受け付けました！初回送信の場合は poisedera@gmail.com 宛のFormSubmit有効化リンクをご確認ください。",
-        formError: "> 自動送信に失敗しました。「メールアプリで開く ↗」から入力済みの内容で直接送信できます。"
+        formError: "> 自動送信サービスが一時的に利用できません。入力済みの内容で下のショートカットから送信できます：",
+        formTimeout: "> サーバーからの応答がタイムアウトしました。下のショートカットから送信できます：",
+        gmailBtn: "Gmailで送信 ↗",
+        copyMsgBtn: "メッセージをコピー",
+        copiedMsgBtn: "✓ コピーしました！"
       },
       diary: {
         title: "ダイアリー",

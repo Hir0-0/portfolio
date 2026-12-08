@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://hir0-0.github.io/portfolio/shared/assets/og-cover.png" />
   <link rel="canonical" href="https://hir0-0.github.io/portfolio/consultoria.html" />
+  <meta name="referrer" content="origin" />
 
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="shared/assets/favicon-32.png" sizes="32x32" />
@@ -101,13 +102,15 @@
           action="https://formsubmit.co/poisedera@gmail.com"
           method="POST"
           data-ajax-endpoint="https://formsubmit.co/ajax/poisedera@gmail.com"
+          data-formspree=""
+          data-web3forms-key=""
           novalidate
         >
-          <!-- Campos ocultos de configuração FormSubmit.co e proteção anti-spam -->
+          <!-- Campos ocultos de configuração e proteção anti-spam -->
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_url" value="https://hir0-0.github.io/portfolio/consultoria.html" />
           <input type="hidden" name="_subject" id="f-hidden-subject" value="[Portfólio Hiro] Novo contato" />
-          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="form-row">
             <div class="form-field">
@@ -148,6 +151,9 @@
             </label>
             <textarea id="f-message" name="message" maxlength="2000" placeholder="Conte-me sobre o projeto, referências e objetivos" data-i18n-attr="placeholder:services.messagePh" required></textarea>
           </div>
+
+          <!-- Honeypot checkbox (nunca sofre autofill de navegador/gerenciador de senhas) -->
+          <input type="checkbox" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="form-actions">
             <button class="btn btn--primary" id="f-submit" type="submit" data-i18n="services.sendBtn">Enviar mensagem →</button>

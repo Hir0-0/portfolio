@@ -898,7 +898,27 @@
       return opt ? opt.textContent.replace(/^\d+\s*\/\/\s*/, "").trim() : "";
     }
 
-    function buildMailtoHref() {
+    async function copyText(str) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(str);
+          return true;
+        }
+      } catch (_e) {}
+
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function buildMessageParts() {
       const name = (nameInput && nameInput.value.trim()) || "";
       const email = (emailInput && emailInput.value.trim()) || "";
       const serviceLabel = getSelectedServiceLabel();
@@ -920,18 +940,23 @@
       if (timeline) lines.push(`Prazo: ${timeline}`);
       if (lines.length) lines.push("");
       if (message) lines.push(message);
+      const body = lines.join("\n");
 
-      return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const plainText = `Para: ${CONTACT_EMAIL}\nAssunto: ${subject}\n\n${body}`;
+
+      return { subject, body, plainText, mailtoHref, gmailHref };
     }
 
     function syncMailtoLink() {
       if (mailtoDirect) {
-        mailtoDirect.href = buildMailtoHref();
+        mailtoDirect.href = buildMessageParts().mailtoHref;
       }
     }
 
     function prefillAndScrollToForm(serviceId, customSubject) {
-      closeModal();
+      closeModal(false);
       const pack = getPack();
 
       if (serviceSelect && serviceId) {
@@ -980,8 +1005,6 @@
     function createServiceCard(svc, pack) {
       const el = document.createElement("article");
       el.className = "svc-card";
-      el.tabIndex = 0;
-      el.setAttribute("role", "button");
       el.style.setProperty("--card-accent", svc.accent || "var(--accent)");
 
       const top = document.createElement("div");
@@ -1022,7 +1045,7 @@
       detailBtn.textContent = pack.detailsBtn;
       detailBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        openServiceModal(svc);
+        openServiceModal(svc, detailBtn);
       });
 
       const quoteBtn = document.createElement("button");
@@ -1037,13 +1060,7 @@
       actions.append(detailBtn, quoteBtn);
       el.append(top, h3, meta, summary, list, actions);
 
-      el.addEventListener("click", () => openServiceModal(svc));
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openServiceModal(svc);
-        }
-      });
+      el.addEventListener("click", () => openServiceModal(svc, detailBtn));
       return el;
     }
 
@@ -1074,8 +1091,6 @@
     function createCaseCard(cs, pack) {
       const el = document.createElement("article");
       el.className = "case-card";
-      el.tabIndex = 0;
-      el.setAttribute("role", "button");
       el.style.setProperty("--card-accent", cs.accent || "var(--accent)");
 
       const media = document.createElement("div");
@@ -1114,10 +1129,8 @@
         const demoA = document.createElement("a");
         demoA.className = "btn btn--primary";
         demoA.href = cs.demoUrl;
-        if (/^https?:\/\//.test(cs.demoUrl)) {
-          demoA.target = "_blank";
-          demoA.rel = "noopener";
-        }
+        demoA.target = "_blank";
+        demoA.rel = "noopener";
         demoA.textContent = pack.liveDemo;
         demoA.addEventListener("click", (e) => e.stopPropagation());
         footer.appendChild(demoA);
@@ -1129,26 +1142,21 @@
       detailsBtn.textContent = pack.detailsBtn;
       detailsBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        openCaseModal(cs);
+        openCaseModal(cs, detailsBtn);
       });
       footer.appendChild(detailsBtn);
 
       body.append(h3, meta, desc, footer);
       el.append(media, body);
 
-      el.addEventListener("click", () => openCaseModal(cs));
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openCaseModal(cs);
-        }
-      });
-
+      el.addEventListener("click", () => openCaseModal(cs, detailsBtn));
       return el;
     }
 
     /* ---------- Modais ---------- */
-    function openServiceModal(svc) {
+    let lastFocusedEl = null;
+
+    function openServiceModal(svc, triggerEl) {
       const pack = getPack();
       document.getElementById("m-title").textContent = `${svc.code} ${svc.title}`;
       document.getElementById("m-meta").textContent = `> ${svc.meta}`;
@@ -1193,10 +1201,10 @@
       actions.appendChild(reqBtn);
 
       bodyEl.appendChild(actions);
-      openModalShell();
+      openModalShell(triggerEl);
     }
 
-    function openCaseModal(cs) {
+    function openCaseModal(cs, triggerEl) {
       const pack = getPack();
       document.getElementById("m-title").textContent = cs.title;
       document.getElementById("m-meta").textContent = `> ${cs.meta}`;
@@ -1223,10 +1231,8 @@
         const demoA = document.createElement("a");
         demoA.className = "btn btn--primary";
         demoA.href = cs.demoUrl;
-        if (/^https?:\/\//.test(cs.demoUrl)) {
-          demoA.target = "_blank";
-          demoA.rel = "noopener";
-        }
+        demoA.target = "_blank";
+        demoA.rel = "noopener";
         demoA.textContent = pack.liveDemo;
         actions.appendChild(demoA);
       }
@@ -1249,47 +1255,184 @@
       actions.appendChild(simBtn);
 
       bodyEl.appendChild(actions);
-      openModalShell();
+      openModalShell(triggerEl);
     }
 
-    function openModalShell() {
+    function openModalShell(triggerEl) {
+      lastFocusedEl = triggerEl || document.activeElement;
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
+      const closeBtn = modal.querySelector(".modal__close");
+      if (closeBtn) closeBtn.focus();
     }
 
-    function closeModal() {
+    function closeModal(restoreFocus = true) {
+      if (!modal.classList.contains("is-open")) return;
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
     }
 
     /* ---------- Status do formulário ---------- */
-    function setStatus(type, text, includeMailtoFallback) {
+    function setStatus(type, text, includeFallbackActions) {
       if (!formStatus) return;
       formStatus.className = "mono form-status";
       formStatus.innerHTML = "";
       if (!text) return;
 
       formStatus.classList.add("is-visible", `form-status--${type}`);
-      const span = document.createElement("span");
-      span.textContent = text;
-      formStatus.appendChild(span);
+      const p = document.createElement("p");
+      p.style.margin = "0";
+      p.textContent = text;
+      formStatus.appendChild(p);
 
-      if (includeMailtoFallback) {
-        const br = document.createElement("br");
-        const a = document.createElement("a");
-        a.href = buildMailtoHref();
-        a.textContent = `→ ${t("services.mailtoBtn", "Abrir no e-mail ↗")}`;
-        formStatus.append(br, a);
+      if (includeFallbackActions) {
+        const parts = buildMessageParts();
+        const bar = document.createElement("div");
+        bar.className = "form-status__actions";
+
+        const gmailA = document.createElement("a");
+        gmailA.className = "btn btn--primary";
+        gmailA.href = parts.gmailHref;
+        gmailA.target = "_blank";
+        gmailA.rel = "noopener";
+        gmailA.textContent = t("services.gmailBtn", "Enviar via Gmail ↗");
+
+        const mailtoA = document.createElement("a");
+        mailtoA.className = "btn";
+        mailtoA.href = parts.mailtoHref;
+        mailtoA.textContent = t("services.mailtoBtn", "Abrir no e-mail ↗");
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn";
+        copyBtn.textContent = t("services.copyMsgBtn", "Copiar mensagem");
+        copyBtn.addEventListener("click", async () => {
+          const ok = await copyText(buildMessageParts().plainText);
+          if (ok) {
+            copyBtn.textContent = t("services.copiedMsgBtn", "✓ Mensagem copiada!");
+            setTimeout(() => {
+              copyBtn.textContent = t("services.copyMsgBtn", "Copiar mensagem");
+            }, 2200);
+          }
+        });
+
+        bar.append(gmailA, mailtoA, copyBtn);
+        formStatus.appendChild(bar);
       }
     }
 
-    /* ---------- Envio AJAX via FormSubmit.co ---------- */
+    async function fetchWithTimeout(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function submitToBackend(fields) {
+      const formspreeUrl = (contactForm.dataset.formspree || "").trim();
+      const web3formsKey = (contactForm.dataset.web3formsKey || "").trim();
+      const formsubmitUrl = (contactForm.dataset.ajaxEndpoint || `https://formsubmit.co/ajax/${CONTACT_EMAIL}`).trim();
+
+      // 1. Formspree (prioridade máxima quando configurado em data-formspree)
+      if (formspreeUrl && /^https:\/\/formspree\.io\/f\//.test(formspreeUrl)) {
+        const res = await fetchWithTimeout(formspreeUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: fields.name,
+            email: fields.email,
+            service: fields.service,
+            budget: fields.budget,
+            timeline: fields.timeline,
+            subject: fields.subject,
+            message: fields.message,
+            _subject: fields.composedSubject
+          })
+        }, 12000);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok !== false) return { status: "ok" };
+        return { status: "error", detail: data.error || "" };
+      }
+
+      // 2. Web3Forms (quando configurado em data-web3forms-key)
+      if (web3formsKey) {
+        const res = await fetchWithTimeout("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            from_name: fields.name,
+            name: fields.name,
+            email: fields.email,
+            replyto: fields.email,
+            subject: fields.composedSubject,
+            service: fields.service,
+            budget: fields.budget,
+            timeline: fields.timeline,
+            message: fields.message
+          })
+        }, 12000);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success === true) return { status: "ok" };
+        return { status: "error", detail: data.message || "" };
+      }
+
+      // 3. FormSubmit.co (padrão sem conta — inclui _url para navegadores com Referrer estrito)
+      const pageUrl = /^https?:\/\//.test(window.location.href)
+        ? window.location.href.split("#")[0]
+        : "https://hir0-0.github.io/portfolio/consultoria.html";
+
+      const res = await fetchWithTimeout(formsubmitUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: fields.name,
+          email: fields.email,
+          _replyto: fields.email,
+          service: fields.service,
+          budget: fields.budget,
+          timeline: fields.timeline,
+          subject: fields.subject,
+          message: fields.message,
+          _subject: fields.composedSubject,
+          _template: "table",
+          _captcha: "false",
+          _url: pageUrl
+        })
+      }, 12000);
+
+      const data = await res.json().catch(() => ({}));
+      const msgLower = String(data.message || "").toLowerCase();
+
+      if (res.ok && (data.success === "true" || data.success === true)) {
+        return { status: "ok" };
+      }
+      if (msgLower.includes("activat") || msgLower.includes("confirm")) {
+        return { status: "activation" };
+      }
+      return { status: "error", detail: data.message || `HTTP ${res.status}` };
+    }
+
+    /* ---------- Envio AJAX do formulário ---------- */
     if (contactForm && formStatus) {
       const fieldsToWatch = [nameInput, emailInput, serviceSelect, budgetSelect, timelineSelect, subjectInput, messageInput];
       fieldsToWatch.forEach((f) => {
         if (!f) return;
-        f.addEventListener("input", syncMailtoLink);
-        f.addEventListener("change", syncMailtoLink);
+        f.addEventListener("input", () => {
+          f.classList.remove("is-invalid");
+          syncMailtoLink();
+        });
+        f.addEventListener("change", () => {
+          f.classList.remove("is-invalid");
+          syncMailtoLink();
+        });
       });
 
       if (messageInput && charCount) {
@@ -1303,9 +1446,9 @@
       contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        // Anti-spam honeypot
-        const honey = contactForm.querySelector('input[name="_honey"]');
-        if (honey && honey.value.trim() !== "") {
+        // Anti-spam honeypot checkbox (seguro contra autofill)
+        const honey = contactForm.querySelector('input[name="_gotcha"]');
+        if (honey && honey.checked) {
           contactForm.reset();
           setStatus("ok", t("services.formSuccess"));
           return;
@@ -1315,6 +1458,10 @@
         const email = (emailInput && emailInput.value.trim()) || "";
         const message = (messageInput && messageInput.value.trim()) || "";
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (nameInput) nameInput.classList.toggle("is-invalid", !name);
+        if (emailInput) emailInput.classList.toggle("is-invalid", !emailValid);
+        if (messageInput) messageInput.classList.toggle("is-invalid", !message);
 
         if (!name || !emailValid || !message) {
           setStatus("warn", t("services.formInvalid"));
@@ -1330,23 +1477,7 @@
 
         if (hiddenSubject) hiddenSubject.value = composedSubject;
 
-        const payload = {
-          name,
-          email,
-          _replyto: email,
-          service: serviceLabel,
-          budget: (budgetSelect && budgetSelect.value) || "-",
-          timeline: (timelineSelect && timelineSelect.value) || "-",
-          subject: customSubject || serviceLabel,
-          message,
-          _subject: composedSubject,
-          _template: "table",
-          _captcha: "false"
-        };
-
-        const ajaxEndpoint = contactForm.dataset.ajaxEndpoint || `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
         const originalBtnText = submitBtn ? submitBtn.textContent : "";
-
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = t("services.sendingBtn", "Enviando...");
@@ -1354,32 +1485,31 @@
         setStatus("info", t("services.formSending"));
 
         try {
-          const response = await fetch(ajaxEndpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify(payload)
+          const result = await submitToBackend({
+            name,
+            email,
+            service: serviceLabel,
+            budget: (budgetSelect && budgetSelect.value) || "-",
+            timeline: (timelineSelect && timelineSelect.value) || "-",
+            subject: customSubject || serviceLabel,
+            message,
+            composedSubject
           });
 
-          const data = await response.json().catch(() => ({}));
-          const isSuccess = response.ok && (data.success === "true" || data.success === true);
-          const msgLower = String(data.message || "").toLowerCase();
-
-          if (isSuccess) {
+          if (result.status === "ok") {
             setStatus("ok", t("services.formSuccess"));
             contactForm.reset();
             lastAutoSubject = "";
             if (charCount) charCount.textContent = `0 / ${messageInput ? messageInput.maxLength || 2000 : 2000}`;
             syncMailtoLink();
-          } else if (msgLower.includes("activat") || msgLower.includes("confirm")) {
+          } else if (result.status === "activation") {
             setStatus("warn", t("services.formActivation"), true);
           } else {
             setStatus("err", t("services.formError"), true);
           }
-        } catch (_err) {
-          setStatus("err", t("services.formError"), true);
+        } catch (err) {
+          const isTimeout = err && err.name === "AbortError";
+          setStatus("err", isTimeout ? t("services.formTimeout") : t("services.formError"), true);
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
@@ -1394,25 +1524,7 @@
       let copyTimer = null;
       copyEmailBtn.addEventListener("click", async () => {
         const email = copyEmailBtn.dataset.email || CONTACT_EMAIL;
-        let ok = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(email);
-            ok = true;
-          }
-        } catch (_e) {}
-
-        if (!ok) {
-          const ta = document.createElement("textarea");
-          ta.value = email;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try { ok = document.execCommand("copy"); } catch (_e) {}
-          document.body.removeChild(ta);
-        }
-
+        const ok = await copyText(email);
         if (ok) {
           copyEmailBtn.classList.add("is-copied");
           copyEmailBtn.textContent = t("services.copiedEmail", "✓ Copiado!");
